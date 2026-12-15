@@ -1,18 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+/* =========================================
+   TRUEQUE - GLOBAL STYLES
+   Theme: Royal Cobalt, Vivid Coral, White
+========================================= */
 
 :root {
-  --burgundy: #800020;
-  --burgundy-dark: #5c0017;
-  --burgundy-light: #a52a45;
-
-  --cream: #fff5e1;
-  --cream-dark: #f3e2c3;
-
-  --text-dark: #3b1118;
-  --white: #ffffff;
-
-  --font-heading: "Playfair Display", serif;
-  --font-body: "Inter", sans-serif;
+  --primary: #182B59;
+  --primary-dark: #101F40;
+  --accent: #FF967E;
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --text: #182B59;
+  --muted: #64748B;
+  --border: #E2E8F0;
 }
 
 * {
@@ -23,31 +22,49 @@
 
 html {
   scroll-behavior: smooth;
-}
-
-html,
-body,
-#root {
-  width: 100%;
-  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--text-dark);
-  font-family: var(--font-body);
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
 }
 
 button,
 input,
 textarea,
 select {
-  font-family: inherit;
+  font: inherit;
 }
 
 button {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img {
+  display: block;
 }
 
 a {
@@ -55,24 +72,29 @@ a {
   text-decoration: none;
 }
 
-#root {
-  min-height: 100vh;
-}
-
-.app-shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: var(--cream);
-}
-
-.app-shell main {
-  flex: 1;
-  width: 100%;
-  background: var(--cream);
+input,
+textarea,
+select {
+  max-width: 100%;
 }
 
 ::selection {
-  background: var(--burgundy);
-  color: var(--cream);
+  background: var(--accent);
+  color: var(--primary-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
