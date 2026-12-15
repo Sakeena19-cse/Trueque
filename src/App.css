@@ -1,6 +1,6 @@
 /* =========================================
    TRUEQUE - MAIN APP CSS
-   Theme: Royal Cobalt, Vivid Coral and White
+   Theme: Burgundy, Cream, Gold and White
 ========================================= */
 
 /* ========== GLOBAL STYLES ========== */
@@ -17,7 +17,7 @@ html {
 
 body {
   background: #F8FAFC;
-  color: #182B59;
+  color: #101F40;
   font-family: "Inter", Arial, sans-serif;
 }
 
@@ -123,7 +123,7 @@ a {
 .nav-links .nav-button {
   padding: 11px 20px;
   background: #FF967E;
-  color: #182B59;
+  color: #101F40;
   border-radius: 6px;
   font-weight: 700;
 }
@@ -159,7 +159,7 @@ a {
 }
 
 .footer-brand p {
-  color: #E2E8F0;
+  color: #F1F5F9;
   line-height: 1.7;
   font-size: 14px;
 }
@@ -188,13 +188,13 @@ a {
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 245, 225, 0.25);
+  border-top: 1px solid rgba(248, 250, 252, 0.25);
   padding-top: 18px;
   text-align: center;
 }
 
 .footer-bottom p {
-  color: #E2E8F0;
+  color: #F1F5F9;
   font-size: 13px;
 }
 
@@ -292,13 +292,13 @@ a {
   border: 1px solid #E2E8F0;
   border-radius: 13px;
   padding: 25px;
-  box-shadow: 0 4px 15px rgba(74, 32, 40, 0.05);
+  box-shadow: 0 4px 15px rgba(16, 31, 64, 0.05);
   transition: 0.3s;
 }
 
 .dashboard-stat-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(74, 32, 40, 0.1);
+  box-shadow: 0 8px 20px rgba(16, 31, 64, 0.1);
 }
 
 .stat-icon {
@@ -307,7 +307,7 @@ a {
 }
 
 .dashboard-stat-card h3 {
-  color: #182B59;
+  color: #101F40;
   font-size: 15px;
   margin-bottom: 13px;
 }
@@ -381,7 +381,7 @@ a {
 
 .dashboard-skill-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(74, 32, 40, 0.08);
+  box-shadow: 0 6px 18px rgba(16, 31, 64, 0.08);
 }
 
 .dashboard-card-icon {
@@ -419,7 +419,7 @@ a {
 .verified-badge {
   margin-left: auto;
   padding: 7px 12px;
-  background: #FFE0D8;
+  background: #FFE7E1;
   color: #182B59;
   border-radius: 20px;
   font-size: 12px;
@@ -433,7 +433,7 @@ a {
 
 .dashboard-actions {
   padding: 35px;
-  background: #F8FAFC;
+  background: #F1F5F9;
   border: 1px solid #E2E8F0;
   border-radius: 15px;
   display: flex;
@@ -503,7 +503,7 @@ a {
 
 .skills-search-section {
   padding: 45px 8%;
-  background: #F8FAFC;
+  background: #F1F5F9;
 }
 
 .skills-search-container {
@@ -530,7 +530,7 @@ a {
   border: 1px solid #CBD5E1;
   border-radius: 7px;
   background: white;
-  color: #182B59;
+  color: #101F40;
   outline: none;
 }
 
@@ -587,13 +587,13 @@ a {
   padding: 25px;
   border: 1px solid #E2E8F0;
   border-radius: 13px;
-  box-shadow: 0 4px 15px rgba(74, 32, 40, 0.04);
+  box-shadow: 0 4px 15px rgba(16, 31, 64, 0.04);
   transition: 0.3s;
 }
 
 .professional-skill-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 22px rgba(74, 32, 40, 0.1);
+  box-shadow: 0 8px 22px rgba(16, 31, 64, 0.1);
 }
 
 .professional-skill-icon {
@@ -636,7 +636,7 @@ a {
 
 .add-skill-section {
   padding: 45px 8%;
-  background: #F8FAFC;
+  background: #F1F5F9;
 }
 
 .add-skill-container h2 {
@@ -664,7 +664,7 @@ a {
   border: 1px solid #CBD5E1;
   border-radius: 8px;
   background: white;
-  color: #182B59;
+  color: #101F40;
   outline: none;
 }
 
@@ -774,7 +774,7 @@ a {
 
 .skill-status span {
   padding: 5px 9px;
-  background: #FFE0D8;
+  background: #FFE7E1;
   color: #101F40;
   border-radius: 20px;
   font-size: 11px;
@@ -787,7 +787,7 @@ a {
 
 .student-selected-skills {
   padding: 55px 8%;
-  background: #F8FAFC;
+  background: #F1F5F9;
 }
 
 .student-selected-skills h2 {
@@ -840,7 +840,7 @@ a {
 .matching-cta {
   margin: 25px 8% 65px;
   padding: 35px;
-  background: #F8FAFC;
+  background: #F1F5F9;
   border: 1px solid #E2E8F0;
   border-radius: 15px;
   display: flex;
@@ -1106,7 +1106,7 @@ a {
   border: 1px solid #E2E8F0;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 5px 18px rgba(74, 32, 40, 0.06);
+  box-shadow: 0 5px 18px rgba(16, 31, 64, 0.06);
 }
 
 .selected-skill-box h3 {
@@ -1116,14 +1116,14 @@ a {
 
 .selected-skill-box p {
   margin: 9px 0;
-  color: #182B59;
+  color: #101F40;
 }
 
 .skill-feedback-message {
   margin-top: 20px;
   padding: 14px 18px;
   border-radius: 8px;
-  background: #FFE0D8;
+  background: #F1F5F9;
   color: #101F40;
   font-weight: 600;
 }
@@ -1171,13 +1171,13 @@ a {
   border-radius: 10px;
   outline: none;
   background: #fff;
-  color: #182B59;
+  color: #101F40;
   font-size: 16px;
 }
 
 .skill-search-box input:focus {
   border: 2px solid #182B59;
-  box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.08);
+  box-shadow: 0 0 0 3px rgba(24, 43, 89, 0.08);
 }
 
 .skill-search-box button,
@@ -1207,7 +1207,7 @@ a {
   background: white;
   border: 1px solid #E2E8F0;
   border-radius: 10px;
-  box-shadow: 0 8px 25px rgba(40, 20, 20, 0.14);
+  box-shadow: 0 8px 25px rgba(16, 31, 64, 0.14);
 }
 
 .skill-suggestion-item {
@@ -1219,7 +1219,7 @@ a {
   border: none;
   border-bottom: 1px solid #E2E8F0;
   background: white;
-  color: #182B59;
+  color: #101F40;
   text-align: left;
   font-size: 15px;
   cursor: pointer;
@@ -1256,7 +1256,7 @@ a {
   background: white;
   border: 1px solid #E2E8F0;
   border-radius: 13px;
-  box-shadow: 0 5px 15px rgba(74, 32, 40, 0.05);
+  box-shadow: 0 5px 15px rgba(16, 31, 64, 0.05);
 }
 
 .skill-stat-card strong {
@@ -1414,10 +1414,10 @@ a {
 /* ===== PROFILE PAGE ===== */
 
 .profile-page {
-  background: #F8FAFC;
+  background: #FFFFFF;
   min-height: 100vh;
   padding-bottom: 50px;
-  color: #182B59;
+  color: #101F40;
 }
 
 .profile-hero {
@@ -1456,7 +1456,7 @@ a {
   background: white;
   border-radius: 16px;
   padding: 28px;
-  box-shadow: 0 5px 20px rgba(74, 32, 40, 0.08);
+  box-shadow: 0 5px 20px rgba(16, 31, 64, 0.08);
 }
 
 .profile-card-header {
@@ -1487,13 +1487,13 @@ a {
 }
 
 .profile-card-header p {
-  color: #777;
+  color: #64748B;
   margin: 0;
 }
 
 .profile-status {
   margin-left: auto;
-  background: #FFE0D8;
+  background: #FFE7E1;
   color: #182B59;
   padding: 8px 15px;
   border-radius: 20px;
@@ -1550,22 +1550,22 @@ a {
   font-size: 14px;
   outline: none;
   background: #FFFFFF;
-  color: #182B59;
+  color: #101F40;
 }
 
 .profile-field input:focus {
   border-color: #182B59;
-  box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.08);
+  box-shadow: 0 0 0 3px rgba(24, 43, 89, 0.08);
 }
 
 .profile-field input:disabled {
-  background: #F1F5F9;
-  color: #777;
+  background: #F8FAFC;
+  color: #64748B;
   cursor: not-allowed;
 }
 
 .profile-field small {
-  color: #777;
+  color: #64748B;
 }
 
 .profile-save-button,
@@ -1584,7 +1584,7 @@ a {
 }
 
 .profile-edit-button {
-  background: #FFE0D8;
+  background: #FFE7E1;
   color: #101F40;
 }
 
@@ -1594,7 +1594,7 @@ a {
 }
 
 .profile-edit-button:hover {
-  background: #FFC2B3;
+  background: #FFB7A6;
 }
 
 .profile-sidebar {
@@ -1610,7 +1610,7 @@ a {
 
 .profile-side-card p,
 .profile-verification-card p {
-  color: #777;
+  color: #64748B;
   line-height: 1.7;
   font-size: 14px;
 }
@@ -1626,7 +1626,7 @@ a {
 .profile-skill-icon {
   width: 42px;
   height: 42px;
-  background: #FFE0D8;
+  background: #FFE7E1;
   color: #182B59;
   border-radius: 10px;
   display: flex;
@@ -1641,7 +1641,7 @@ a {
 
 .profile-skill-item span:last-child {
   font-size: 12px;
-  color: #888;
+  color: #64748B;
 }
 
 .profile-side-card a,
@@ -1659,18 +1659,18 @@ a {
 }
 
 .profile-verification-card p {
-  color: #FFE0D8;
+  color: #FFE7E1;
 }
 
 .profile-verification-card a {
-  color: #FF967E;
+  color: #FFB7A6;
 }
 
 .verification-icon {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #FF967E;
+  background: #FFB7A6;
   color: #182B59;
   display: flex;
   align-items: center;
@@ -1768,7 +1768,7 @@ a {
   background: #fff;
   border: 1px solid #E2E8F0;
   border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(74, 32, 40, 0.08);
+  box-shadow: 0 8px 25px rgba(16, 31, 64, 0.08);
 }
 
 .login-card-header {
@@ -1806,7 +1806,7 @@ a {
 .auth-field label,
 .register-field label,
 .register-purpose label {
-  color: #182B59;
+  color: #101F40;
   font-size: 14px;
   font-weight: 700;
 }
@@ -1820,7 +1820,7 @@ a {
   border: 1px solid #CBD5E1;
   border-radius: 7px;
   background: #FFFFFF;
-  color: #182B59;
+  color: #101F40;
   font-size: 14px;
   outline: none;
 }
@@ -1829,7 +1829,7 @@ a {
 .register-field input:focus,
 .register-purpose select:focus {
   border-color: #182B59;
-  box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.1);
+  box-shadow: 0 0 0 3px rgba(24, 43, 89, 0.1);
 }
 
 .login-submit-button,
@@ -1906,7 +1906,7 @@ a {
 }
 
 .register-intro-content > p:not(.section-label) {
-  color: #E2E8F0;
+  color: #F1F5F9;
   line-height: 1.8;
 }
 
@@ -1936,7 +1936,7 @@ a {
 }
 
 .register-benefit p {
-  color: #E2E8F0;
+  color: #F1F5F9;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -1955,7 +1955,7 @@ a {
   background: #fff;
   border: 1px solid #E2E8F0;
   border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(74, 32, 40, 0.07);
+  box-shadow: 0 8px 25px rgba(16, 31, 64, 0.07);
 }
 
 .register-progress {
@@ -1981,7 +1981,7 @@ a {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #f3eadb;
+  background: #F1F5F9;
   color: #182B59;
 }
 
@@ -2024,7 +2024,7 @@ a {
   align-items: flex-start;
   gap: 14px;
   padding: 18px;
-  background: #F8FAFC;
+  background: #F1F5F9;
   border: 1px solid #E2E8F0;
   border-radius: 9px;
 }
@@ -2138,7 +2138,7 @@ a {
   background: #fff;
   border: 1px solid #E2E8F0;
   border-radius: 14px;
-  box-shadow: 0 5px 18px rgba(74, 32, 40, 0.06);
+  box-shadow: 0 5px 18px rgba(16, 31, 64, 0.06);
 }
 
 .session-main-card h2,
@@ -2157,7 +2157,7 @@ a {
 
 .session-status {
   padding: 8px 14px;
-  background: #FFE0D8;
+  background: #FFE7E1;
   color: #182B59;
   border-radius: 20px;
   font-size: 12px;
@@ -2193,7 +2193,7 @@ a {
 }
 
 .session-partner h3 {
-  color: #182B59;
+  color: #101F40;
   margin-top: 5px;
 }
 
@@ -2206,21 +2206,21 @@ a {
 
 .session-detail {
   padding: 17px;
-  background: #F8FAFC;
+  background: #F1F5F9;
   border: 1px solid #E2E8F0;
   border-radius: 9px;
 }
 
 .session-detail strong {
   display: block;
-  color: #182B59;
+  color: #101F40;
   margin-top: 8px;
 }
 
 .session-topic {
   padding: 18px;
   margin-bottom: 25px;
-  background: #F8FAFC;
+  background: #F1F5F9;
   border-radius: 9px;
   line-height: 1.7;
 }
@@ -2247,7 +2247,7 @@ a {
 
 .session-whiteboard-button {
   background: #FF967E;
-  color: #182B59;
+  color: #101F40;
 }
 
 .session-sidebar {
@@ -2263,7 +2263,7 @@ a {
   background: #fff;
   border: 1px solid #E2E8F0;
   border-radius: 13px;
-  box-shadow: 0 4px 15px rgba(74, 32, 40, 0.05);
+  box-shadow: 0 4px 15px rgba(16, 31, 64, 0.05);
 }
 
 .session-step {
@@ -2403,7 +2403,7 @@ a {
 }
 
 .learning-progress-heading p {
-  color: #475569;
+  color: #64748B;
 }
 
 .learning-overview {
@@ -2427,7 +2427,7 @@ a {
 }
 
 .learning-overview p {
-  color: #475569;
+  color: #64748B;
   margin: 0;
 }
 
@@ -2463,7 +2463,7 @@ a {
 }
 
 .learning-progress-item p {
-  color: #475569;
+  color: #64748B;
   margin: 0;
   font-size: 14px;
 }
@@ -2509,7 +2509,7 @@ a {
 }
 
 .trueque-review-section p {
-  color: #475569;
+  color: #64748B;
 }
 
 .review-form-label {
@@ -2586,7 +2586,7 @@ a {
 }
 
 .review-date {
-  color: #777;
+  color: #64748B;
   font-size: 13px;
 }
 
@@ -2597,7 +2597,7 @@ a {
 }
 
 .trueque-review-card p {
-  color: #475569;
+  color: #64748B;
   line-height: 1.6;
 }
 
@@ -2671,7 +2671,7 @@ a {
   max-height: 450px;
   overflow-y: auto;
   padding: 20px;
-  background: #F8FAFC;
+  background: #FFFFFF;
 }
 
 .chat-message {
@@ -2699,8 +2699,8 @@ a {
 }
 
 .partner-message {
-  background: #FFE0D8;
-  color: #182B59;
+  background: #FFE7E1;
+  color: #101F40;
 }
 
 .chat-empty {
@@ -2778,7 +2778,7 @@ a {
 }
 
 .achievements-heading p {
-  color: #777;
+  color: #64748B;
 }
 
 .badge-summary {
@@ -2839,7 +2839,7 @@ a {
 }
 
 .achievement-card p {
-  color: #666;
+  color: #475569;
   font-size: 14px;
   min-height: 40px;
 }
@@ -2855,7 +2855,7 @@ a {
 }
 
 .badge-locked span {
-  background: #888;
+  background: #64748B;
 }
 
 @media (max-width: 768px) {
@@ -2910,7 +2910,7 @@ a {
 }
 
 .faq-heading p {
-  color: #777;
+  color: #64748B;
 }
 
 .faq-list {
@@ -2949,7 +2949,7 @@ a {
 
 .faq-answer {
   padding: 0 20px 20px;
-  color: #666;
+  color: #475569;
   line-height: 1.7;
 }
 
@@ -2979,7 +2979,7 @@ a {
   margin-top: 12px;
   padding: 12px 22px;
   background: #FF967E;
-  color: #182B59;
+  color: #101F40;
   text-decoration: none;
   border-radius: 8px;
   font-weight: bold;
@@ -3035,7 +3035,7 @@ a {
   border: 1px solid #FF967E;
   border-radius: 8px;
   background: white;
-  color: #182B59;
+  color: #101F40;
   font-size: 14px;
   cursor: pointer;
 }
@@ -3051,7 +3051,7 @@ a {
 }
 
 .reset-skill-filter:hover {
-  background: #a00030;
+  background: #182B59;
 }
 
 .no-filtered-skills {
