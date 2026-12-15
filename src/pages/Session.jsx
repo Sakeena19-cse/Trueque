@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { apiFetch, isLoggedIn } from "../api";
@@ -9,6 +10,7 @@ function Session() {
   const [partner, setPartner] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   // RATING & REVIEWS
   const [rating, setRating] = useState(0);
   const [reviewText, setReviewText] = useState("");
@@ -53,45 +55,41 @@ function Session() {
     };
 
     setReviews((previous) => [newReview, ...previous]);
-
     setRating(0);
     setReviewText("");
 
     alert("Your review has been submitted successfully!");
   };
+
   // SESSION BOOKING CALENDAR
+  const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
 
-const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [bookings, setBookings] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("truequeSessionBookings")
+      ) || [];
+    } catch {
+      return [];
+    }
+  });
 
-const [selectedDate, setSelectedDate] = useState("");
-
-const [selectedTime, setSelectedTime] = useState("");
-
-const [bookings, setBookings] = useState(() => {
-  try {
-    return JSON.parse(
-      localStorage.getItem("truequeSessionBookings")
-    ) || [];
-  } catch {
-    return [];
-  }
-});
-
-useEffect(() => {
-  localStorage.setItem(
-    "truequeSessionBookings",
-    JSON.stringify(bookings)
-  );
-}, [bookings]);
+  useEffect(() => {
+    localStorage.setItem(
+      "truequeSessionBookings",
+      JSON.stringify(bookings)
+    );
+  }, [bookings]);
 
   useEffect(() => {
     if (!isLoggedIn()) {
       setLoading(false);
       return;
-      
     }
+
     let cancelled = false;
-    
 
     async function load() {
       try {
@@ -120,9 +118,11 @@ useEffect(() => {
         ]);
 
         let partnerName = "";
+
         if (matchRes.ok && meRes.ok) {
           const match = await matchRes.json();
           const me = await meRes.json();
+
           partnerName =
             match.user1_username === me.username
               ? match.user2_username
@@ -141,13 +141,14 @@ useEffect(() => {
     }
 
     load();
+
     return () => {
       cancelled = true;
     };
   }, [id]);
 
-  
   const when = session ? new Date(session.scheduled_time) : null;
+
   const dateText = when
     ? when.toLocaleDateString(undefined, {
         day: "numeric",
@@ -155,65 +156,65 @@ useEffect(() => {
         year: "numeric",
       })
     : "";
+
   const timeText = when
-    ? when.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
+    ? when.toLocaleTimeString(undefined, {
+        hour: "numeric",
+        minute: "2-digit"
+      })
     : "";
+
   const statusText = session
     ? session.status.charAt(0).toUpperCase() + session.status.slice(1)
     : "";
-    // CALENDAR DATE LOGIC
 
-const year = currentMonth.getFullYear();
-const month = currentMonth.getMonth();
+  // CALENDAR DATE LOGIC
+  const year = currentMonth.getFullYear();
+  const month = currentMonth.getMonth();
 
-const firstDay = new Date(year, month, 1).getDay();
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const calendarDays = [
+    ...Array(firstDay).fill(null),
+    ...Array.from(
+      { length: daysInMonth },
+      (_, index) => index + 1
+    ),
+  ];
 
-const calendarDays = [
-  ...Array(firstDay).fill(null),
-  ...Array.from(
-    { length: daysInMonth },
-    (_, index) => index + 1
-  ),
-];
+  const monthName = currentMonth.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
 
-const monthName = currentMonth.toLocaleDateString("en-US", {
-  month: "long",
-  year: "numeric",
-});
+  const previousMonth = () => {
+    setCurrentMonth(new Date(year, month - 1, 1));
+  };
 
-const previousMonth = () => {
-  setCurrentMonth(
-    new Date(year, month - 1, 1)
-  );
-};
+  const nextMonth = () => {
+    setCurrentMonth(new Date(year, month + 1, 1));
+  };
 
-const nextMonth = () => {
-  setCurrentMonth(
-    new Date(year, month + 1, 1)
-  );
-};
+  const handleDateSelect = (day) => {
+    if (!day) return;
 
-const handleDateSelect = (day) => {
-  if (!day) return;
+    const selected = new Date(year, month, day);
 
-  const selected = new Date(year, month, day);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+    if (selected < today) return;
 
-  if (selected < today) return;
+    const formattedDate = [
+      year,
+      String(month + 1).padStart(2, "0"),
+      String(day).padStart(2, "0"),
+    ].join("-");
 
-  const formattedDate = [
-    year,
-    String(month + 1).padStart(2, "0"),
-    String(day).padStart(2, "0"),
-  ].join("-");
-
-  setSelectedDate(formattedDate);
-  setSelectedTime("");
-};
+    setSelectedDate(formattedDate);
+    setSelectedTime("");
+  };
 
   return (
     <div className="session-page">
@@ -243,117 +244,122 @@ const handleDateSelect = (day) => {
       <section className="session-section">
 
         <div className="session-layout">
+
           {/* SESSION BOOKING CALENDAR */}
 
-<div style={{
-  background: "#fff",
-  padding: "25px",
-  borderRadius: "15px",
-  marginBottom: "30px",
-  boxShadow: "0 4px 15px rgba(0,0,0,0.06)"
-}}>
+          <div style={{
+            background: "#FFFFFF",
+            padding: "25px",
+            borderRadius: "15px",
+            marginBottom: "30px",
+            boxShadow: "0 4px 15px rgba(0,0,0,0.06)"
+          }}>
 
-  <p className="section-label">PLAN YOUR LEARNING</p>
+            <p className="section-label">
+              PLAN YOUR LEARNING
+            </p>
 
-  <h2 style={{ color: "#800020" }}>
-    Session Booking Calendar
-  </h2>
+            <h2 style={{ color: "#182B59" }}>
+              Session Booking Calendar
+            </h2>
 
-  <p>Select a date for your skill exchange session.</p>
+            <p>
+              Select a date for your skill exchange session.
+            </p>
 
-  {/* MONTH NAVIGATION */}
+            {/* MONTH NAVIGATION */}
 
-  <div style={{
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    margin: "20px 0"
-  }}>
+            <div style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              margin: "20px 0"
+            }}>
 
-    <button type="button" onClick={previousMonth}>
-      ← Previous
-    </button>
+              <button type="button" onClick={previousMonth}>
+                ← Previous
+              </button>
 
-    <h3 style={{ color: "#800020" }}>
-      {monthName}
-    </h3>
+              <h3 style={{ color: "#182B59" }}>
+                {monthName}
+              </h3>
 
-    <button type="button" onClick={nextMonth}>
-      Next →
-    </button>
+              <button type="button" onClick={nextMonth}>
+                Next →
+              </button>
 
-  </div>
+            </div>
 
-  {/* WEEK DAYS */}
+            {/* WEEK DAYS */}
 
-  <div style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(7, 1fr)",
-    gap: "6px",
-    textAlign: "center"
-  }}>
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(7, 1fr)",
+              gap: "6px",
+              textAlign: "center"
+            }}>
 
-    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
-      <strong key={day} style={{
-        color: "#800020",
-        padding: "10px 0"
-      }}>
-        {day}
-      </strong>
-    ))}
+              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
+                <strong key={day} style={{
+                  color: "#182B59",
+                  padding: "10px 0"
+                }}>
+                  {day}
+                </strong>
+              ))}
 
-    {/* CALENDAR DATES */}
+              {/* CALENDAR DATES */}
 
-    {calendarDays.map((day, index) => {
+              {calendarDays.map((day, index) => {
 
-      const dateString = day
-        ? `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
-        : "";
+                const dateString = day
+                  ? `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
+                  : "";
 
-      const isPast = day
-        ? new Date(year, month, day) <
-          new Date(new Date().setHours(0, 0, 0, 0))
-        : false;
+                const isPast = day
+                  ? new Date(year, month, day) <
+                    new Date(new Date().setHours(0, 0, 0, 0))
+                  : false;
 
-      const isSelected = selectedDate === dateString;
+                const isSelected = selectedDate === dateString;
 
-      return (
-        <button
-          key={index}
-          type="button"
-          disabled={!day || isPast}
-          onClick={() => handleDateSelect(day)}
-          style={{
-            padding: "12px 2px",
-            border: "1px solid #eadfce",
-            borderRadius: "8px",
-            background: isSelected ? "#800020" : "#FFF5E1",
-            color: isSelected ? "#fff" : "#4A2028",
-            cursor: !day || isPast ? "not-allowed" : "pointer",
-            opacity: isPast || !day ? 0.35 : 1,
-            fontWeight: isSelected ? "bold" : "normal"
-          }}
-        >
-          {day || ""}
-        </button>
-      );
-    })}
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    disabled={!day || isPast}
+                    onClick={() => handleDateSelect(day)}
+                    style={{
+                      padding: "12px 2px",
+                      border: "1px solid #BAE6FD",
+                      borderRadius: "8px",
+                      background: isSelected ? "#182B59" : "#F8FAFC",
+                      color: isSelected ? "#FFFFFF" : "#101F40",
+                      cursor: !day || isPast ? "not-allowed" : "pointer",
+                      opacity: isPast || !day ? 0.35 : 1,
+                      fontWeight: isSelected ? "bold" : "normal"
+                    }}
+                  >
+                    {day || ""}
+                  </button>
+                );
+              })}
 
-  </div>
+            </div>
 
-  {/* SELECTED DATE */}
+            {/* SELECTED DATE */}
 
-  <p style={{
-    marginTop: "20px",
-    color: "#800020",
-    fontWeight: "bold"
-  }}>
-    {selectedDate
-      ? `Selected Date: ${selectedDate}`
-      : "Please select a session date."}
-  </p>
+            <p style={{
+              marginTop: "20px",
+              color: "#182B59",
+              fontWeight: "bold"
+            }}>
+              {selectedDate
+                ? `Selected Date: ${selectedDate}`
+                : "Please select a session date."}
+            </p>
 
-</div>
+          </div>
 
           {/* MAIN SESSION CARD */}
 
@@ -464,95 +470,96 @@ const handleDateSelect = (day) => {
                   </Link>
 
                 </div>
+
                 <div className="trueque-review-section">
 
-  <p className="section-label">SHARE YOUR EXPERIENCE</p>
-  <h2>Rate Your Learning Session</h2>
+                  <p className="section-label">SHARE YOUR EXPERIENCE</p>
+                  <h2>Rate Your Learning Session</h2>
 
-  <p>
-    Share your experience and help your skill partner improve.
-  </p>
+                  <p>
+                    Share your experience and help your skill partner improve.
+                  </p>
 
-  <form onSubmit={submitReview}>
+                  <form onSubmit={submitReview}>
 
-    <label className="review-form-label">
-      Your Rating
-    </label>
+                    <label className="review-form-label">
+                      Your Rating
+                    </label>
 
-    <div className="review-stars">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <button
-          key={star}
-          type="button"
-          onClick={() => setRating(star)}
-          className={rating >= star ? "active-star" : ""}
-          aria-label={`${star} star rating`}
-        >
-          ★
-        </button>
-      ))}
-    </div>
+                    <div className="review-stars">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setRating(star)}
+                          className={rating >= star ? "active-star" : ""}
+                          aria-label={`${star} star rating`}
+                        >
+                          ★
+                        </button>
+                      ))}
+                    </div>
 
-    <p className="selected-rating">
-      {rating > 0 ? `${rating} out of 5 stars` : "Select your rating"}
-    </p>
+                    <p className="selected-rating">
+                      {rating > 0 ? `${rating} out of 5 stars` : "Select your rating"}
+                    </p>
 
-    <label className="review-form-label">
-      Write Your Feedback
-    </label>
+                    <label className="review-form-label">
+                      Write Your Feedback
+                    </label>
 
-    <textarea
-      value={reviewText}
-      onChange={(e) => setReviewText(e.target.value)}
-      placeholder="Share your learning experience..."
-      rows="4"
-      required
-    />
+                    <textarea
+                      value={reviewText}
+                      onChange={(e) => setReviewText(e.target.value)}
+                      placeholder="Share your learning experience..."
+                      rows="4"
+                      required
+                    />
 
-    <button type="submit" className="review-submit-button">
-      Submit Review →
-    </button>
+                    <button type="submit" className="review-submit-button">
+                      Submit Review →
+                    </button>
 
-  </form>
-</div>
+                  </form>
+                </div>
               </>
             )}
 
           </div>
+
           {/* SUBMITTED REVIEWS */}
 
-<div className="trueque-reviews-display">
+          <div className="trueque-reviews-display">
 
-  <p className="section-label">COMMUNITY FEEDBACK</p>
-  <h2>Submitted Reviews</h2>
+            <p className="section-label">COMMUNITY FEEDBACK</p>
+            <h2>Submitted Reviews</h2>
 
-  {reviews.length > 0 ? (
-    reviews.map((item) => (
-      <div className="trueque-review-card" key={item.id}>
+            {reviews.length > 0 ? (
+              reviews.map((item) => (
+                <div className="trueque-review-card" key={item.id}>
 
-        <div className="review-card-header">
-          <h3>{item.partner}</h3>
+                  <div className="review-card-header">
+                    <h3>{item.partner}</h3>
 
-          <span className="review-date">
-            {item.date}
-          </span>
-        </div>
+                    <span className="review-date">
+                      {item.date}
+                    </span>
+                  </div>
 
-        <div className="review-card-stars">
-          {"★".repeat(item.rating)}
-          {"☆".repeat(5 - item.rating)}
-        </div>
+                  <div className="review-card-stars">
+                    {"★".repeat(item.rating)}
+                    {"☆".repeat(5 - item.rating)}
+                  </div>
 
-        <p>{item.comment}</p>
+                  <p>{item.comment}</p>
 
-      </div>
-    ))
-  ) : (
-    <p>No reviews submitted yet. Be the first to share your experience!</p>
-  )}
+                </div>
+              ))
+            ) : (
+              <p>No reviews submitted yet. Be the first to share your experience!</p>
+            )}
 
-</div>
-
+          </div>
 
           {/* SIDEBAR */}
 
