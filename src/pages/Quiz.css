@@ -532,3 +532,25 @@
     height: 24px;
   }
 }
+/* TRUEQUE Quiz Theme */
+.quiz-card {
+  background: #FFFFFF;
+  border-color: #BAE6FD;
+}
+
+.quiz-page {
+  background: #F8FAFC;
+}
+
+.quiz-label {
+  color: #182B59;
+}
+
+.next-button {
+  background: #182B59;
+  color: #FFFFFF;
+}
+
+.next-button:hover {
+  background: #101F40;
+}
