@@ -14,8 +14,6 @@ class MatchViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
     queryset = Match.objects.all()
     serializer_class = MatchSerializer
     permission_classes = [permissions.IsAuthenticated]
-    serializer_class = MatchSerializer
-    permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
         u = self.request.user
@@ -48,8 +46,14 @@ class MatchViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
         chains = find_chain_matches(request.user)
 
         direct_data = [
-            {'other_user': m['other_user'].username, 'their_skill': m['their_offer_skill'].name,
-             'my_skill': m['my_offer_skill'].name}
+            {
+                'other_user': m['other_user'].username,
+                'other_user_id': m['other_user'].id,
+                'their_skill': m['their_offer_skill'].name,
+                'my_skill': m['my_offer_skill'].name,
+                'my_userskill_id': m['my_userskill'].id,
+                'their_userskill_id': m['their_userskill'].id,
+            }
             for m in direct
         ]
         chain_data = [

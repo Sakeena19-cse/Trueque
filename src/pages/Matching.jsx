@@ -95,11 +95,16 @@ function Matching() {
   const [selectedSkill, setSelectedSkill] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [skillType, setSkillType] = useState("All");
+
   const [realMatches, setRealMatches] = useState([]);
   const [suggested, setSuggested] = useState([]);
+  const [me, setMe] = useState(null);
 
+  // LOAD REAL MATCHES FROM THE BACKEND
   const loadMatches = async () => {
     try {
+      const meRes = await apiFetch("/auth/me/");
+      if (meRes.ok) setMe(await meRes.json());
       const res = await apiFetch("/matches/matches/");
       const data = await res.json();
       setRealMatches(Array.isArray(data) ? data : data.results || []);
@@ -120,6 +125,30 @@ function Matching() {
     await apiFetch(`/matches/matches/${id}/${action}/`, { method: "POST" });
     loadMatches();
   };
+
+  const sendRequest = async (m) => {
+    const res = await apiFetch("/matches/matches/", {
+      method: "POST",
+      body: JSON.stringify({
+        user2: m.other_user_id,
+        user1_skill: m.my_userskill_id,
+        user2_skill: m.their_userskill_id,
+      }),
+    });
+
+    if (!res.ok) {
+      alert("Could not send the request.");
+      return;
+    }
+    loadMatches();
+  };
+
+  const existingMatch = (m) =>
+    realMatches.find(
+      (r) =>
+        (r.user1 === m.other_user_id || r.user2 === m.other_user_id) &&
+        r.status !== "rejected"
+    );
 
   // SAVE DATA
   useEffect(() => {
@@ -216,8 +245,9 @@ function Matching() {
 
     return matchesSearch && matchesCategory && matchesType;
   });
+
   // SAVE A SKILL TO THE BACKEND
-  const saveToBackend = async (skillName, skillType) => {
+  const saveToBackend = async (skillName, type) => {
     try {
       const categoryMap = {
         Programming: "programming",
@@ -252,16 +282,20 @@ function Matching() {
         method: "POST",
         body: JSON.stringify({
           skill: skill.id,
-          proficiency: skillType === "wanting" ? "beginner" : "intermediate",
-          skill_type: skillType,
+          proficiency: type === "wanting" ? "beginner" : "intermediate",
+          skill_type: type,
         }),
       });
+
+      // 3. refresh suggestions
+      loadMatches();
     } catch (err) {
       console.warn("Could not save skill to backend:", err);
     }
   };
 
- const addLearningSkill = (skill) => {
+  // ADD LEARNING SKILL
+  const addLearningSkill = (skill) => {
     if (!learningSkills.includes(skill)) saveToBackend(skill, "wanting");
 
     setLearningSkills((previous) =>
@@ -271,6 +305,7 @@ function Matching() {
     setSelectedSkill(skill);
   };
 
+  // ADD TEACHING SKILL
   const addTeachingSkill = (skill) => {
     if (!teachingSkills.includes(skill)) saveToBackend(skill, "offering");
 
@@ -650,27 +685,45 @@ function Matching() {
         </div>
 
       </section>
+
       {/* REAL MATCHES FROM THE BACKEND */}
 
       <section className="my-skills-section">
 
         <div className="my-skills-column">
+
           <h2>Suggested Matches</h2>
 
           {suggested.length === 0 ? (
             <p>No matches yet. Add skills you teach and want to learn.</p>
           ) : (
-            suggested.map((m, i) => (
-              <div className="my-skill-item" key={i}>
-                <span>
-                  {m.other_user} teaches {m.their_skill}, wants {m.my_skill}
-                </span>
-              </div>
-            ))
+            suggested.map((m, i) => {
+              const existing = existingMatch(m);
+
+              return (
+                <div className="my-skill-item" key={i}>
+                  <span>
+                    {m.other_user} teaches {m.their_skill}, wants {m.my_skill}
+                  </span>
+
+                  {existing ? (
+                    <span>
+                      {existing.status === "accepted" ? "Matched" : "Requested"}
+                    </span>
+                  ) : (
+                    <button onClick={() => sendRequest(m)}>
+                      Send Request
+                    </button>
+                  )}
+                </div>
+              );
+            })
           )}
+
         </div>
 
         <div className="my-skills-column">
+
           <h2>My Match Requests</h2>
 
           {realMatches.length === 0 ? (
@@ -682,7 +735,7 @@ function Matching() {
                   {m.user1_username} ↔ {m.user2_username} ({m.status})
                 </span>
 
-                {m.status === "pending" && (
+                {m.status === "pending" && me && m.user2 === me.id && (
                   <>
                     <button onClick={() => respondToMatch(m.id, "accept")}>
                       Accept
@@ -695,6 +748,7 @@ function Matching() {
               </div>
             ))
           )}
+
         </div>
 
       </section>
