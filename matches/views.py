@@ -1,5 +1,5 @@
 from django.db.models import Q
-from rest_framework import viewsets, permissions
+from rest_framework import viewsets, permissions, mixins
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
@@ -9,15 +9,40 @@ from .serializers import MatchSerializer, SessionSerializer, ReviewSerializer
 from .matching import find_direct_matches, find_chain_matches
 
 
-class MatchViewSet(viewsets.ModelViewSet):
+class MatchViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
+                   mixins.RetrieveModelMixin, viewsets.GenericViewSet):
     queryset = Match.objects.all()
     serializer_class = MatchSerializer
-    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+    permission_classes = [permissions.IsAuthenticated]
+    serializer_class = MatchSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        u = self.request.user
+        return Match.objects.filter(Q(user1=u) | Q(user2=u))
 
     def perform_create(self, serializer):
         serializer.save(user1=self.request.user)
 
-    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
+    def _respond(self, request, new_status):
+        match = self.get_object()
+        if match.user2 != request.user:
+            raise PermissionDenied("Only the invited user can respond.")
+        if match.status != 'pending':
+            return Response({'detail': f'Match is already {match.status}.'}, status=400)
+        match.status = new_status
+        match.save()
+        return Response(self.get_serializer(match).data)
+
+    @action(detail=True, methods=['post'])
+    def accept(self, request, pk=None):
+        return self._respond(request, 'accepted')
+
+    @action(detail=True, methods=['post'])
+    def reject(self, request, pk=None):
+        return self._respond(request, 'rejected')
+
+    @action(detail=False, methods=['get'])
     def find_matches(self, request):
         direct = find_direct_matches(request.user)
         chains = find_chain_matches(request.user)
