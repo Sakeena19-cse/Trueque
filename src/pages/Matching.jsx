@@ -80,13 +80,10 @@ function Matching() {
   const [search, setSearch] = useState("");
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
 
-  const [learningSkills, setLearningSkills] = useState(
-    () => getSavedData("truequeLearningSkills")
-  );
-
-  const [teachingSkills, setTeachingSkills] = useState(
-    () => getSavedData("truequeTeachingSkills")
-  );
+  // Learning / teaching lists now come from the backend
+  const [learningSkills, setLearningSkills] = useState([]);
+  const [teachingSkills, setTeachingSkills] = useState([]);
+  const [userSkills, setUserSkills] = useState([]);
 
   const [matches, setMatches] = useState(
     () => getSavedData("truequeMatches")
@@ -117,8 +114,60 @@ function Matching() {
     }
   };
 
+  // LOAD THE LOGGED-IN USER'S SKILLS FROM THE BACKEND
+  const loadSkills = async () => {
+    try {
+      const [usRes, skRes] = await Promise.all([
+        apiFetch("/skills/user-skills/"),
+        apiFetch("/skills/skills/"),
+      ]);
+      const usData = await usRes.json();
+      const skData = await skRes.json();
+      const us = Array.isArray(usData) ? usData : usData.results || [];
+      const sk = Array.isArray(skData) ? skData : skData.results || [];
+      const nameById = Object.fromEntries(sk.map((s) => [s.id, s.name]));
+
+      const named = us
+        .map((u) => {
+          const isObj = typeof u.skill === "object" && u.skill !== null;
+          return {
+            id: u.id,
+            type: u.skill_type,
+            name:
+              u.skill_name ||
+              (isObj ? u.skill.name : nameById[u.skill]),
+          };
+        })
+        .filter((u) => u.name);
+
+      setUserSkills(named);
+      setLearningSkills(
+        named.filter((u) => u.type === "wanting").map((u) => u.name)
+      );
+      setTeachingSkills(
+        named.filter((u) => u.type === "offering").map((u) => u.name)
+      );
+    } catch (err) {
+      console.warn("Could not load skills:", err);
+    }
+  };
+  const removeSkill = async (name, type) => {
+    const target = userSkills.find(
+      (u) => u.name === name && u.type === type
+    );
+    if (!target) return;
+
+    await apiFetch(`/skills/user-skills/${target.id}/`, {
+      method: "DELETE",
+    });
+
+    loadSkills();
+    loadMatches();
+  };
+
   useEffect(() => {
     loadMatches();
+    loadSkills();
   }, []);
 
   const respondToMatch = async (id, action) => {
@@ -150,21 +199,7 @@ function Matching() {
         r.status !== "rejected"
     );
 
-  // SAVE DATA
-  useEffect(() => {
-    localStorage.setItem(
-      "truequeLearningSkills",
-      JSON.stringify(learningSkills)
-    );
-  }, [learningSkills]);
-
-  useEffect(() => {
-    localStorage.setItem(
-      "truequeTeachingSkills",
-      JSON.stringify(teachingSkills)
-    );
-  }, [teachingSkills]);
-
+  // SAVE DATA (local "Create Match" list only)
   useEffect(() => {
     localStorage.setItem(
       "truequeMatches",
@@ -276,8 +311,6 @@ function Matching() {
         });
         skill = await createRes.json();
       }
-
-      // 2. attach it to the logged-in user
       await apiFetch("/skills/user-skills/", {
         method: "POST",
         body: JSON.stringify({
@@ -287,7 +320,8 @@ function Matching() {
         }),
       });
 
-      // 3. refresh suggestions
+      // 3. refresh my skills and suggestions
+      await loadSkills();
       loadMatches();
     } catch (err) {
       console.warn("Could not save skill to backend:", err);
@@ -297,22 +331,12 @@ function Matching() {
   // ADD LEARNING SKILL
   const addLearningSkill = (skill) => {
     if (!learningSkills.includes(skill)) saveToBackend(skill, "wanting");
-
-    setLearningSkills((previous) =>
-      previous.includes(skill) ? previous : [...previous, skill]
-    );
-
     setSelectedSkill(skill);
   };
 
   // ADD TEACHING SKILL
   const addTeachingSkill = (skill) => {
     if (!teachingSkills.includes(skill)) saveToBackend(skill, "offering");
-
-    setTeachingSkills((previous) =>
-      previous.includes(skill) ? previous : [...previous, skill]
-    );
-
     setSelectedSkill(skill);
   };
 
@@ -479,7 +503,9 @@ function Matching() {
         </div>
 
         <div className="skill-stat-card">
-          <strong>{matches.length}</strong>
+          <strong>
+            {realMatches.filter((m) => m.status === "accepted").length}
+          </strong>
           <p>My Matches</p>
         </div>
 
@@ -685,7 +711,6 @@ function Matching() {
         </div>
 
       </section>
-
       {/* REAL MATCHES FROM THE BACKEND */}
 
       <section className="my-skills-section">
@@ -776,11 +801,7 @@ function Matching() {
                 <span>{skill}</span>
 
                 <button
-                  onClick={() =>
-                    setLearningSkills((previous) =>
-                      previous.filter((item) => item !== skill)
-                    )
-                  }
+                  onClick={() => removeSkill(skill, "wanting")}
                 >
                   Remove
                 </button>
@@ -812,11 +833,7 @@ function Matching() {
                 <span>{skill}</span>
 
                 <button
-                  onClick={() =>
-                    setTeachingSkills((previous) =>
-                      previous.filter((item) => item !== skill)
-                    )
-                  }
+                  onClick={() => removeSkill(skill, "offering")}
                 >
                   Remove
                 </button>
