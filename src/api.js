@@ -3,13 +3,14 @@ export const API_URL = "http://127.0.0.1:8000/api";
 export function saveTokens({ access, refresh }) {
   localStorage.setItem("access", access);
   localStorage.setItem("refresh", refresh);
+  window.dispatchEvent(new Event("authChange"));
 }
 
 export function clearTokens() {
   localStorage.removeItem("access");
   localStorage.removeItem("refresh");
+  window.dispatchEvent(new Event("authChange"));
 }
-
 export function isLoggedIn() {
   return !!localStorage.getItem("access");
 }

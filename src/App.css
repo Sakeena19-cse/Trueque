@@ -3071,3 +3071,52 @@ a {
     width: 100%;
   }
 }
+.account-menu {
+  position: relative;
+}
+
+.account-menu-button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 190px;
+  background: #ffffff;
+  border: 1px solid #BAE6FD;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(16, 31, 64, 0.15);
+  padding: 8px;
+  z-index: 1000;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  text-align: left;
+  text-decoration: none;
+  color: #101F40;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  background: #BAE6FD;
+}
+
+.account-dropdown .delete-account-option {
+  color: #DC2626;
+}
