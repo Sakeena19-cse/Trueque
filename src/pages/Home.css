@@ -960,5 +960,10 @@
     justify-content: center;
   }
 }
+/* Hide Chat and Whiteboard quick links from Home Hero */
+
+.hero-quick-links {
+  display: none !important;
+}
 
 

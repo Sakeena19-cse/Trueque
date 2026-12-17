@@ -27,7 +27,7 @@ function Home() {
           </p>
 
           <h1>
-            "Ctrl+Z your confusion"
+            "Ctrl+Z your confusion
             <br />
             <span>Ctrl+Shift+skills"</span>
           </h1>
@@ -39,6 +39,7 @@ function Home() {
           </p>
 
           <div className="home-hero-buttons">
+
             <Link to="/register" className="home-primary-button">
               Join TRUEQUE →
             </Link>
@@ -46,18 +47,7 @@ function Home() {
             <Link to="/matching" className="home-secondary-button">
               Explore Skills
             </Link>
-          </div>
 
-          <div className="hero-quick-links">
-            <Link to="/chat" className="hero-quick-link">
-              <span className="hero-quick-icon">💬</span>
-              <span>Chat</span>
-            </Link>
-
-            <Link to="/whiteboard" className="hero-quick-link">
-              <span className="hero-quick-icon">✎</span>
-              <span>Whiteboard</span>
-            </Link>
           </div>
 
         </div>
@@ -65,6 +55,7 @@ function Home() {
 
       {/* ================= WELCOME SECTION ================= */}
       <section className="welcome-section">
+
         <div className="welcome-container">
 
           <p className="home-section-label">
@@ -126,6 +117,7 @@ function Home() {
       <section className="home-skills-section">
 
         <div className="home-section-heading">
+
           <div>
             <p className="home-section-label">EXPLORE SKILLS</p>
             <h2>Skills for every learner</h2>
@@ -138,6 +130,7 @@ function Home() {
           <Link to="/matching" className="section-link">
             View All Skills →
           </Link>
+
         </div>
 
         <div className="home-skill-grid">
@@ -210,11 +203,13 @@ function Home() {
 
         <div className="features-heading">
           <p className="home-section-label">WHAT TRUEQUE OFFERS</p>
+
           <h2>
             Everything you need
             <br />
             to exchange skills
           </h2>
+
           <p>
             From finding the right skill partner
             to verifying your knowledge, TRUEQUE
@@ -468,6 +463,7 @@ function Home() {
         </div>
 
         <div className="final-cta-buttons">
+
           <Link to="/register" className="final-primary-button">
             Create Account →
           </Link>
@@ -475,8 +471,8 @@ function Home() {
           <Link to="/login" className="final-secondary-button">
             Login
           </Link>
-        </div>
 
+        </div>
       </section>
 
     </div>
