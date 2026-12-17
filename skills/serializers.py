@@ -14,5 +14,8 @@ class UserSkillSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = UserSkill
-        fields = ['id', 'username', 'skill', 'skill_name', 'proficiency', 'skill_type', 'created_at']
-        read_only_fields = ['id', 'created_at']
+        fields = [
+            'id', 'username', 'skill', 'skill_name', 'proficiency',
+            'skill_type', 'is_verified', 'verified_at', 'created_at',
+        ]
+        read_only_fields = ['id', 'is_verified', 'verified_at', 'created_at']

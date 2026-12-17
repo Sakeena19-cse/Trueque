@@ -201,6 +201,13 @@ function Dashboard() {
         teachingSkills: userSkills
           .filter((s) => s.skill_type === "offering")
           .map((s) => s.skill_name),
+        verifiedSkills: [
+          ...new Set(
+            userSkills
+              .filter((s) => s.is_verified)
+              .map((s) => s.skill_name)
+          ),
+        ],
         matches: allMatches
           .filter((m) => m.status === "accepted")
           .map((m) => `${m.user1_username} ↔ ${m.user2_username}`),

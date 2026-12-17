@@ -26,9 +26,12 @@ def code_mentor_view(request):
 @permission_classes([IsAuthenticated])
 def start_skill_verification_view(request, user_skill_id):
     user_skill = get_object_or_404(UserSkill, id=user_skill_id, user=request.user)
-    quiz = start_verification_quiz(user_skill)
+    level = request.data.get('level')
+    if level not in ('beginner', 'intermediate', 'advanced'):
+        level = None
+    quiz = start_verification_quiz(user_skill, level)
     questions = [
-        {"id": q.id, "text": q.text, "difficulty": q.difficulty}
+        {"id": q.id, "text": q.text, "options": q.options, "difficulty": q.difficulty}
         for q in quiz.questions.all()
     ]
     return Response({"quiz_id": quiz.id, "room_code": quiz.room_code, "questions": questions})
