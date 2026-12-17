@@ -24,8 +24,6 @@ export default function Header() {
         <Link to="/profile">Profile</Link>
         <Link to="/quiz">Quiz</Link>
         <Link to="/session">Session</Link>
-        <Link to="/chat">Chat</Link>
-        <Link to="/whiteboard">Whiteboard</Link>
         <Link to="/login">Login</Link>
 
         <Link to="/register" className="nav-button">
