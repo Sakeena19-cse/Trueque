@@ -219,6 +219,8 @@ function Session() {
   return (
     <div className="session-page">
 
+      {/* HERO SECTION */}
+
       <section className="session-hero">
         <div className="session-hero-content">
 
@@ -237,6 +239,64 @@ function Session() {
             exchange knowledge through a structured
             TRUEQUE learning session.
           </p>
+
+          {/* CHAT & WHITEBOARD QUICK ACCESS */}
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+              marginTop: "22px",
+              flexWrap: "wrap"
+            }}
+          >
+
+            <Link
+              to="/chat"
+              aria-label="Open Chat"
+              title="Open Chat"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "10px 18px",
+                borderRadius: "30px",
+                background: "#FFFFFF",
+                color: "#182B59",
+                border: "1px solid #BAE6FD",
+                textDecoration: "none",
+                fontWeight: "600",
+                fontSize: "14px"
+              }}
+            >
+              <span style={{ fontSize: "19px" }}>💬</span>
+              Chat
+            </Link>
+
+            <Link
+              to="/whiteboard"
+              aria-label="Open Whiteboard"
+              title="Open Whiteboard"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "10px 18px",
+                borderRadius: "30px",
+                background: "#FFFFFF",
+                color: "#182B59",
+                border: "1px solid #BAE6FD",
+                textDecoration: "none",
+                fontWeight: "600",
+                fontSize: "14px"
+              }}
+            >
+              <span style={{ fontSize: "19px" }}>✎</span>
+              Whiteboard
+            </Link>
+
+          </div>
 
         </div>
       </section>
@@ -470,6 +530,8 @@ function Session() {
                   </Link>
 
                 </div>
+
+                {/* RATING & REVIEWS */}
 
                 <div className="trueque-review-section">
 
