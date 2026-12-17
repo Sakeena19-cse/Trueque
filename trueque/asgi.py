@@ -1,12 +1,3 @@
-"""
-ASGI config for quizbattle project.
-
-It exposes the ASGI callable as a module-level variable named ``application``.
-
-For more information on this file, see
-https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/
-"""
-
 import os
 
 from django.core.asgi import get_asgi_application
@@ -18,9 +9,11 @@ from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
 from quiz.routing import websocket_urlpatterns as quiz_ws
 from chat.routing import websocket_urlpatterns as chat_ws
+from chat.middleware import JWTAuthMiddleware
+
 application = ProtocolTypeRouter({
     "http": django_asgi_app,
     "websocket": AuthMiddlewareStack(
-        URLRouter(quiz_ws + chat_ws)  
+        JWTAuthMiddleware(URLRouter(quiz_ws + chat_ws))
     ),
 })

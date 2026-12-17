@@ -40,6 +40,7 @@ function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/chat" element={<Chat />} />
+            <Route path="/chat/:id" element={<Chat />} />
             <Route path="/help" element={<Help />} />
             <Route path="/certificate" element={<Certificate />} />
           </Routes>
