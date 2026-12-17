@@ -910,3 +910,55 @@
   font-size: 17px;
 }
 
+/* ================= CENTER HERO CONTENT ================= */
+
+.home-hero {
+  justify-content: center;
+}
+
+.home-hero-content {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hero h1 {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-hero-description {
+  margin: 28px auto 32px;
+  text-align: center;
+}
+
+.home-hero-buttons {
+  justify-content: center;
+}
+
+.hero-quick-links {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+  .home-hero-content {
+    width: 90%;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(36px, 9vw, 48px);
+  }
+
+  .hero-quick-links {
+    justify-content: center;
+  }
+}
+
+
