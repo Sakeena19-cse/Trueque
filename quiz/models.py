@@ -41,6 +41,7 @@ class Question(models.Model):
         default="medium"
     )
     correct_answer = models.CharField(max_length=255)
+    options = models.JSONField(default=list, blank=True)
     order = models.PositiveIntegerField(default=0)
 
     def __str__(self):
