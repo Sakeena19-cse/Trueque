@@ -59,6 +59,19 @@ return (
       </div>  
 
     </div>  
+
+<div className="hero-quick-links">
+  <Link to="/chat" className="hero-quick-link">
+    <span className="hero-quick-icon">💬</span>
+    <span>Chat</span>
+  </Link>
+
+  <Link to="/whiteboard" className="hero-quick-link">
+    <span className="hero-quick-icon">✎</span>
+    <span>Whiteboard</span>
+  </Link>
+</div>
+
   </section>  
 
 

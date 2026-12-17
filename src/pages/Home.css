@@ -876,3 +876,37 @@
     width: 100%;
   }
 }
+
+/* HERO QUICK ACCESS - CHAT & WHITEBOARD */
+
+.hero-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.hero-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid #BAE6FD;
+  border-radius: 30px;
+  background: #FFFFFF;
+  color: #182B59;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.hero-quick-link:hover {
+  background: #BAE6FD;
+  transform: translateY(-3px);
+}
+
+.hero-quick-icon {
+  font-size: 17px;
+}
+
