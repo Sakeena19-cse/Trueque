@@ -84,6 +84,7 @@ function Matching() {
   const [learningSkills, setLearningSkills] = useState([]);
   const [teachingSkills, setTeachingSkills] = useState([]);
   const [userSkills, setUserSkills] = useState([]);
+  const [verifiedSkills, setVerifiedSkills] = useState([]);
 
   const [matches, setMatches] = useState(
     () => getSavedData("truequeMatches")
@@ -133,6 +134,7 @@ function Matching() {
           return {
             id: u.id,
             type: u.skill_type,
+            verified: u.is_verified,
             name:
               u.skill_name ||
               (isObj ? u.skill.name : nameById[u.skill]),
@@ -146,6 +148,9 @@ function Matching() {
       );
       setTeachingSkills(
         named.filter((u) => u.type === "offering").map((u) => u.name)
+      );
+      setVerifiedSkills(
+        named.filter((u) => u.verified).map((u) => u.name)
       );
     } catch (err) {
       console.warn("Could not load skills:", err);
@@ -798,7 +803,10 @@ function Matching() {
 
               <div className="my-skill-item" key={skill}>
 
-                <span>{skill}</span>
+                <span>
+                  {skill}
+                  {verifiedSkills.includes(skill) && " ✓ Verified"}
+                </span>
 
                 <button
                   onClick={() => removeSkill(skill, "wanting")}
@@ -829,8 +837,10 @@ function Matching() {
             teachingSkills.map((skill) => (
 
               <div className="my-skill-item" key={skill}>
-
-                <span>{skill}</span>
+                <span>
+                  {skill}
+                  {verifiedSkills.includes(skill) && " ✓ Verified"}
+                </span>
 
                 <button
                   onClick={() => removeSkill(skill, "offering")}

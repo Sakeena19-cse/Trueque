@@ -23,6 +23,7 @@ function Profile() {
 
   const [learningSkills, setLearningSkills] = useState([]);
   const [teachingSkills, setTeachingSkills] = useState([]);
+  const [verifiedNames, setVerifiedNames] = useState([]);
 
   // LOAD PROFILE (backend account + locally saved extras for this user)
   useEffect(() => {
@@ -81,6 +82,7 @@ function Profile() {
             const isObj = typeof u.skill === "object" && u.skill !== null;
             return {
               type: u.skill_type,
+              verified: u.is_verified,
               name:
                 u.skill_name ||
                 (isObj ? u.skill.name : nameById[u.skill]),
@@ -93,6 +95,9 @@ function Profile() {
         );
         setTeachingSkills(
           named.filter((u) => u.type === "offering").map((u) => u.name)
+        );
+        setVerifiedNames(
+          named.filter((u) => u.verified).map((u) => u.name)
         );
       } catch (err) {
         console.warn("Could not load skills:", err);
@@ -442,8 +447,13 @@ function Profile() {
                 <div className="profile-skill-item" key={index}>
                   <span className="profile-skill-icon">📖</span>
                   <div>
-                    <h3>{skill}</h3>
-                    <span>Learning</span>
+                    <h3>
+                      {skill}
+                      {verifiedNames.includes(skill) && " ✓"}
+                    </h3>
+                    <span>
+                      Learning{verifiedNames.includes(skill) ? " · Verified" : ""}
+                    </span>
                   </div>
                 </div>
               ))
@@ -460,8 +470,13 @@ function Profile() {
                 <div className="profile-skill-item" key={index}>
                   <span className="profile-skill-icon">⭐</span>
                   <div>
-                    <h3>{skill}</h3>
-                    <span>Teaching</span>
+                   <h3>
+                      {skill}
+                      {verifiedNames.includes(skill) && " ✓"}
+                    </h3>
+                    <span>
+                      Teaching{verifiedNames.includes(skill) ? " · Verified" : ""}
+                    </span>
                   </div>
                 </div>
               ))
