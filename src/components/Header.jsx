@@ -9,6 +9,7 @@ export default function Header() {
 
   const [loggedIn, setLoggedIn] = useState(isLoggedIn());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   useEffect(() => {
     const updateAuth = () => setLoggedIn(isLoggedIn());
@@ -22,67 +23,90 @@ export default function Header() {
     };
   }, []);
 
+  const closeMenus = () => {
+    setMenuOpen(false);
+    setAccountOpen(false);
+  };
+
   const handleLogout = () => {
     clearTokens();
-    setMenuOpen(false);
+    closeMenus();
     navigate("/login");
   };
 
   const handleDeleteAccount = () => {
     const confirmed = window.confirm(
-      "Are you sure you want to delete your TRUEQUE account? This action cannot be completed permanently without account deletion support."
+      "Are you sure you want to delete your TRUEQUE account?"
     );
 
     if (confirmed) {
-      alert(
+      window.alert(
         "Permanent account deletion is not configured yet. Please contact the administrator."
       );
     }
 
-    setMenuOpen(false);
+    closeMenus();
   };
 
   return (
     <header className="site-header">
-      <Link to="/" className="logo-area">
+      <Link to="/" className="logo-area" onClick={closeMenus}>
         <img src={logo} alt="TRUEQUE" className="header-logo" />
         <span className="logo-text">TRUEQUE</span>
       </Link>
 
-      <nav className="nav-links">
-        <Link to="/">Home</Link>
+      <button
+        type="button"
+        className="mobile-menu-button"
+        aria-label="Toggle navigation"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
+
+      <nav className={`nav-links ${menuOpen ? "mobile-open" : ""}`}>
+        <Link to="/" onClick={closeMenus}>Home</Link>
 
         {loggedIn ? (
           <>
-            <Link to="/dashboard">Dashboard</Link>
-            <Link to="/matching">Skills</Link>
-            <Link to="/profile">Profile</Link>
-            <Link to="/quiz">Quiz</Link>
-            <Link to="/session">Session</Link>
+            <Link to="/dashboard" onClick={closeMenus}>Dashboard</Link>
+            <Link to="/matching" onClick={closeMenus}>Skills</Link>
+            <Link to="/quiz" onClick={closeMenus}>Quiz</Link>
+            <Link to="/session" onClick={closeMenus}>Session</Link>
 
             <div className="account-menu">
               <button
                 type="button"
                 className="account-menu-button"
-                onClick={() => setMenuOpen(!menuOpen)}
+                aria-expanded={accountOpen}
+                onClick={() => setAccountOpen(!accountOpen)}
               >
-                My Account ▾
+                My Account <span>▾</span>
               </button>
 
-              {menuOpen && (
+              {accountOpen && (
                 <div className="account-dropdown">
-                  <Link to="/profile" onClick={() => setMenuOpen(false)}>
+                  <Link to="/profile" onClick={closeMenus}>
                     My Profile
                   </Link>
 
                   <button
                     type="button"
                     onClick={() => {
-                      setMenuOpen(false);
+                      closeMenus();
                       navigate("/profile");
                     }}
                   >
-                    Account Settings
+                    Settings
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleDeleteAccount}
+                    className="delete-account-option"
+                  >
+                    Delete Account
                   </button>
 
                   <button
@@ -91,22 +115,18 @@ export default function Header() {
                   >
                     Logout
                   </button>
-
-                  <button
-                    type="button"
-                    className="delete-account-option"
-                    onClick={handleDeleteAccount}
-                  >
-                    Delete Account
-                  </button>
                 </div>
               )}
             </div>
           </>
         ) : (
           <>
-            <Link to="/login">Login</Link>
-            <Link to="/register" className="nav-button">
+            <Link to="/login" onClick={closeMenus}>Login</Link>
+            <Link
+              to="/register"
+              className="nav-button"
+              onClick={closeMenus}
+            >
               Sign Up
             </Link>
           </>
