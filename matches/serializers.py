@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from .models import Match, Session, Review
 
+
 class MatchSerializer(serializers.ModelSerializer):
     user1_username = serializers.CharField(source='user1.username', read_only=True)
     user2_username = serializers.CharField(source='user2.username', read_only=True)
@@ -10,7 +11,18 @@ class MatchSerializer(serializers.ModelSerializer):
         fields = ['id', 'user1', 'user1_username', 'user2', 'user2_username',
                   'user1_skill', 'user2_skill', 'status', 'is_chain_match',
                   'created_at', 'updated_at']
-        read_only_fields = ['id', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'user1', 'status', 'is_chain_match',
+                            'created_at', 'updated_at']
+
+    def validate(self, data):
+        me = self.context['request'].user
+        if data['user2'] == me:
+            raise serializers.ValidationError("You can't match with yourself.")
+        if data['user1_skill'].user != me:
+            raise serializers.ValidationError("user1_skill must be one of your skills.")
+        if data['user2_skill'].user != data['user2']:
+            raise serializers.ValidationError("user2_skill must belong to user2.")
+        return data
 
 
 class SessionSerializer(serializers.ModelSerializer):
@@ -22,6 +34,7 @@ class SessionSerializer(serializers.ModelSerializer):
                   'created_at', 'room_id', 'video_call_url', 'learning_confirmed']
         read_only_fields = ['id', 'created_at', 'room_id',
                             'video_call_url', 'learning_confirmed']
+
 
 class ReviewSerializer(serializers.ModelSerializer):
     reviewer_username = serializers.CharField(source='reviewer.username', read_only=True)

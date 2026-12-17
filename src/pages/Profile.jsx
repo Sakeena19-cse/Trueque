@@ -1,51 +1,107 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { apiFetch } from "../api";
+
+const emptyProfile = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  mobile: "",
+  qualification: "",
+  location: "",
+  username: "",
+  photo: "",
+};
 
 function Profile() {
-  const [isEditing, setIsEditing] = useState(true);
+  const [isEditing, setIsEditing] = useState(false);
   const [message, setMessage] = useState("");
+  const [meId, setMeId] = useState(null);
 
-  const [profile, setProfile] = useState(() => {
-    const savedProfile = localStorage.getItem("truequeProfile");
+  const [profile, setProfile] = useState(emptyProfile);
+  const [formData, setFormData] = useState(emptyProfile);
 
-    return savedProfile
-      ? JSON.parse(savedProfile)
-      : {
-          firstName: "",
-          lastName: "",
-          email: "",
-          mobile: "",
-          qualification: "",
-          location: "",
-          username: "",
-          photo: "",
-        };
-  });
+  const [learningSkills, setLearningSkills] = useState([]);
+  const [teachingSkills, setTeachingSkills] = useState([]);
 
-  const [formData, setFormData] = useState(profile);
-  const [learningSkills, setLearningSkills] = useState(() => {
-  try {
-    return JSON.parse(
-      localStorage.getItem("truequeLearningSkills") || "[]"
-    );
-  } catch {
-    return [];
-  }
-});
-
-const [teachingSkills, setTeachingSkills] = useState(() => {
-  try {
-    return JSON.parse(
-      localStorage.getItem("truequeTeachingSkills") || "[]"
-    );
-  } catch {
-    return [];
-  }
-});
-
+  // LOAD PROFILE (backend account + locally saved extras for this user)
   useEffect(() => {
-    setFormData(profile);
-  }, [profile]);
+    const loadProfile = async () => {
+      try {
+        const res = await apiFetch("/auth/me/");
+        if (!res.ok) return;
+        const me = await res.json();
+        setMeId(me.id);
+
+        let extras = null;
+        try {
+          extras = JSON.parse(
+            localStorage.getItem(`truequeProfile_${me.id}`)
+          );
+        } catch {
+          extras = null;
+        }
+
+        const merged = {
+          ...emptyProfile,
+          firstName: me.first_name || "",
+          lastName: me.last_name || "",
+          email: me.email || "",
+          username: me.username || "",
+          mobile: me.mobile || "",
+          qualification: me.qualification || "",
+          location: me.location || "",
+          photo: extras?.photo || "",
+        };
+
+        setProfile(merged);
+        setFormData(merged);
+        // open the form straight away if the profile is still incomplete
+        setIsEditing(!(merged.firstName && merged.mobile));
+      } catch (err) {
+        console.warn("Could not load profile:", err);
+      }
+    };
+
+    // LOAD SKILLS FROM THE BACKEND
+    const loadSkills = async () => {
+      try {
+        const [usRes, skRes] = await Promise.all([
+          apiFetch("/skills/user-skills/"),
+          apiFetch("/skills/skills/"),
+        ]);
+        const usData = await usRes.json();
+        const skData = await skRes.json();
+        const us = Array.isArray(usData) ? usData : usData.results || [];
+        const sk = Array.isArray(skData) ? skData : skData.results || [];
+        const nameById = Object.fromEntries(sk.map((s) => [s.id, s.name]));
+
+        const named = us
+          .map((u) => {
+            const isObj = typeof u.skill === "object" && u.skill !== null;
+            return {
+              type: u.skill_type,
+              name:
+                u.skill_name ||
+                (isObj ? u.skill.name : nameById[u.skill]),
+            };
+          })
+          .filter((u) => u.name);
+
+        setLearningSkills(
+          named.filter((u) => u.type === "wanting").map((u) => u.name)
+        );
+        setTeachingSkills(
+          named.filter((u) => u.type === "offering").map((u) => u.name)
+        );
+      } catch (err) {
+        console.warn("Could not load skills:", err);
+      }
+    };
+
+    loadProfile();
+    loadSkills();
+  }, []);
 
   const handleChange = (e) => {
     setFormData({
@@ -81,13 +137,15 @@ const [teachingSkills, setTeachingSkills] = useState(() => {
     }
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
 
-    if (!formData.firstName.trim() ||
-        !formData.lastName.trim() ||
-        !formData.email.trim() ||
-        !formData.mobile.trim()) {
+    if (
+      !formData.firstName.trim() ||
+      !formData.lastName.trim() ||
+      !formData.email.trim() ||
+      !formData.mobile.trim()
+    ) {
       setMessage("Please fill all required fields.");
       return;
     }
@@ -101,15 +159,43 @@ const [teachingSkills, setTeachingSkills] = useState(() => {
       setMessage("Enter a valid 10-digit mobile number.");
       return;
     }
+    // extras stay on this device, saved per account
+    try {
+      localStorage.setItem(
+        `truequeProfile_${meId}`,
+        JSON.stringify({ photo: formData.photo })
+      );
+    } catch {
+      setMessage("Could not save the photo. Try a smaller image.");
+      return;
+    }
 
-    localStorage.setItem(
-      "truequeProfile",
-      JSON.stringify(formData)
-    );
+    // name and email go to the backend
+    let synced = false;
+    try {
+      const res = await apiFetch("/auth/me/", {
+        method: "PATCH",
+       body: JSON.stringify({
+          first_name: formData.firstName.trim(),
+          last_name: formData.lastName.trim(),
+          email: formData.email.trim(),
+          mobile: formData.mobile.trim(),
+          qualification: formData.qualification.trim(),
+          location: formData.location.trim(),
+        }),
+      });
+      synced = res.ok;
+    } catch {
+      synced = false;
+    }
 
     setProfile(formData);
     setIsEditing(false);
-    setMessage("Profile updated successfully!");
+    setMessage(
+      synced
+        ? "Profile updated successfully!"
+        : "Saved on this device. Name and email could not be updated on the server yet."
+    );
   };
 
   const handleCancel = () => {
@@ -156,12 +242,14 @@ const [teachingSkills, setTeachingSkills] = useState(() => {
               ) : (
                 displayName
                   ? displayName.charAt(0).toUpperCase()
+                  : profile.username
+                  ? profile.username.charAt(0).toUpperCase()
                   : "?"
               )}
             </div>
 
             <div>
-              <h2>{displayName || "Student Name"}</h2>
+              <h2>{displayName || profile.username || "Student Name"}</h2>
               <p>
                 {profile.username
                   ? `@${profile.username}`
@@ -299,10 +387,8 @@ const [teachingSkills, setTeachingSkills] = useState(() => {
                   <input
                     type="text"
                     name="username"
-                    placeholder="Create username"
                     value={formData.username}
-                    onChange={handleChange}
-                    disabled={!isEditing}
+                    disabled
                   />
                 </div>
 
@@ -337,59 +423,57 @@ const [teachingSkills, setTeachingSkills] = useState(() => {
         </div>
 
         <aside className="profile-sidebar">
-          
+
           <div className="profile-side-card">
 
-  <p className="section-label">MY SKILLS</p>
-  <h2>Skills & Verification</h2>
+            <p className="section-label">MY SKILLS</p>
+            <h2>Skills & Verification</h2>
 
-  <p>
-    Your learning and teaching skills in TRUEQUE.
-  </p>
+            <p>
+              Your learning and teaching skills in TRUEQUE.
+            </p>
 
-  <h3 style={{ marginTop: "22px" }}>
-    📚 Skills I Want to Learn
-  </h3>
+            <h3 style={{ marginTop: "22px" }}>
+              📚 Skills I Want to Learn
+            </h3>
 
-  {learningSkills.length > 0 ? (
-    learningSkills.map((skill, index) => (
-      <div className="profile-skill-item" key={index}>
-        <span className="profile-skill-icon">📖</span>
-        <div>
-          <h3>{skill}</h3>
-          <span>Learning</span>
-        </div>
-      </div>
-    ))
-  ) : (
-    <p>No learning skills added yet.</p>
-  )}
+            {learningSkills.length > 0 ? (
+              learningSkills.map((skill, index) => (
+                <div className="profile-skill-item" key={index}>
+                  <span className="profile-skill-icon">📖</span>
+                  <div>
+                    <h3>{skill}</h3>
+                    <span>Learning</span>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p>No learning skills added yet.</p>
+            )}
 
-  <h3 style={{ marginTop: "25px" }}>
-    🎓 Skills I Can Teach
-  </h3>
+            <h3 style={{ marginTop: "25px" }}>
+              🎓 Skills I Can Teach
+            </h3>
 
-  {teachingSkills.length > 0 ? (
-    teachingSkills.map((skill, index) => (
-      <div className="profile-skill-item" key={index}>
-        <span className="profile-skill-icon">⭐</span>
-        <div>
-          <h3>{skill}</h3>
-          <span>Teaching</span>
-        </div>
-      </div>
-    ))
-  ) : (
-    <p>No teaching skills added yet.</p>
-  )}
+            {teachingSkills.length > 0 ? (
+              teachingSkills.map((skill, index) => (
+                <div className="profile-skill-item" key={index}>
+                  <span className="profile-skill-icon">⭐</span>
+                  <div>
+                    <h3>{skill}</h3>
+                    <span>Teaching</span>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p>No teaching skills added yet.</p>
+            )}
 
-  <Link to="/matching">
-    Manage My Skills →
-  </Link>
+            <Link to="/matching">
+              Manage My Skills →
+            </Link>
 
-</div>
-
-         
+          </div>
 
           <div className="profile-verification-card">
             <div className="verification-icon">✓</div>

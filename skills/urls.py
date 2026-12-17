@@ -3,6 +3,6 @@ from .views import SkillViewSet, UserSkillViewSet
 
 router = DefaultRouter()
 router.register(r'skills', SkillViewSet)
-router.register(r'user-skills', UserSkillViewSet)
+router.register(r'user-skills', UserSkillViewSet, basename='userskill')
 
 urlpatterns = router.urls

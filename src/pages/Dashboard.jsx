@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { apiFetch } from "../api";
 
 const STORAGE_KEY = "truequeDashboardData";
 
@@ -24,7 +25,12 @@ const getDashboardData = () => {
 };
 
 function Dashboard() {
-  const [data, setData] = useState(getDashboardData);
+  const [data, setData] = useState({
+  learningSkills: [],
+  teachingSkills: [],
+  matches: [],
+  verifiedSkills: [],
+});
 
   const [completedLearningSkills, setCompletedLearningSkills] = useState(() => {
     try {
@@ -172,19 +178,43 @@ function Dashboard() {
     setNotifications([]);
   };
 
-  useEffect(() => {
-    const updateDashboard = () => {
-      setData(getDashboardData());
-    };
+ useEffect(() => {
+  const loadDashboard = async () => {
+    try {
+      const skillsRes = await apiFetch("/skills/user-skills/");
+      const skillsData = await skillsRes.json();
+      const userSkills = Array.isArray(skillsData)
+        ? skillsData
+        : skillsData.results || [];
 
-    window.addEventListener("storage", updateDashboard);
-    window.addEventListener("focus", updateDashboard);
+      const matchesRes = await apiFetch("/matches/matches/");
+      const matchesData = await matchesRes.json();
+      const allMatches = Array.isArray(matchesData)
+        ? matchesData
+        : matchesData.results || [];
 
-    return () => {
-      window.removeEventListener("storage", updateDashboard);
-      window.removeEventListener("focus", updateDashboard);
-    };
-  }, []);
+      setData((previous) => ({
+        ...previous,
+        learningSkills: userSkills
+          .filter((s) => s.skill_type === "wanting")
+          .map((s) => s.skill_name),
+        teachingSkills: userSkills
+          .filter((s) => s.skill_type === "offering")
+          .map((s) => s.skill_name),
+        matches: allMatches
+          .filter((m) => m.status === "accepted")
+          .map((m) => `${m.user1_username} ↔ ${m.user2_username}`),
+      }));
+    } catch (err) {
+      console.warn("Could not load dashboard:", err);
+    }
+  };
+
+  loadDashboard();
+  window.addEventListener("focus", loadDashboard);
+
+  return () => window.removeEventListener("focus", loadDashboard);
+}, []);
 
   return (
     <div className="dashboard-page">
