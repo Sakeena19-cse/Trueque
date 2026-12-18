@@ -7,6 +7,16 @@ import heroImage from "../assets/trueque-hero.png";
 function Home() {
   return (
     <div className="trueque-home">
+      <div
+  style={{
+    background: "#38BDF8",
+    color: "#0B1B30",
+    padding: "20px",
+    fontWeight: "bold"
+  }}
+>
+  TEST HOME UPDATE
+</div>
       <section className="home-hero">
         <img src={heroImage} alt="Students learning together" className="home-hero-image" />
         <div className="home-hero-overlay"></div>
