@@ -52,12 +52,13 @@ export default function Header() {
           <div className="account-dropdown">
 
             <Link to="/" onClick={closeMenu}>Home</Link>
-            <Link to="/dashboard" onClick={closeMenu}>Dashboard</Link>
-            <Link to="/matching" onClick={closeMenu}>Skills</Link>
-            <Link to="/profile" onClick={closeMenu}>Profile</Link>
-            <Link to="/quiz" onClick={closeMenu}>Quiz</Link>
-            <Link to="/login" onClick={closeMenu}>Login</Link>
-            <Link to="/register" onClick={closeMenu}>Sign Up</Link>
+<Link to="/dashboard" onClick={closeMenu}>Dashboard</Link>
+<Link to="/matching" onClick={closeMenu}>Skills</Link>
+<Link to="/session" onClick={closeMenu}>Session</Link>
+<Link to="/profile" onClick={closeMenu}>Profile</Link>
+<Link to="/quiz" onClick={closeMenu}>Quiz</Link>
+<Link to="/login" onClick={closeMenu}>Login</Link>
+<Link to="/register" onClick={closeMenu}>Sign Up</Link>
 
             <div className="menu-divider"></div>
 
