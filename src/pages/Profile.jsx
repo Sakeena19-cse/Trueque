@@ -14,7 +14,7 @@ const emptyProfile = {
 };
 
 function Profile() {
-  const [isEditing, setIsEditing] = useState(false);
+ const [isEditing, setIsEditing] = useState(true);
   const [message, setMessage] = useState("");
   const [meId, setMeId] = useState(null);
 
@@ -30,7 +30,11 @@ function Profile() {
     const loadProfile = async () => {
       try {
         const res = await apiFetch("/auth/me/");
-        if (!res.ok) return;
+
+if (!res.ok) {
+  setIsEditing(true);
+  return;
+}
         const me = await res.json();
         setMeId(me.id);
 
@@ -60,8 +64,9 @@ function Profile() {
         // open the form straight away if the profile is still incomplete
         setIsEditing(!(merged.firstName && merged.mobile));
       } catch (err) {
-        console.warn("Could not load profile:", err);
-      }
+  console.warn("Could not load profile:", err);
+  setIsEditing(true);
+}
     };
 
     // LOAD SKILLS FROM THE BACKEND
