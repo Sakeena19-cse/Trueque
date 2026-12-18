@@ -3275,3 +3275,68 @@ a {
   }
 }
 
+.header-menu-wrapper {
+  position: relative;
+  margin-left: auto;
+}
+
+.hamburger-button {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: #142B4A;
+  border: 1px solid #38BDF8;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.hamburger-button span {
+  width: 21px;
+  height: 2px;
+  background: #BAE6FD;
+  border-radius: 5px;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 220px;
+  padding: 12px;
+  background: #142B4A;
+  border: 1px solid #38BDF8;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  color: #BAE6FD;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  background: #0B1B30;
+  color: #38BDF8;
+}
+
+.menu-divider {
+  height: 1px;
+  background: #38BDF8;
+  margin: 8px 0;
+}
+

@@ -8,9 +8,11 @@ export default function Header() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const closeMenu = () => setMenuOpen(false);
+
   const handleLogout = () => {
     clearTokens();
-    setMenuOpen(false);
+    closeMenu();
     navigate("/login");
   };
 
@@ -23,60 +25,67 @@ export default function Header() {
       alert("Account deletion is not configured yet.");
     }
 
-    setMenuOpen(false);
+    closeMenu();
   };
 
   return (
     <header className="site-header">
-      <Link to="/" className="logo-area">
+      <Link to="/" className="logo-area" onClick={closeMenu}>
         <img src={logo} alt="TRUEQUE" className="header-logo" />
         <span className="logo-text">TRUEQUE</span>
       </Link>
 
-      <nav className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/dashboard">Dashboard</Link>
-        <Link to="/matching">Skills</Link>
-        <Link to="/profile">Profile</Link>
-        <Link to="/quiz">Quiz</Link>
-        <Link to="/login">Login</Link>
-        <Link to="/register" className="nav-button">
-          Sign Up
-        </Link>
+      <div className="header-menu-wrapper">
+        <button
+          type="button"
+          className="hamburger-button"
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-        <div className="account-menu">
-          <button
-            type="button"
-            className="account-menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            ⋮
-          </button>
+        {menuOpen && (
+          <div className="account-dropdown">
 
-          {menuOpen && (
-            <div className="account-dropdown">
-              <Link to="/profile" onClick={() => setMenuOpen(false)}>
-                My Account
-              </Link>
+            <Link to="/" onClick={closeMenu}>Home</Link>
+            <Link to="/dashboard" onClick={closeMenu}>Dashboard</Link>
+            <Link to="/matching" onClick={closeMenu}>Skills</Link>
+            <Link to="/profile" onClick={closeMenu}>Profile</Link>
+            <Link to="/quiz" onClick={closeMenu}>Quiz</Link>
+            <Link to="/login" onClick={closeMenu}>Login</Link>
+            <Link to="/register" onClick={closeMenu}>Sign Up</Link>
 
-              <Link to="/profile" onClick={() => setMenuOpen(false)}>
-                Settings
-              </Link>
+            <div className="menu-divider"></div>
 
-              <button
-                type="button"
-                onClick={handleDeleteAccount}
-              >
-                Delete Account
-              </button>
+            <Link to="/profile" onClick={closeMenu}>
+              My Account
+            </Link>
 
-              <button type="button" onClick={handleLogout}>
-                Log Out
-              </button>
-            </div>
-          )}
-        </div>
-      </nav>
+            <Link to="/profile" onClick={closeMenu}>
+              Settings
+            </Link>
+
+            <button
+              type="button"
+              onClick={handleDeleteAccount}
+            >
+              Delete Account
+            </button>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+            >
+              Log Out
+            </button>
+
+          </div>
+        )}
+      </div>
     </header>
   );
 }
