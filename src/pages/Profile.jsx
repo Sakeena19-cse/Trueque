@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { apiFetch } from "../api";
@@ -26,18 +25,16 @@ function Profile() {
   const [teachingSkills, setTeachingSkills] = useState([]);
   const [verifiedNames, setVerifiedNames] = useState([]);
 
-  // LOAD PROFILE
+  // LOAD PROFILE (backend account + locally saved extras for this user)
   useEffect(() => {
     const loadProfile = async () => {
       try {
         const res = await apiFetch("/auth/me/");
         if (!res.ok) return;
-
         const me = await res.json();
         setMeId(me.id);
 
         let extras = null;
-
         try {
           extras = JSON.parse(
             localStorage.getItem(`truequeProfile_${me.id}`)
@@ -60,44 +57,29 @@ function Profile() {
 
         setProfile(merged);
         setFormData(merged);
-
-        // Open editing mode if profile is incomplete
+        // open the form straight away if the profile is still incomplete
         setIsEditing(!(merged.firstName && merged.mobile));
-
       } catch (err) {
         console.warn("Could not load profile:", err);
       }
     };
 
-    // LOAD SKILLS
+    // LOAD SKILLS FROM THE BACKEND
     const loadSkills = async () => {
       try {
         const [usRes, skRes] = await Promise.all([
           apiFetch("/skills/user-skills/"),
           apiFetch("/skills/skills/"),
         ]);
-
         const usData = await usRes.json();
         const skData = await skRes.json();
-
-        const us = Array.isArray(usData)
-          ? usData
-          : usData.results || [];
-
-        const sk = Array.isArray(skData)
-          ? skData
-          : skData.results || [];
-
-        const nameById = Object.fromEntries(
-          sk.map((s) => [s.id, s.name])
-        );
+        const us = Array.isArray(usData) ? usData : usData.results || [];
+        const sk = Array.isArray(skData) ? skData : skData.results || [];
+        const nameById = Object.fromEntries(sk.map((s) => [s.id, s.name]));
 
         const named = us
           .map((u) => {
-            const isObj =
-              typeof u.skill === "object" &&
-              u.skill !== null;
-
+            const isObj = typeof u.skill === "object" && u.skill !== null;
             return {
               type: u.skill_type,
               verified: u.is_verified,
@@ -109,23 +91,14 @@ function Profile() {
           .filter((u) => u.name);
 
         setLearningSkills(
-          named
-            .filter((u) => u.type === "wanting")
-            .map((u) => u.name)
+          named.filter((u) => u.type === "wanting").map((u) => u.name)
         );
-
         setTeachingSkills(
-          named
-            .filter((u) => u.type === "offering")
-            .map((u) => u.name)
+          named.filter((u) => u.type === "offering").map((u) => u.name)
         );
-
         setVerifiedNames(
-          named
-            .filter((u) => u.verified)
-            .map((u) => u.name)
+          named.filter((u) => u.verified).map((u) => u.name)
         );
-
       } catch (err) {
         console.warn("Could not load skills:", err);
       }
@@ -135,17 +108,13 @@ function Profile() {
     loadSkills();
   }, []);
 
-  // HANDLE INPUT CHANGE
   const handleChange = (e) => {
-    const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
-  // HANDLE PROFILE PHOTO
   const handlePhoto = (e) => {
     const file = e.target.files[0];
 
@@ -163,17 +132,16 @@ function Profile() {
       const reader = new FileReader();
 
       reader.onloadend = () => {
-        setFormData((prev) => ({
-          ...prev,
+        setFormData({
+          ...formData,
           photo: reader.result,
-        }));
+        });
       };
 
       reader.readAsDataURL(file);
     }
   };
 
-  // SAVE PROFILE
   const handleSave = async (e) => {
     e.preventDefault();
 
@@ -196,8 +164,7 @@ function Profile() {
       setMessage("Enter a valid 10-digit mobile number.");
       return;
     }
-
-    // SAVE PHOTO LOCALLY
+    // extras stay on this device, saved per account
     try {
       localStorage.setItem(
         `truequeProfile_${meId}`,
@@ -208,13 +175,12 @@ function Profile() {
       return;
     }
 
-    // UPDATE PROFILE ON SERVER
+    // name and email go to the backend
     let synced = false;
-
     try {
       const res = await apiFetch("/auth/me/", {
         method: "PATCH",
-        body: JSON.stringify({
+       body: JSON.stringify({
           first_name: formData.firstName.trim(),
           last_name: formData.lastName.trim(),
           email: formData.email.trim(),
@@ -223,16 +189,13 @@ function Profile() {
           location: formData.location.trim(),
         }),
       });
-
       synced = res.ok;
-
     } catch {
       synced = false;
     }
 
     setProfile(formData);
     setIsEditing(false);
-
     setMessage(
       synced
         ? "Profile updated successfully!"
@@ -240,7 +203,6 @@ function Profile() {
     );
   };
 
-  // CANCEL EDITING
   const handleCancel = () => {
     setFormData(profile);
     setIsEditing(false);
@@ -279,23 +241,20 @@ function Profile() {
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    borderRadius: "50%",
+                    borderRadius: "50%"
                   }}
                 />
               ) : (
                 displayName
                   ? displayName.charAt(0).toUpperCase()
                   : profile.username
-                    ? profile.username.charAt(0).toUpperCase()
-                    : "?"
+                  ? profile.username.charAt(0).toUpperCase()
+                  : "?"
               )}
             </div>
 
             <div>
-              <h2>
-                {displayName || profile.username || "Student Name"}
-              </h2>
-
+              <h2>{displayName || profile.username || "Student Name"}</h2>
               <p>
                 {profile.username
                   ? `@${profile.username}`
@@ -316,7 +275,6 @@ function Profile() {
                 <p className="section-label">
                   PERSONAL INFORMATION
                 </p>
-
                 <h2>Your Details</h2>
               </div>
 
@@ -346,13 +304,11 @@ function Profile() {
               {isEditing && (
                 <div className="profile-field">
                   <label>Profile Photo</label>
-
                   <input
                     type="file"
                     accept="image/*"
                     onChange={handlePhoto}
                   />
-
                   <small>Maximum image size: 2 MB</small>
                 </div>
               )}
@@ -361,7 +317,6 @@ function Profile() {
 
                 <div className="profile-field">
                   <label>First Name *</label>
-
                   <input
                     type="text"
                     name="firstName"
@@ -374,7 +329,6 @@ function Profile() {
 
                 <div className="profile-field">
                   <label>Last Name *</label>
-
                   <input
                     type="text"
                     name="lastName"
@@ -387,7 +341,6 @@ function Profile() {
 
                 <div className="profile-field">
                   <label>Email ID *</label>
-
                   <input
                     type="email"
                     name="email"
@@ -400,7 +353,6 @@ function Profile() {
 
                 <div className="profile-field">
                   <label>Mobile Number *</label>
-
                   <input
                     type="tel"
                     name="mobile"
@@ -413,7 +365,6 @@ function Profile() {
 
                 <div className="profile-field">
                   <label>Qualification</label>
-
                   <input
                     type="text"
                     name="qualification"
@@ -426,7 +377,6 @@ function Profile() {
 
                 <div className="profile-field">
                   <label>Location</label>
-
                   <input
                     type="text"
                     name="location"
@@ -439,7 +389,6 @@ function Profile() {
 
                 <div className="profile-field">
                   <label>Username</label>
-
                   <input
                     type="text"
                     name="username"
@@ -451,14 +400,12 @@ function Profile() {
               </div>
 
               {isEditing && (
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "12px",
-                    marginTop: "25px",
-                    flexWrap: "wrap",
-                  }}
-                >
+                <div style={{
+                  display: "flex",
+                  gap: "12px",
+                  marginTop: "25px",
+                  flexWrap: "wrap"
+                }}>
                   <button
                     type="submit"
                     className="profile-save-button"
@@ -499,16 +446,13 @@ function Profile() {
               learningSkills.map((skill, index) => (
                 <div className="profile-skill-item" key={index}>
                   <span className="profile-skill-icon">📖</span>
-
                   <div>
                     <h3>
                       {skill}
                       {verifiedNames.includes(skill) && " ✓"}
                     </h3>
-
                     <span>
-                      Learning
-                      {verifiedNames.includes(skill) ? " · Verified" : ""}
+                      Learning{verifiedNames.includes(skill) ? " · Verified" : ""}
                     </span>
                   </div>
                 </div>
@@ -525,16 +469,13 @@ function Profile() {
               teachingSkills.map((skill, index) => (
                 <div className="profile-skill-item" key={index}>
                   <span className="profile-skill-icon">⭐</span>
-
                   <div>
-                    <h3>
+                   <h3>
                       {skill}
                       {verifiedNames.includes(skill) && " ✓"}
                     </h3>
-
                     <span>
-                      Teaching
-                      {verifiedNames.includes(skill) ? " · Verified" : ""}
+                      Teaching{verifiedNames.includes(skill) ? " · Verified" : ""}
                     </span>
                   </div>
                 </div>
@@ -550,20 +491,13 @@ function Profile() {
           </div>
 
           <div className="profile-verification-card">
-
             <div className="verification-icon">✓</div>
-
             <h3>Skill Verification</h3>
-
             <p>
               Complete quizzes to verify your skills
               and earn verification badges.
             </p>
-
-            <Link to="/quiz">
-              Take a Quiz →
-            </Link>
-
+            <Link to="/quiz">Take a Quiz →</Link>
           </div>
 
         </aside>
