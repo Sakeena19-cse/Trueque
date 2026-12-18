@@ -83,10 +83,11 @@ a {
   flex-shrink: 0;
 }
 
-.site-header {
-  min-height: 130px;
-  display: flex;
-  align-items: center;
+.header-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
 }
 
 .logo-text {
