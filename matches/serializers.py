@@ -44,4 +44,17 @@ class ReviewSerializer(serializers.ModelSerializer):
         model = Review
         fields = ['id', 'session', 'reviewer', 'reviewer_username', 'reviewee',
                   'reviewee_username', 'rating', 'feedback', 'created_at']
-        read_only_fields = ['id', 'created_at']
+        read_only_fields = ['id', 'reviewer', 'reviewee', 'created_at']
+
+    def validate(self, data):
+        me = self.context['request'].user
+        session = data['session']
+        match = session.match
+        if me not in (match.user1, match.user2):
+            raise serializers.ValidationError("You were not part of this session.")
+        if session.status != 'completed':
+            raise serializers.ValidationError("You can only review a completed session.")
+        if Review.objects.filter(session=session, reviewer=me).exists():
+            raise serializers.ValidationError("You already reviewed this session.")
+        data['reviewee'] = match.user2 if match.user1 == me else match.user1
+        return data

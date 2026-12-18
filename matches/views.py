@@ -7,6 +7,9 @@ from rest_framework.response import Response
 from .models import Match, Session, Review
 from .serializers import MatchSerializer, SessionSerializer, ReviewSerializer
 from .matching import find_direct_matches, find_chain_matches
+from django.contrib.auth.models import User
+from django.shortcuts import get_object_or_404
+from .trust import trust_summary
 
 
 class MatchViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
@@ -83,10 +86,17 @@ class SessionViewSet(viewsets.ModelViewSet):
         serializer.save()
 
 
-class ReviewViewSet(viewsets.ModelViewSet):
+class ReviewViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
+                    mixins.RetrieveModelMixin, viewsets.GenericViewSet):
+    # No edit/delete: reviews are permanent so ratings can't be tampered with.
     queryset = Review.objects.all()
     serializer_class = ReviewSerializer
-    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+    permission_classes = [permissions.IsAuthenticated]
 
     def perform_create(self, serializer):
         serializer.save(reviewer=self.request.user)
+
+    @action(detail=False, methods=['get'], url_path=r'trust/(?P<user_id>\d+)')
+    def trust(self, request, user_id=None):
+        user = get_object_or_404(User, pk=user_id)
+        return Response(trust_summary(user))

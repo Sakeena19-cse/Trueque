@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from skills.models import UserSkill
+from django.core.validators import MinValueValidator, MaxValueValidator
 import uuid
 
 class Match(models.Model):
@@ -61,9 +62,17 @@ class Review(models.Model):
     session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name='reviews')
     reviewer = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews_given')
     reviewee = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews_received')
-    rating = models.PositiveSmallIntegerField()  # 1-5
+    rating = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)])
     feedback = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['session', 'reviewer'],
+                name='one_review_per_session_per_reviewer'),
+        ]
 
     def __str__(self):
         return f"{self.reviewer.username} -> {self.reviewee.username}: {self.rating}★"
