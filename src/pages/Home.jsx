@@ -15,7 +15,7 @@ function Home() {
     fontWeight: "bold"
   }}
 >
-  TEST HOME UPDATE
+  
 </div>
       <section className="home-hero">
         <img src={heroImage} alt="Students learning together" className="home-hero-image" />

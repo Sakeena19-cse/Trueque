@@ -2,7 +2,7 @@
    TRUEQUE HOME PAGE — PREMIUM NAVY & SKY BLUE
    Scoped to Home page only. Uses the four approved colours.
    ========================================================= */
-
+@scope (.trueque-home) {
 .trueque-home {
   --tq-dark: #0B1B30;
   --tq-navy: #142B4A;
@@ -876,3 +876,4 @@
     animation-duration: .01ms !important;
   }
 }
+  }
