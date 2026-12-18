@@ -3645,3 +3645,7 @@ a {
     gap: 25px;
   }
 }
+.site-header {
+  background: #38BDF8 !important;
+  min-height: 100px !important;
+}
