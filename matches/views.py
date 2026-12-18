@@ -92,6 +92,15 @@ class ReviewViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
     queryset = Review.objects.all()
     serializer_class = ReviewSerializer
     permission_classes = [permissions.IsAuthenticated]
+    def get_queryset(self):
+        u = self.request.user
+        qs = Review.objects.filter(
+            Q(session__match__user1=u) | Q(session__match__user2=u)
+        )
+        session_id = self.request.query_params.get('session')
+        if session_id:
+            qs = qs.filter(session_id=session_id)
+        return qs
 
     def perform_create(self, serializer):
         serializer.save(reviewer=self.request.user)

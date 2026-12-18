@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { apiFetch, isLoggedIn } from "../api";
@@ -11,55 +10,68 @@ function Session() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // RATING & REVIEWS
+  // RATING & REVIEWS (backend)
   const [rating, setRating] = useState(0);
   const [reviewText, setReviewText] = useState("");
+  const [reviews, setReviews] = useState([]);
+  const [me, setMe] = useState(null);
+  const [reviewError, setReviewError] = useState("");
 
-  const [reviews, setReviews] = useState(() => {
-    try {
-      return JSON.parse(
-        localStorage.getItem("truequeReviews")
-      ) || [];
-    } catch {
-      return [];
-    }
-  });
+  const JSON_HEADERS = { "Content-Type": "application/json" };
 
-  useEffect(() => {
-    localStorage.setItem(
-      "truequeReviews",
-      JSON.stringify(reviews)
-    );
-  }, [reviews]);
+  const loadReviews = async (sessionId) => {
+    const res = await apiFetch(`/matches/reviews/?session=${sessionId}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    setReviews(Array.isArray(data) ? data : data.results || []);
+  };
 
-  const submitReview = (e) => {
+  const markCompleted = async () => {
+    const res = await apiFetch(`/matches/sessions/${session.id}/`, {
+      method: "PATCH",
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ status: "completed" }),
+    });
+    if (res.ok) setSession(await res.json());
+  };
+
+  const submitReview = async (e) => {
     e.preventDefault();
+    setReviewError("");
 
     if (rating === 0) {
-      alert("Please select a star rating.");
+      setReviewError("Please select a star rating.");
       return;
     }
-
     if (!reviewText.trim()) {
-      alert("Please write your feedback.");
+      setReviewError("Please write your feedback.");
       return;
     }
 
-    const newReview = {
-      id: Date.now(),
-      partner: partner || "Skill Partner",
-      sessionId: id || session?.id || "general",
-      rating,
-      comment: reviewText.trim(),
-      date: new Date().toLocaleDateString()
-    };
+    const res = await apiFetch("/matches/reviews/", {
+      method: "POST",
+      headers: JSON_HEADERS,
+      body: JSON.stringify({
+        session: session.id,
+        rating,
+        feedback: reviewText.trim(),
+      }),
+    });
 
-    setReviews((previous) => [newReview, ...previous]);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setReviewError(
+        data.non_field_errors?.[0] || data.detail || "Could not submit review."
+      );
+      return;
+    }
+
     setRating(0);
     setReviewText("");
-
-    alert("Your review has been submitted successfully!");
+    await loadReviews(session.id);
   };
+
+  const myReview = me ? reviews.find((r) => r.reviewer === me.id) : null;
 
   // SESSION BOOKING CALENDAR
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -121,10 +133,11 @@ function Session() {
 
         if (matchRes.ok && meRes.ok) {
           const match = await matchRes.json();
-          const me = await meRes.json();
+          const meData = await meRes.json();
+          if (!cancelled) setMe(meData);
 
           partnerName =
-            match.user1_username === me.username
+            match.user1_username === meData.username
               ? match.user2_username
               : match.user1_username;
         }
@@ -132,6 +145,7 @@ function Session() {
         if (!cancelled) {
           setSession(sessionData);
           setPartner(partnerName);
+          loadReviews(sessionData.id);
         }
       } catch (err) {
         if (!cancelled) setError(err.message || "Something went wrong.");
@@ -160,7 +174,7 @@ function Session() {
   const timeText = when
     ? when.toLocaleTimeString(undefined, {
         hour: "numeric",
-        minute: "2-digit"
+        minute: "2-digit",
       })
     : "";
 
@@ -177,10 +191,7 @@ function Session() {
 
   const calendarDays = [
     ...Array(firstDay).fill(null),
-    ...Array.from(
-      { length: daysInMonth },
-      (_, index) => index + 1
-    ),
+    ...Array.from({ length: daysInMonth }, (_, index) => index + 1),
   ];
 
   const monthName = currentMonth.toLocaleDateString("en-US", {
@@ -248,7 +259,7 @@ function Session() {
               alignItems: "center",
               gap: "12px",
               marginTop: "22px",
-              flexWrap: "wrap"
+              flexWrap: "wrap",
             }}
           >
 
@@ -267,7 +278,7 @@ function Session() {
                 border: "1px solid #BAE6FD",
                 textDecoration: "none",
                 fontWeight: "600",
-                fontSize: "14px"
+                fontSize: "14px",
               }}
             >
               <span style={{ fontSize: "19px" }}>💬</span>
@@ -289,7 +300,7 @@ function Session() {
                 border: "1px solid #BAE6FD",
                 textDecoration: "none",
                 fontWeight: "600",
-                fontSize: "14px"
+                fontSize: "14px",
               }}
             >
               <span style={{ fontSize: "19px" }}>✎</span>
@@ -307,13 +318,15 @@ function Session() {
 
           {/* SESSION BOOKING CALENDAR */}
 
-          <div style={{
-            background: "#FFFFFF",
-            padding: "25px",
-            borderRadius: "15px",
-            marginBottom: "30px",
-            boxShadow: "0 4px 15px rgba(0,0,0,0.06)"
-          }}>
+          <div
+            style={{
+              background: "#FFFFFF",
+              padding: "25px",
+              borderRadius: "15px",
+              marginBottom: "30px",
+              boxShadow: "0 4px 15px rgba(0,0,0,0.06)",
+            }}
+          >
 
             <p className="section-label">
               PLAN YOUR LEARNING
@@ -329,12 +342,14 @@ function Session() {
 
             {/* MONTH NAVIGATION */}
 
-            <div style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              margin: "20px 0"
-            }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                margin: "20px 0",
+              }}
+            >
 
               <button type="button" onClick={previousMonth}>
                 ← Previous
@@ -352,18 +367,23 @@ function Session() {
 
             {/* WEEK DAYS */}
 
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(7, 1fr)",
-              gap: "6px",
-              textAlign: "center"
-            }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(7, 1fr)",
+                gap: "6px",
+                textAlign: "center",
+              }}
+            >
 
-              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
-                <strong key={day} style={{
-                  color: "#182B59",
-                  padding: "10px 0"
-                }}>
+              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+                <strong
+                  key={day}
+                  style={{
+                    color: "#182B59",
+                    padding: "10px 0",
+                  }}
+                >
                   {day}
                 </strong>
               ))}
@@ -371,7 +391,6 @@ function Session() {
               {/* CALENDAR DATES */}
 
               {calendarDays.map((day, index) => {
-
                 const dateString = day
                   ? `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
                   : "";
@@ -397,7 +416,7 @@ function Session() {
                       color: isSelected ? "#FFFFFF" : "#101F40",
                       cursor: !day || isPast ? "not-allowed" : "pointer",
                       opacity: isPast || !day ? 0.35 : 1,
-                      fontWeight: isSelected ? "bold" : "normal"
+                      fontWeight: isSelected ? "bold" : "normal",
                     }}
                   >
                     {day || ""}
@@ -409,11 +428,13 @@ function Session() {
 
             {/* SELECTED DATE */}
 
-            <p style={{
-              marginTop: "20px",
-              color: "#182B59",
-              fontWeight: "bold"
-            }}>
+            <p
+              style={{
+                marginTop: "20px",
+                color: "#182B59",
+                fontWeight: "bold",
+              }}
+            >
               {selectedDate
                 ? `Selected Date: ${selectedDate}`
                 : "Please select a session date."}
@@ -534,77 +555,91 @@ function Session() {
                 {/* RATING & REVIEWS */}
 
                 <div className="trueque-review-section">
+                  {session.status !== "completed" ? (
+                    <>
+                      <p className="section-label">AFTER YOUR SESSION</p>
+                      <h2>Finished learning?</h2>
+                      <p>Mark the session as completed to leave a review.</p>
+                      <button
+                        type="button"
+                        className="review-submit-button"
+                        onClick={markCompleted}
+                      >
+                        Mark Session Completed
+                      </button>
+                    </>
+                  ) : myReview ? (
+                    <>
+                      <p className="section-label">THANK YOU</p>
+                      <h2>You have reviewed this session</h2>
+                    </>
+                  ) : (
+                    <>
+                      <p className="section-label">SHARE YOUR EXPERIENCE</p>
+                      <h2>Rate Your Learning Session</h2>
 
-                  <p className="section-label">SHARE YOUR EXPERIENCE</p>
-                  <h2>Rate Your Learning Session</h2>
+                      <form onSubmit={submitReview}>
+                        <label className="review-form-label">Your Rating</label>
 
-                  <p>
-                    Share your experience and help your skill partner improve.
-                  </p>
+                        <div className="review-stars">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <button
+                              key={star}
+                              type="button"
+                              onClick={() => setRating(star)}
+                              className={rating >= star ? "active-star" : ""}
+                              aria-label={`${star} star rating`}
+                            >
+                              ★
+                            </button>
+                          ))}
+                        </div>
 
-                  <form onSubmit={submitReview}>
+                        <p className="selected-rating">
+                          {rating > 0 ? `${rating} out of 5 stars` : "Select your rating"}
+                        </p>
 
-                    <label className="review-form-label">
-                      Your Rating
-                    </label>
+                        <label className="review-form-label">
+                          Write Your Feedback
+                        </label>
 
-                    <div className="review-stars">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button
-                          key={star}
-                          type="button"
-                          onClick={() => setRating(star)}
-                          className={rating >= star ? "active-star" : ""}
-                          aria-label={`${star} star rating`}
-                        >
-                          ★
+                        <textarea
+                          value={reviewText}
+                          onChange={(e) => setReviewText(e.target.value)}
+                          placeholder="Share your learning experience..."
+                          rows="4"
+                        />
+
+                        {reviewError && <p className="auth-error">{reviewError}</p>}
+
+                        <button type="submit" className="review-submit-button">
+                          Submit Review →
                         </button>
-                      ))}
-                    </div>
-
-                    <p className="selected-rating">
-                      {rating > 0 ? `${rating} out of 5 stars` : "Select your rating"}
-                    </p>
-
-                    <label className="review-form-label">
-                      Write Your Feedback
-                    </label>
-
-                    <textarea
-                      value={reviewText}
-                      onChange={(e) => setReviewText(e.target.value)}
-                      placeholder="Share your learning experience..."
-                      rows="4"
-                      required
-                    />
-
-                    <button type="submit" className="review-submit-button">
-                      Submit Review →
-                    </button>
-
-                  </form>
+                      </form>
+                    </>
+                  )}
                 </div>
               </>
             )}
 
           </div>
 
-          {/* SUBMITTED REVIEWS */}
+          {/* SESSION REVIEWS */}
 
           <div className="trueque-reviews-display">
 
-            <p className="section-label">COMMUNITY FEEDBACK</p>
-            <h2>Submitted Reviews</h2>
+            <p className="section-label">SESSION FEEDBACK</p>
+            <h2>Reviews for this session</h2>
 
             {reviews.length > 0 ? (
               reviews.map((item) => (
                 <div className="trueque-review-card" key={item.id}>
 
                   <div className="review-card-header">
-                    <h3>{item.partner}</h3>
+                    <h3>{item.reviewer_username}</h3>
 
                     <span className="review-date">
-                      {item.date}
+                      {new Date(item.created_at).toLocaleDateString()}
                     </span>
                   </div>
 
@@ -613,12 +648,12 @@ function Session() {
                     {"☆".repeat(5 - item.rating)}
                   </div>
 
-                  <p>{item.comment}</p>
+                  {item.feedback && <p>{item.feedback}</p>}
 
                 </div>
               ))
             ) : (
-              <p>No reviews submitted yet. Be the first to share your experience!</p>
+              <p>No reviews for this session yet.</p>
             )}
 
           </div>
