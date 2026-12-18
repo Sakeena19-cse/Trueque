@@ -2,10 +2,16 @@ import json
 from django.utils import timezone
 from .ai_client import call_gemini
 from skills.models import UserSkill
+import random
 
 
 def generate_session_quiz_questions(session, num_questions=5):
-    prompt = f"""A student just finished a peer learning session on "{session.match.user1_skill.skill.name if session.teacher == session.match.user1 else session.match.user2_skill.skill.name}".
+    if session.teacher == session.match.user1:
+        skill_name = session.match.user1_skill.skill.name
+    else:
+        skill_name = session.match.user2_skill.skill.name
+
+    prompt = f"""A student just finished a peer learning session on "{skill_name}".
 
 Here are the teacher's notes on what was covered in this session:
 
@@ -16,24 +22,33 @@ Generate {num_questions} multiple-choice questions that test whether the student
 Respond ONLY with strict JSON, no markdown fences, no preamble, in this exact shape:
 {{
   "questions": [
-    {{"text": "...", "correct_answer": "...", "difficulty": "easy" | "medium" | "hard"}}
+    {{"text": "...", "correct_answer": "...", "wrong_answers": ["...", "...", "..."], "difficulty": "easy"}}
   ]
 }}"""
 
     text = call_gemini(prompt)
     clean = text.replace("```json", "").replace("```", "").strip()
-    return json.loads(clean)["questions"]
+    raw = json.loads(clean)["questions"]
+
+    built = []
+    for q in raw:
+        opts = [q["correct_answer"]] + list(q.get("wrong_answers", []))[:3]
+        random.shuffle(opts)
+        built.append({
+            "text": q["text"],
+            "options": dict(zip("ABCD", opts)),
+            "correct_letter": "ABCD"[opts.index(q["correct_answer"])],
+        })
+    return built
 
 
 def score_session_quiz(questions, submitted_answers):
-    """submitted_answers: list of strings, same order as questions."""
     correct = sum(
         1 for q, a in zip(questions, submitted_answers)
-        if a.strip().lower() == q["correct_answer"].strip().lower()
+        if str(a).strip().upper() == q["correct_letter"]
     )
     total = len(questions)
-    percentage = round((correct / total) * 100, 1) if total else 0
-    return percentage
+    return round((correct / total) * 100, 1) if total else 0
 
 
 def complete_session_quiz(session, score_percentage, passing_threshold=70):

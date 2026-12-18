@@ -31,6 +31,7 @@ class Session(models.Model):
         ('completed', 'Completed'),
         ('cancelled', 'Cancelled'),
     ]
+    quiz_questions = models.JSONField(null=True, blank=True)
 
     match = models.ForeignKey(Match, on_delete=models.CASCADE, related_name='sessions')
     scheduled_time = models.DateTimeField()

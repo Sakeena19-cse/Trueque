@@ -70,18 +70,34 @@ def submit_skill_verification_view(request, user_skill_id):
 @permission_classes([IsAuthenticated])
 def start_session_quiz_view(request, session_id):
     session = get_object_or_404(Session, id=session_id)
+    if session.learner != request.user:
+        return Response({"detail": "Only the learner can take this quiz."}, status=403)
+    if not (session.notes or "").strip():
+        return Response({"detail": "The teacher has not added session notes yet."}, status=400)
+
     questions = generate_session_quiz_questions(session)
-    return Response({"questions": questions})
+    session.quiz_questions = questions
+    session.save()
+    return Response({"questions": [
+        {"id": i, "text": q["text"], "options": q["options"]}
+        for i, q in enumerate(questions)
+    ]})
 
 
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def submit_session_quiz_view(request, session_id):
     session = get_object_or_404(Session, id=session_id)
-    questions = request.data.get('questions')
-    submitted_answers = request.data.get('answers')
+    if session.learner != request.user:
+        return Response({"detail": "Only the learner can take this quiz."}, status=403)
 
-    percentage = score_session_quiz(questions, submitted_answers)
+    questions = session.quiz_questions
+    answers = request.data.get('answers')
+    if not questions or not isinstance(answers, list):
+        return Response({"detail": "Start the quiz first and send answers as a list."}, status=400)
+
+    percentage = score_session_quiz(questions, answers)
     passed = complete_session_quiz(session, percentage)
-
+    session.quiz_questions = None
+    session.save()
     return Response({"score": percentage, "passed": passed})
