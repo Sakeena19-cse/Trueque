@@ -97,6 +97,7 @@ function Matching() {
   const [realMatches, setRealMatches] = useState([]);
   const [suggested, setSuggested] = useState([]);
   const [me, setMe] = useState(null);
+  const [trustById, setTrustById] = useState({});
 
   // LOAD REAL MATCHES FROM THE BACKEND
   const loadMatches = async () => {
@@ -109,7 +110,21 @@ function Matching() {
 
       const res2 = await apiFetch("/matches/matches/find_matches/");
       const data2 = await res2.json();
-      setSuggested(data2.direct_matches || []);
+      const list = data2.direct_matches || [];
+setSuggested(list);
+
+const ids = [...new Set(list.map((m) => m.other_user_id))];
+const entries = await Promise.all(
+  ids.map(async (id) => {
+    try {
+      const r = await apiFetch(`/matches/reviews/trust/${id}/`);
+      return [id, r.ok ? await r.json() : null];
+    } catch {
+      return [id, null];
+    }
+  })
+);
+setTrustById(Object.fromEntries(entries));
     } catch (err) {
       console.warn("Could not load matches:", err);
     }
@@ -515,7 +530,7 @@ function Matching() {
         </div>
 
         <div className="skill-stat-card">
-          <strong>0</strong>
+          <strong>{verifiedSkills.length}</strong>
           <p>Verified Skills</p>
         </div>
 
@@ -733,8 +748,16 @@ function Matching() {
               return (
                 <div className="my-skill-item" key={i}>
                   <span>
-                    {m.other_user} teaches {m.their_skill}, wants {m.my_skill}
-                  </span>
+  {m.other_user} teaches {m.their_skill}, wants {m.my_skill}
+  {trustById[m.other_user_id] && (
+    <small style={{ display: "block" }}>
+      Trust score: {trustById[m.other_user_id].trust_score}
+      {trustById[m.other_user_id].review_count > 0
+        ? ` · ★ ${Number(trustById[m.other_user_id].average_rating).toFixed(1)} (${trustById[m.other_user_id].review_count})`
+        : " · New member, no reviews yet"}
+    </small>
+  )}
+</span>
 
                   {existing ? (
                     <span>

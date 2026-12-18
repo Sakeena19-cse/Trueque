@@ -59,6 +59,7 @@ export default function Header() {
 <Link to="/quiz" onClick={closeMenu}>Quiz</Link>
 <Link to="/login" onClick={closeMenu}>Login</Link>
 <Link to="/register" onClick={closeMenu}>Sign Up</Link>
+<Link to="/code-mentor" onClick={closeMenu}>Code Mentor</Link>
 
             <div className="menu-divider"></div>
 

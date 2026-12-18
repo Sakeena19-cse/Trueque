@@ -24,6 +24,7 @@ function Profile() {
   const [learningSkills, setLearningSkills] = useState([]);
   const [teachingSkills, setTeachingSkills] = useState([]);
   const [verifiedNames, setVerifiedNames] = useState([]);
+  const [trust, setTrust] = useState(null);
 
   // LOAD PROFILE (backend account + locally saved extras for this user)
   useEffect(() => {
@@ -37,6 +38,12 @@ if (!res.ok) {
 }
         const me = await res.json();
         setMeId(me.id);
+        try {
+  const tRes = await apiFetch(`/matches/reviews/trust/${me.id}/`);
+  if (tRes.ok) setTrust(await tRes.json());
+} catch (err) {
+  console.warn("Could not load trust score:", err);
+}
 
         let extras = null;
         try {
@@ -494,6 +501,20 @@ if (!res.ok) {
             </Link>
 
           </div>
+          <div className="profile-side-card">
+  <p className="section-label">TRUST SCORE</p>
+  <h2>{trust ? trust.trust_score : 0}</h2>
+  {trust && trust.review_count > 0 ? (
+    <p>
+      {"★".repeat(Math.round(trust.average_rating))}
+      {"☆".repeat(5 - Math.round(trust.average_rating))}{" "}
+      {Number(trust.average_rating).toFixed(1)} / 5 from{" "}
+      {trust.review_count} review{trust.review_count === 1 ? "" : "s"}
+    </p>
+  ) : (
+    <p>No reviews yet. Complete a session to earn your first rating.</p>
+  )}
+</div>
 
           <div className="profile-verification-card">
             <div className="verification-icon">✓</div>

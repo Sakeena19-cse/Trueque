@@ -17,6 +17,7 @@ import Terms from "./pages/Terms";
 import Chat from "./pages/Chat";
 import Help from "./pages/Help";
 import Certificate from "./pages/Certificate";
+import CodeMentor from "./pages/CodeMentor";
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
             <Route path="/chat/:id" element={<Chat />} />
             <Route path="/help" element={<Help />} />
             <Route path="/certificate" element={<Certificate />} />
+            <Route path="/code-mentor" element={<CodeMentor />} />
           </Routes>
         </main>
 
