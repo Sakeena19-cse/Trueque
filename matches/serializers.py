@@ -31,9 +31,11 @@ class SessionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Session
         fields = ['id', 'match', 'scheduled_time', 'status', 'notes',
-                  'created_at', 'room_id', 'video_call_url', 'learning_confirmed']
+                  'created_at', 'room_id', 'video_call_url', 'learning_confirmed',
+                  'teacher', 'learner']
         read_only_fields = ['id', 'created_at', 'room_id',
-                            'video_call_url', 'learning_confirmed']
+                            'video_call_url', 'learning_confirmed',
+                            'teacher', 'learner']
 
 
 class ReviewSerializer(serializers.ModelSerializer):

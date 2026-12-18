@@ -18,6 +18,74 @@ function Session() {
   const [reviewError, setReviewError] = useState("");
 
   const JSON_HEADERS = { "Content-Type": "application/json" };
+  const [notesText, setNotesText] = useState("");
+const [notesMsg, setNotesMsg] = useState("");
+const [quiz, setQuiz] = useState(null);
+const [quizAnswers, setQuizAnswers] = useState({});
+const [quizResult, setQuizResult] = useState(null);
+const [quizError, setQuizError] = useState("");
+const [quizLoading, setQuizLoading] = useState(false);
+
+const isTeacher = me && session && session.teacher === me.id;
+const isLearner = me && session && session.learner === me.id;
+
+const saveNotes = async () => {
+  setNotesMsg("");
+  const res = await apiFetch(`/matches/sessions/${session.id}/`, {
+    method: "PATCH",
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ notes: notesText }),
+  });
+  if (res.ok) {
+    setSession(await res.json());
+    setNotesMsg("Notes saved.");
+  } else {
+    setNotesMsg("Could not save notes.");
+  }
+};
+
+const startQuiz = async () => {
+  setQuizError("");
+  setQuizResult(null);
+  setQuizAnswers({});
+  setQuizLoading(true);
+  try {
+    const res = await apiFetch(`/mentor/session-quiz/${session.id}/start/`, {
+      method: "POST",
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setQuizError(data.detail || "Could not start the quiz.");
+    } else {
+      setQuiz(data.questions);
+    }
+  } catch {
+    setQuizError("Could not reach the server.");
+  } finally {
+    setQuizLoading(false);
+  }
+};
+
+const submitQuiz = async () => {
+  if (quiz.some((_, i) => !quizAnswers[i])) {
+    setQuizError("Please answer every question.");
+    return;
+  }
+  setQuizError("");
+  const res = await apiFetch(`/mentor/session-quiz/${session.id}/submit/`, {
+    method: "POST",
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ answers: quiz.map((_, i) => quizAnswers[i]) }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    setQuizError(data.detail || "Could not submit the quiz.");
+    return;
+  }
+  setQuizResult(data);
+  setQuiz(null);
+  setSession({ ...session, learning_confirmed: data.passed });
+};
 
   const loadReviews = async (sessionId) => {
     const res = await apiFetch(`/matches/reviews/?session=${sessionId}`);
@@ -551,6 +619,79 @@ function Session() {
                   </Link>
 
                 </div>
+                {/* TEACHER NOTES */}
+{isTeacher && (
+  <div className="session-topic">
+    <p className="section-label">WHAT DID YOU TEACH?</p>
+    <textarea
+      rows="4"
+      value={notesText}
+      onChange={(e) => setNotesText(e.target.value)}
+      placeholder="Write the topics you covered. The learner's quiz is generated from this."
+      style={{ width: "100%" }}
+    />
+    <button type="button" className="review-submit-button" onClick={saveNotes}>
+      Save Notes
+    </button>
+    {notesMsg && <p>{notesMsg}</p>}
+  </div>
+)}
+
+{/* LEARNING QUIZ */}
+{isLearner && session.status === "completed" && (
+  <div className="trueque-review-section">
+    <p className="section-label">CONFIRM YOUR LEARNING</p>
+    <h2>Session Quiz</h2>
+
+    {session.learning_confirmed && !quiz && (
+      <p>✓ Learning confirmed. The skill is added to your profile.</p>
+    )}
+
+    {!quiz && !session.learning_confirmed && (
+      <button
+        type="button"
+        className="review-submit-button"
+        onClick={startQuiz}
+        disabled={quizLoading}
+      >
+        {quizLoading ? "Preparing quiz..." : "Take Learning Quiz →"}
+      </button>
+    )}
+
+    {quizResult && (
+      <p>
+        Score: {quizResult.score}% —{" "}
+        {quizResult.passed ? "Passed! 🎉" : "Not passed. You can try again."}
+      </p>
+    )}
+
+    {quiz && (
+      <div>
+        {quiz.map((q, i) => (
+          <div key={q.id} style={{ marginBottom: "18px" }}>
+            <strong>{i + 1}. {q.text}</strong>
+            {Object.entries(q.options).map(([letter, text]) => (
+              <label key={letter} style={{ display: "block", margin: "6px 0" }}>
+                <input
+                  type="radio"
+                  name={`q${i}`}
+                  checked={quizAnswers[i] === letter}
+                  onChange={() => setQuizAnswers({ ...quizAnswers, [i]: letter })}
+                />{" "}
+                {letter}. {text}
+              </label>
+            ))}
+          </div>
+        ))}
+        <button type="button" className="review-submit-button" onClick={submitQuiz}>
+          Submit Quiz →
+        </button>
+      </div>
+    )}
+
+    {quizError && <p className="auth-error">{quizError}</p>}
+  </div>
+)}
 
                 {/* RATING & REVIEWS */}
 

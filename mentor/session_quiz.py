@@ -1,8 +1,9 @@
 import json
+import random
 from django.utils import timezone
 from .ai_client import call_gemini
 from skills.models import UserSkill
-import random
+
 
 
 def generate_session_quiz_questions(session, num_questions=5):
