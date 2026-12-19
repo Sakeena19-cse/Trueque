@@ -27,6 +27,14 @@ class MatchSerializer(serializers.ModelSerializer):
 
 class SessionSerializer(serializers.ModelSerializer):
     video_call_url = serializers.ReadOnlyField()
+    teacher = serializers.SerializerMethodField()
+    learner = serializers.SerializerMethodField()
+
+    def get_teacher(self, obj):
+        return obj.teacher.id if obj.teacher else None
+
+    def get_learner(self, obj):
+        return obj.learner.id if obj.learner else None
 
     class Meta:
         model = Session
@@ -34,8 +42,7 @@ class SessionSerializer(serializers.ModelSerializer):
                   'created_at', 'room_id', 'video_call_url', 'learning_confirmed',
                   'teacher', 'learner']
         read_only_fields = ['id', 'created_at', 'room_id',
-                            'video_call_url', 'learning_confirmed',
-                            'teacher', 'learner']
+                            'video_call_url', 'learning_confirmed']
 
 
 class ReviewSerializer(serializers.ModelSerializer):
