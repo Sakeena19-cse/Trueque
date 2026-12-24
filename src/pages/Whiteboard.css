@@ -1,37 +1,35 @@
 /* =========================================
    TRUEQUE WHITEBOARD
+   Theme: Burgundy, Dark Plum, Powder Blue & White
 ========================================= */
 
 .trueque-whiteboard-page {
   min-height: 100vh;
-  background: #F8FAFC;
-  color: #101F40;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  font-family: Arial, sans-serif;
   box-sizing: border-box;
+  background: #F4F7FB;
+  color: #351E28;
+  font-family: Arial, sans-serif;
 }
 
 .trueque-whiteboard-page * {
   box-sizing: border-box;
 }
 
-
-/* =========================================
-   HEADER
-========================================= */
+/* HEADER */
 
 .whiteboard-header {
   min-height: 108px;
-  background: #182B59;
-  color: white;
+  padding: 15px 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 36px;
   gap: 20px;
-  box-shadow: 0 3px 10px rgba(74, 32, 40, 0.15);
+  background: #351E28;
+  color: #FFFFFF;
+  box-shadow: 0 3px 12px rgba(53, 30, 40, 0.16);
 }
 
 .whiteboard-brand {
@@ -43,65 +41,64 @@
 .whiteboard-logo-box {
   width: 64px;
   height: 64px;
-  background: #BAE6FD;
-  color: #182B59;
-  border-radius: 12px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: 700;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-  flex-shrink: 0;
+  border-radius: 12px;
+  background: #B7D1EA;
+  color: #351E28;
+  font: 700 25px Georgia, serif;
 }
 
 .whiteboard-brand-text h2 {
   margin: 0;
-  font-family: Georgia, serif;
-  font-size: 29px;
+  font: 700 29px Georgia, serif;
   letter-spacing: 1px;
 }
 
 .whiteboard-brand-text span {
   display: block;
   margin-top: 5px;
+  color: #E8DDE3;
   font-size: 13px;
-  color: #F8FAFC;
 }
 
 .whiteboard-title {
   display: flex;
   align-items: center;
   gap: 18px;
-  border-left: 1px solid rgba(255, 255, 255, 0.45);
   padding-left: 28px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .whiteboard-title-icon {
+  color: #B7D1EA;
   font-size: 42px;
   line-height: 1;
-  color: #BAE6FD;
 }
 
 .whiteboard-title h1 {
   margin: 0;
-  font-family: Georgia, serif;
-  font-size: 28px;
+  font: 700 28px Georgia, serif;
 }
 
 .whiteboard-title p {
   margin: 5px 0 0;
+  color: #E8DDE3;
   font-size: 14px;
-  color: #F8FAFC;
 }
 
-.whiteboard-online {
+.whiteboard-online,
+.footer-status {
   display: flex;
   align-items: center;
   gap: 9px;
   font-size: 14px;
   font-weight: 600;
+}
+
+.whiteboard-online {
   white-space: nowrap;
 }
 
@@ -109,60 +106,57 @@
 .footer-online-dot {
   width: 12px;
   height: 12px;
-  background: #28d76f;
+  flex-shrink: 0;
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(40, 215, 111, 0.65);
+  background: #28A76B;
 }
 
 .profile-circle {
   width: 48px;
   height: 48px;
   margin-left: 12px;
-  background: white;
-  color: #182B59;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #5D1E33;
   font-size: 23px;
 }
 
-
-/* =========================================
-   VIDEO CALL SECTION
-========================================= */
+/* VIDEO CALL */
 
 .classroom-video-panel {
-  background: #FFFFFF;
   margin: 20px 30px 0;
   padding: 20px;
-  border: 1px solid #BAE6FD;
-  border-radius: 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 18px;
-  box-shadow: 0 4px 12px rgba(74, 32, 40, 0.06);
+  border: 1px solid #B7D1EA;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(53, 30, 40, 0.06);
 }
 
 .video-card {
   position: relative;
   width: 250px;
   height: 155px;
-  background: #30262a;
-  border: 2px solid #BAE6FD;
-  border-radius: 12px;
-  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  border: 2px solid #B7D1EA;
+  border-radius: 12px;
+  background: #351E28;
 }
 
 .video-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #30262a;
+  background: #351E28;
 }
 
 .video-placeholder,
@@ -173,8 +167,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #F8FAFC;
-  color: #182B59;
+  background: #F4F7FB;
+  color: #351E28;
   text-align: center;
 }
 
@@ -192,14 +186,14 @@
 
 .video-name {
   position: absolute;
+  z-index: 2;
   bottom: 8px;
   left: 8px;
   padding: 5px 12px;
   border-radius: 6px;
-  background: rgba(0, 0, 0, 0.65);
-  color: white;
+  background: rgba(53, 30, 40, 0.85);
+  color: #FFFFFF;
   font-size: 12px;
-  z-index: 2;
 }
 
 .call-controls {
@@ -213,10 +207,10 @@
 .end-call-button {
   min-height: 42px;
   padding: 9px 13px;
-  border: 1px solid #BAE6FD;
+  border: 1px solid #B7D1EA;
   border-radius: 8px;
-  background: white;
-  color: #101F40;
+  background: #FFFFFF;
+  color: #351E28;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -224,7 +218,7 @@
 }
 
 .call-button:hover:not(:disabled) {
-  background: #BAE6FD;
+  background: #B7D1EA;
 }
 
 .call-button:disabled {
@@ -233,62 +227,59 @@
 }
 
 .end-call-button {
-  background: #182B59;
-  color: white;
-  border-color: #182B59;
+  border-color: #5D1E33;
+  background: #5D1E33;
+  color: #FFFFFF;
 }
 
 .end-call-button:hover {
-  background: #101F40;
+  border-color: #351E28;
+  background: #351E28;
 }
 
 .camera-error {
   flex-basis: 100%;
-  color: #c62828;
-  font-size: 13px;
   margin: 0;
+  color: #B42336;
+  font-size: 13px;
 }
 
-
-/* =========================================
-   TOP TOOLBAR
-========================================= */
+/* TOOLBAR */
 
 .whiteboard-toolbar {
   min-height: 76px;
-  background: #FFFFFF;
+  margin-top: 18px;
+  padding: 12px 30px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  padding: 12px 30px;
-  margin-top: 18px;
-  border-top: 1px solid #BAE6FD;
-  border-bottom: 1px solid #BAE6FD;
-  box-shadow: 0 2px 8px rgba(74, 32, 40, 0.08);
-  flex-wrap: wrap;
+  border-top: 1px solid #B7D1EA;
+  border-bottom: 1px solid #B7D1EA;
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(53, 30, 40, 0.06);
 }
 
 .main-tool {
   height: 48px;
   padding: 0 17px;
-  border: 1px solid #BAE6FD;
-  border-radius: 10px;
-  background: white;
-  color: #101F40;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  border: 1px solid #B7D1EA;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #351E28;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s ease;
-  box-shadow: 0 3px 8px rgba(74, 32, 40, 0.06);
 }
 
 .main-tool:hover {
   transform: translateY(-2px);
-  background: #BAE6FD;
+  background: #EAF2FA;
 }
 
 .main-tool span {
@@ -296,9 +287,9 @@
 }
 
 .main-tool.selected-tool {
-  background: #182B59;
-  color: white;
-  border-color: #182B59;
+  border-color: #5D1E33;
+  background: #5D1E33;
+  color: #FFFFFF;
 }
 
 .text-icon {
@@ -309,14 +300,11 @@
 .toolbar-divider {
   width: 1px;
   height: 35px;
-  background: #BAE6FD;
   margin: 0 5px;
+  background: #D8C9D1;
 }
 
-
-/* =========================================
-   COLOR PICKER
-========================================= */
+/* COLOR PICKER */
 
 .color-picker {
   display: flex;
@@ -328,11 +316,11 @@
 .color-circle {
   width: 24px;
   height: 24px;
-  border-radius: 50%;
+  flex-shrink: 0;
   border: 2px solid transparent;
+  border-radius: 50%;
   cursor: pointer;
   transition: 0.2s ease;
-  flex-shrink: 0;
 }
 
 .color-circle:hover {
@@ -340,14 +328,11 @@
 }
 
 .color-circle.active-color {
-  outline: 2px solid #FF967E;
+  outline: 2px solid #5D1E33;
   outline-offset: 3px;
 }
 
-
-/* =========================================
-   BRUSH SIZE
-========================================= */
+/* BRUSH SIZE */
 
 .brush-size {
   display: flex;
@@ -357,47 +342,44 @@
 }
 
 .brush-size span {
+  color: #351E28;
   font-size: 13px;
   font-weight: 600;
-  color: #101F40;
 }
 
 .brush-size input {
   width: 110px;
-  accent-color: #182B59;
+  accent-color: #5D1E33;
   cursor: pointer;
 }
 
-
-/* =========================================
-   UNDO AND REDO
-========================================= */
+/* UNDO / REDO */
 
 .undo-redo {
   display: flex;
   align-items: center;
-  border: 1px solid #BAE6FD;
-  border-radius: 10px;
   overflow: hidden;
-  background: white;
+  border: 1px solid #B7D1EA;
+  border-radius: 10px;
+  background: #FFFFFF;
 }
 
 .undo-redo button {
-  height: 48px;
   min-width: 62px;
-  border: none;
-  background: white;
-  color: #101F40;
-  cursor: pointer;
+  height: 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  border: none;
+  background: #FFFFFF;
+  color: #351E28;
   font-size: 20px;
+  cursor: pointer;
 }
 
 .undo-redo button:hover:not(:disabled) {
-  background: #BAE6FD;
+  background: #EAF2FA;
 }
 
 .undo-redo button:disabled {
@@ -406,55 +388,49 @@
 }
 
 .undo-redo span {
-  font-size: 11px;
   margin-top: -2px;
+  font-size: 11px;
 }
 
-
-/* =========================================
-   CLEAR AND DOWNLOAD
-========================================= */
+/* CLEAR / DOWNLOAD */
 
 .clear-button,
 .download-button {
   height: 48px;
   padding: 0 17px;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
   transition: 0.2s ease;
 }
 
 .clear-button {
-  border: 1px solid #BAE6FD;
-  background: white;
-  color: #101F40;
+  border: 1px solid #B7D1EA;
+  background: #FFFFFF;
+  color: #351E28;
 }
 
 .clear-button:hover {
-  background: #BAE6FD;
+  background: #EAF2FA;
 }
 
 .download-button {
   margin-left: auto;
   border: none;
-  background: #182B59;
-  color: white;
+  background: #5D1E33;
+  color: #FFFFFF;
 }
 
 .download-button:hover {
-  background: #101F40;
+  background: #351E28;
 }
 
-
-/* =========================================
-   WHITEBOARD AREA
-========================================= */
+/* WHITEBOARD AREA */
 
 .whiteboard-area {
   position: relative;
@@ -462,75 +438,67 @@
   min-height: 720px;
   padding: 0 30px 25px;
   display: flex;
-  background: #F8FAFC;
+  background: #F4F7FB;
 }
 
-
-/* =========================================
-   SIDE TOOLS
-========================================= */
+/* SIDE TOOLS */
 
 .side-tools {
   width: 70px;
   flex-shrink: 0;
-  background: #FFFFFF;
-  border: 1px solid #BAE6FD;
-  border-right: none;
-  border-radius: 13px 0 0 13px;
-  margin-top: 18px;
-  margin-bottom: 18px;
+  margin: 18px 0;
   padding: 14px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  box-shadow: 0 4px 12px rgba(74, 32, 40, 0.06);
+  border: 1px solid #B7D1EA;
+  border-right: none;
+  border-radius: 13px 0 0 13px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(53, 30, 40, 0.05);
   z-index: 5;
 }
 
 .side-tool {
   width: 48px;
   height: 48px;
-  border: none;
-  background: transparent;
-  color: #182B59;
-  font-size: 25px;
-  border-radius: 8px;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #5D1E33;
+  font-size: 25px;
+  cursor: pointer;
   transition: 0.2s ease;
 }
 
 .side-tool:hover {
-  background: #BAE6FD;
+  background: #EAF2FA;
 }
 
 .side-tool.active-side-tool {
-  background: #BAE6FD;
-  color: #FF967E;
+  background: #B7D1EA;
+  color: #5D1E33;
 }
 
-
-/* =========================================
-   CANVAS
-========================================= */
+/* CANVAS */
 
 .canvas-area {
   position: relative;
   flex: 1;
-  margin-top: 18px;
-  margin-bottom: 18px;
   min-height: 650px;
-  background-color: white;
-  background-image: radial-gradient(#e8e8e8 1px, transparent 1px);
-  background-size: 24px 24px;
-  border: 1px solid #ddd5ca;
-  border-radius: 0 13px 13px 0;
-  box-shadow: 0 5px 18px rgba(74, 32, 40, 0.09);
+  margin: 18px 0;
   overflow: hidden;
   transform-origin: top left;
+  border: 1px solid #B7D1EA;
+  border-radius: 0 13px 13px 0;
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#D8C9D1 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: 0 5px 18px rgba(53, 30, 40, 0.07);
 }
 
 .canvas-area canvas {
@@ -543,23 +511,20 @@
   touch-action: none;
 }
 
-
-/* =========================================
-   ZOOM
-========================================= */
+/* ZOOM */
 
 .zoom-controls {
   position: absolute;
   right: 25px;
   bottom: 22px;
+  z-index: 10;
   display: flex;
   align-items: center;
-  background: #FFFFFF;
-  border: 1px solid #BAE6FD;
-  border-radius: 11px;
   overflow: hidden;
-  box-shadow: 0 3px 12px rgba(74, 32, 40, 0.10);
-  z-index: 10;
+  border: 1px solid #B7D1EA;
+  border-radius: 11px;
+  background: #FFFFFF;
+  box-shadow: 0 3px 12px rgba(53, 30, 40, 0.08);
 }
 
 .zoom-controls button {
@@ -567,13 +532,13 @@
   height: 40px;
   border: none;
   background: transparent;
-  color: #182B59;
+  color: #5D1E33;
   font-size: 21px;
   cursor: pointer;
 }
 
 .zoom-controls button:hover {
-  background: #BAE6FD;
+  background: #EAF2FA;
 }
 
 .zoom-controls .zoom-number {
@@ -585,20 +550,17 @@
   font-weight: 600;
 }
 
-
-/* =========================================
-   FOOTER
-========================================= */
+/* FOOTER */
 
 .whiteboard-footer {
   min-height: 88px;
-  background: #182B59;
-  color: white;
+  padding: 15px 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 36px;
   gap: 15px;
+  background: #351E28;
+  color: #FFFFFF;
 }
 
 .footer-left {
@@ -611,40 +573,33 @@
 .footer-logo {
   width: 45px;
   height: 45px;
-  background: #BAE6FD;
-  color: #182B59;
-  border-radius: 9px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Georgia, serif;
-  font-weight: 700;
-  font-size: 18px;
-  flex-shrink: 0;
+  border-radius: 9px;
+  background: #B7D1EA;
+  color: #351E28;
+  font: 700 18px Georgia, serif;
 }
 
 .footer-left strong {
-  font-family: Georgia, serif;
-  font-size: 20px;
+  font: 700 20px Georgia, serif;
 }
 
 .footer-line {
   width: 1px;
   height: 24px;
-  background: rgba(255, 255, 255, 0.5);
   margin: 0 4px;
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .footer-left > span:last-child {
-  color: #F8FAFC;
+  color: #E8DDE3;
 }
 
 .footer-status {
-  display: flex;
-  align-items: center;
-  gap: 9px;
   font-size: 13px;
-  font-weight: 600;
 }
 
 .footer-online-dot {
@@ -652,13 +607,9 @@
   height: 11px;
 }
 
-
-/* =========================================
-   RESPONSIVE - TABLET
-========================================= */
+/* TABLET */
 
 @media (max-width: 1200px) {
-
   .whiteboard-header {
     padding: 15px 22px;
   }
@@ -680,13 +631,9 @@
   }
 }
 
-
-/* =========================================
-   RESPONSIVE - MOBILE
-========================================= */
+/* MOBILE */
 
 @media (max-width: 900px) {
-
   .whiteboard-online {
     gap: 7px;
   }
@@ -709,8 +656,8 @@
   }
 
   .classroom-video-panel {
-    margin-left: 15px;
     margin-right: 15px;
+    margin-left: 15px;
   }
 
   .video-card {
@@ -722,13 +669,9 @@
   }
 }
 
-
-/* =========================================
-   RESPONSIVE - SMALL MOBILE
-========================================= */
+/* SMALL MOBILE */
 
 @media (max-width: 700px) {
-
   .whiteboard-header {
     min-height: 85px;
     padding: 12px 15px;
@@ -784,8 +727,8 @@
   }
 
   .whiteboard-area {
-    padding: 0 8px 12px;
     min-height: 580px;
+    padding: 0 8px 12px;
   }
 
   .side-tools {
@@ -806,13 +749,9 @@
   }
 }
 
-
-/* =========================================
-   RESPONSIVE - EXTRA SMALL
-========================================= */
+/* EXTRA SMALL MOBILE */
 
 @media (max-width: 480px) {
-
   .whiteboard-brand-text span {
     display: none;
   }
