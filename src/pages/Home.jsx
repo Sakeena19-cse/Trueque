@@ -13,9 +13,9 @@ function Home() {
         <div className="home-hero-content">
           <p className="home-hero-small">AI-POWERED SKILL EXCHANGE PLATFORM</p>
           <h1>
-            "Ctrl+Z your confusion
+            Ctrl+Z your confusion
             <br />
-            <span>Ctrl+Shift+skills"</span>
+            <span>Ctrl+Shift+skills</span>
           </h1>
           <p className="home-hero-description">
             Connect with people, exchange skills, learn from others and share what you know through TRUEQUE.
