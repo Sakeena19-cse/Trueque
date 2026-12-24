@@ -1,14 +1,18 @@
 /* TRUEQUE HOME PAGE — Midnight Blue + Teal theme. All styles are page-scoped. */
 .trueque-home {
-  --tq-bg: #07182b;
-  --tq-deep: #0b223b;
-  --tq-panel: #102d49;
-  --tq-panel-soft: #153b59;
-  --tq-teal: #2dd4cf;
-  --tq-teal-bright: #35e0df;
-  --tq-mint: #c9fbf4;
-  --tq-white: #f4fbff;
-  --tq-muted: #b5cbd8;
+  --tq-burgundy: #5D1E33;
+  --tq-plum: #351E28;
+  --tq-powder: #B7D1EA;
+  --tq-white: #FFFFFF;
+  --tq-bg: #351E28;
+  --tq-deep: #351E28;
+  --tq-panel: #5D1E33;
+  --tq-panel-soft: #5D1E33;
+  --tq-teal: #B7D1EA;
+  --tq-teal-bright: #B7D1EA;
+  --tq-mint: #FFFFFF;
+  --tq-white: #FFFFFF;
+  --tq-muted: #DCE7F2;
   --tq-line: rgba(91, 204, 211, .24);
   width: 100%;
   overflow: hidden;
@@ -22,7 +26,7 @@
 .trueque-home .home-hero {
   position: relative; display: flex; align-items: center; min-height: 590px;
   padding: 88px max(7%, calc((100% - 1240px) / 2)); isolation: isolate;
-  background: radial-gradient(ellipse at 78% 50%, #12506a 0%, transparent 38%), linear-gradient(115deg, #061426, #0b2944 65%, #07364a);
+  background: radial-gradient(ellipse at 78% 50%, #5D1E33 0%, transparent 38%), linear-gradient(115deg, #351E28, #5D1E33 65%, #5D1E33);
   color: var(--tq-white);
 }
 .trueque-home .home-hero-image, .trueque-home .home-hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -32,43 +36,43 @@
 .trueque-home .home-hero-small, .trueque-home .home-section-label { color: var(--tq-teal-bright); font-size: 11px; font-weight: 850; letter-spacing: 2.3px; margin-bottom: 16px; }
 .trueque-home .home-hero h1 { color: var(--tq-white); font-size: clamp(40px, 5.4vw, 68px); line-height: 1.08; letter-spacing: -2px; margin-bottom: 22px; }
 .trueque-home .home-hero h1 span { color: var(--tq-teal-bright); }
-.trueque-home .home-hero-description { max-width: 560px; color: #d0e1e9; font-size: 17px; line-height: 1.8; margin-bottom: 30px; }
+.trueque-home .home-hero-description { max-width: 560px; color: #DCE7F2; font-size: 17px; line-height: 1.8; margin-bottom: 30px; }
 .trueque-home .home-hero-buttons, .trueque-home .final-cta-buttons { display: flex; flex-wrap: wrap; gap: 13px; }
 .trueque-home .home-primary-button, .trueque-home .home-secondary-button, .trueque-home .final-primary-button, .trueque-home .final-secondary-button, .trueque-home .explore-button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 13px 23px;
   border-radius: 999px; font-weight: 800; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
 }
-.trueque-home .home-primary-button, .trueque-home .final-primary-button, .trueque-home .explore-button { background: var(--tq-teal); color: #062334; box-shadow: 0 8px 24px rgba(45,212,207,.17); }
+.trueque-home .home-primary-button, .trueque-home .final-primary-button, .trueque-home .explore-button { background: var(--tq-teal); color: #351E28; box-shadow: 0 8px 24px rgba(45,212,207,.17); }
 .trueque-home .home-secondary-button, .trueque-home .final-secondary-button { border: 1px solid rgba(201,251,244,.7); color: var(--tq-white); background: rgba(8,29,47,.3); }
 .trueque-home .home-primary-button:hover, .trueque-home .home-secondary-button:hover, .trueque-home .final-primary-button:hover, .trueque-home .final-secondary-button:hover, .trueque-home .explore-button:hover { transform: translateY(-3px); }
 .trueque-home .welcome-section, .trueque-home .home-skills-section, .trueque-home .features-section, .trueque-home .how-section { padding: 82px 7%; }
-.trueque-home .welcome-section { background: linear-gradient(180deg, #0a2037, #0b2942); }
+.trueque-home .welcome-section { background: linear-gradient(180deg, #351E28, #5D1E33); }
 .trueque-home .welcome-container, .trueque-home .home-section-heading, .trueque-home .home-skill-grid, .trueque-home .features-grid, .trueque-home .how-grid { max-width: 1240px; margin-left: auto; margin-right: auto; }
 .trueque-home .welcome-container { text-align: center; padding: 28px; border: 1px solid var(--tq-line); border-radius: 25px; background: linear-gradient(145deg, rgba(19,55,82,.82), rgba(8,31,52,.88)); box-shadow: 0 22px 60px rgba(0,0,0,.16); }
 .trueque-home .welcome-container h2, .trueque-home .home-section-heading h2, .trueque-home .features-heading h2, .trueque-home .how-heading h2 { color: var(--tq-white); font-size: clamp(30px, 4vw, 43px); line-height: 1.15; margin-bottom: 14px; letter-spacing: -.8px; }
 .trueque-home .welcome-description { max-width: 760px; margin: 0 auto 32px; color: var(--tq-muted); line-height: 1.8; }
 .trueque-home .purpose-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: left; }
 .trueque-home .purpose-card { position: relative; display: block; padding: 25px; border: 1px solid var(--tq-line); border-radius: 18px; background: rgba(15,48,73,.88); color: var(--tq-white); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-.trueque-home .purpose-card:hover, .trueque-home .home-skill-card:hover, .trueque-home .feature-card:hover, .trueque-home .explore-card:hover { transform: translateY(-5px); border-color: var(--tq-teal); background: #153b56; box-shadow: 0 16px 36px rgba(0,0,0,.2); }
+.trueque-home .purpose-card:hover, .trueque-home .home-skill-card:hover, .trueque-home .feature-card:hover, .trueque-home .explore-card:hover { transform: translateY(-5px); border-color: var(--tq-teal); background: #5D1E33; box-shadow: 0 16px 36px rgba(0,0,0,.2); }
 .trueque-home .purpose-number, .trueque-home .feature-number { color: var(--tq-teal-bright); font-size: 12px; font-weight: 900; letter-spacing: 1.5px; }
 .trueque-home .purpose-icon { display: inline-grid; place-items: center; width: 58px; height: 58px; margin: 16px 0; border-radius: 16px; background: rgba(45,212,207,.1); font-size: 29px; }
 .trueque-home .purpose-card h3, .trueque-home .home-skill-card h3, .trueque-home .feature-card h3, .trueque-home .explore-card h3 { color: var(--tq-white); margin-bottom: 9px; font-size: 19px; }
 .trueque-home .purpose-card p, .trueque-home .home-skill-card p, .trueque-home .feature-card p, .trueque-home .explore-card p { color: var(--tq-muted); line-height: 1.7; }
 .trueque-home .purpose-card span { display: inline-block; margin-top: 8px; color: var(--tq-teal-bright); font-weight: 800; }
-.trueque-home .home-skills-section { background: #07182b; }
+.trueque-home .home-skills-section { background: #351E28; }
 .trueque-home .home-section-heading { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
 .trueque-home .home-section-heading > div > p:last-child { color: var(--tq-muted); line-height: 1.7; }
 .trueque-home .section-link { color: var(--tq-teal-bright); font-weight: 800; white-space: nowrap; padding-bottom: 8px; }
 .trueque-home .home-skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
-.trueque-home .home-skill-card { overflow: hidden; border: 1px solid var(--tq-line); border-radius: 18px; background: #0d2943; transition: transform .2s ease, border-color .2s ease; }
-.trueque-home .skill-image { height: 145px; display: grid; place-items: center; color: var(--tq-teal-bright); background: radial-gradient(circle at 50% 30%, #1d6a78, #102e4b 70%); font-size: 48px; font-weight: 800; }
-.trueque-home .skill-web { background: radial-gradient(circle at 50% 30%, #1c7180, #102c48 70%); }
-.trueque-home .skill-design { background: radial-gradient(circle at 50% 30%, #34647b, #102b45 70%); }
-.trueque-home .skill-photo { background: radial-gradient(circle at 50% 30%, #24716d, #102b45 70%); }
+.trueque-home .home-skill-card { overflow: hidden; border: 1px solid var(--tq-line); border-radius: 18px; background: #351E28; transition: transform .2s ease, border-color .2s ease; }
+.trueque-home .skill-image { height: 145px; display: grid; place-items: center; color: var(--tq-teal-bright); background: radial-gradient(circle at 50% 30%, #5D1E33, #5D1E33 70%); font-size: 48px; font-weight: 800; }
+.trueque-home .skill-web { background: radial-gradient(circle at 50% 30%, #5D1E33, #5D1E33 70%); }
+.trueque-home .skill-design { background: radial-gradient(circle at 50% 30%, #B7D1EA, #5D1E33 70%); }
+.trueque-home .skill-photo { background: radial-gradient(circle at 50% 30%, #5D1E33, #5D1E33 70%); }
 .trueque-home .skill-card-content { padding: 20px; }
 .trueque-home .skill-category { color: var(--tq-teal-bright) !important; font-size: 10px; font-weight: 900; letter-spacing: 1.6px; margin-bottom: 8px; }
 .trueque-home .skill-card-content a, .trueque-home .feature-card a { color: var(--tq-teal-bright); font-weight: 800; }
-.trueque-home .features-section { background: linear-gradient(180deg, #0b2942, #081c31); }
+.trueque-home .features-section { background: linear-gradient(180deg, #5D1E33, #351E28); }
 .trueque-home .features-heading, .trueque-home .how-heading { max-width: 760px; margin: 0 auto 36px; text-align: center; }
 .trueque-home .features-heading h2, .trueque-home .features-heading > p:last-child { color: var(--tq-white); }
 .trueque-home .features-heading > p:last-child, .trueque-home .how-heading > p:last-child { color: var(--tq-muted); line-height: 1.7; }
@@ -77,39 +81,39 @@
 .trueque-home .feature-card h3, .trueque-home .feature-card p { color: var(--tq-white); }
 .trueque-home .feature-icon { display: inline-grid; place-items: center; width: 52px; height: 52px; margin: 18px 0 13px; border-radius: 15px; background: rgba(45,212,207,.1); color: var(--tq-teal-bright); font-size: 27px; }
 .trueque-home .feature-card a { color: var(--tq-teal-bright); }
-.trueque-home .home-promo { position: relative; isolation: isolate; padding: 86px 8%; background: linear-gradient(115deg, #0e3b54, #07515b 55%, #0c2c48); color: var(--tq-white); }
+.trueque-home .home-promo { position: relative; isolation: isolate; padding: 86px 8%; background: linear-gradient(115deg, #5D1E33, #5D1E33 55%, #351E28); color: var(--tq-white); }
 .trueque-home .home-promo-overlay { position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 85% 20%, rgba(45,212,207,.24), transparent 38%); }
 .trueque-home .home-promo-content { max-width: 760px; margin: auto; text-align: center; }
 .trueque-home .home-promo h2 { color: var(--tq-white); font-size: clamp(32px, 4vw, 48px); line-height: 1.15; }
-.trueque-home .home-promo-content > p:not(.home-section-label) { color: #d7efef; line-height: 1.8; margin-bottom: 25px; }
-.trueque-home .why-trueque-section { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 60px; padding: 86px 9%; background: #0a2037; }
+.trueque-home .home-promo-content > p:not(.home-section-label) { color: #EAF2F8; line-height: 1.8; margin-bottom: 25px; }
+.trueque-home .why-trueque-section { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 60px; padding: 86px 9%; background: #351E28; }
 .trueque-home .why-trueque-content h2 { color: var(--tq-white); font-size: clamp(32px, 4vw, 48px); line-height: 1.15; }
 .trueque-home .why-trueque-content p:not(.home-section-label) { color: var(--tq-muted); line-height: 1.8; }
 .trueque-home .why-trueque-content .home-primary-button { margin-top: 10px; }
 .trueque-home .why-trueque-visual { display: grid; gap: 16px; }
-.trueque-home .why-visual-card { padding: 26px; border: 1px solid var(--tq-line); border-radius: 18px; background: linear-gradient(135deg, #143d59, #0e2a45); }
-.trueque-home .why-visual-card.visual-card-two { margin-left: 42px; background: linear-gradient(135deg, #0d4c59, #10344d); }
+.trueque-home .why-visual-card { padding: 26px; border: 1px solid var(--tq-line); border-radius: 18px; background: linear-gradient(135deg, #5D1E33, #351E28); }
+.trueque-home .why-visual-card.visual-card-two { margin-left: 42px; background: linear-gradient(135deg, #5D1E33, #5D1E33); }
 .trueque-home .why-visual-card h3 { color: var(--tq-white); }
 .trueque-home .why-visual-card p { color: var(--tq-muted); margin-bottom: 0; }
 .trueque-home .visual-icon { font-size: 30px; margin-bottom: 12px; }
-.trueque-home .how-section { background: #07182b; }
+.trueque-home .how-section { background: #351E28; }
 .trueque-home .how-grid { display: grid; grid-template-columns: 1fr 25px 1fr 25px 1fr 25px 1fr; align-items: start; gap: 12px; }
 .trueque-home .how-step { padding: 20px 12px; }
-.trueque-home .how-step span { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%; background: var(--tq-teal); color: #062334; font-weight: 900; }
+.trueque-home .how-step span { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 50%; background: var(--tq-teal); color: #351E28; font-weight: 900; }
 .trueque-home .how-step h3 { color: var(--tq-white); font-size: 17px; }
 .trueque-home .how-step p { color: var(--tq-muted); line-height: 1.7; font-size: 14px; }
 .trueque-home .how-line { height: 2px; margin-top: 41px; background: linear-gradient(90deg, var(--tq-teal), rgba(45,212,207,.08)); }
-.trueque-home .explore-section { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 50px; padding: 85px 8%; background: linear-gradient(135deg, #0b2942, #07182b); }
+.trueque-home .explore-section { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 50px; padding: 85px 8%; background: linear-gradient(135deg, #5D1E33, #351E28); }
 .trueque-home .explore-content h2 { color: var(--tq-white); font-size: clamp(42px, 5vw, 60px); line-height: 1.02; }
 .trueque-home .explore-content > p:not(.home-section-label) { color: var(--tq-muted); line-height: 1.8; }
 .trueque-home .explore-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
-.trueque-home .explore-card { padding: 22px 18px; border: 1px solid var(--tq-line); border-radius: 16px; background: #102d49; transition: transform .2s ease, border-color .2s ease; }
+.trueque-home .explore-card { padding: 22px 18px; border: 1px solid var(--tq-line); border-radius: 16px; background: #5D1E33; transition: transform .2s ease, border-color .2s ease; }
 .trueque-home .explore-card span { display: block; font-size: 28px; margin-bottom: 18px; }
 .trueque-home .explore-card h3 { color: var(--tq-white); font-size: 17px; }
 .trueque-home .explore-card p { color: var(--tq-muted); font-size: 13px; margin-bottom: 0; }
-.trueque-home .final-cta { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 62px 8%; background: linear-gradient(100deg, #0b5964, #0b3e5a 55%, #0b2942); border-top: 1px solid var(--tq-line); }
+.trueque-home .final-cta { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 62px 8%; background: linear-gradient(100deg, #5D1E33, #5D1E33 55%, #5D1E33); border-top: 1px solid var(--tq-line); }
 .trueque-home .final-cta h2 { color: var(--tq-white); font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
-.trueque-home .final-cta p:not(.home-section-label) { color: #d2e9ec; line-height: 1.7; }
+.trueque-home .final-cta p:not(.home-section-label) { color: #EAF2F8; line-height: 1.7; }
 .trueque-home .final-secondary-button { border-color: rgba(201,251,244,.7); color: var(--tq-white); }
 @media (max-width: 1000px) {
   .trueque-home .home-skill-grid, .trueque-home .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
