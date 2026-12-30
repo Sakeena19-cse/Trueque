@@ -1647,3 +1647,98 @@ select:focus {
   }
 }
 
+/* =========================================
+   TRUEQUE HAMBURGER MENU
+========================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-menu-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hamburger-button {
+  width: 44px;
+  height: 44px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 8px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.hamburger-button span {
+  display: block !important;
+  width: 23px;
+  height: 2.5px;
+  background: #FFFFFF !important;
+  border-radius: 5px;
+}
+
+.hamburger-button:hover {
+  background: #C98598 !important;
+}
+
+.hamburger-button:hover span {
+  background: #351E28 !important;
+}
+
+/* ACCOUNT DROPDOWN */
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 220px;
+  max-height: 75vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E8D5DC;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(53, 30, 40, 0.15);
+  z-index: 1000;
+}
+
+.account-dropdown a,
+.account-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #351E28;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  background: #F4E8EC;
+  color: #6D1835;
+}
+
+.menu-divider {
+  height: 1px;
+  background: #E8D5DC;
+  margin: 8px 0;
+}
+
