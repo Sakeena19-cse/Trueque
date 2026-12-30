@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { apiFetch } from "../api";
+import ConnectVSCode from '../components/ConnectVSCode';
 
 export default function CodeMentor() {
   const [code, setCode] = useState("");
@@ -45,7 +46,10 @@ export default function CodeMentor() {
     <div style={{ maxWidth: 800, margin: "0 auto", padding: 20 }}>
       <h2>AI Code Mentor</h2>
       <p>Paste your code and the error. The mentor explains the mistake and the concept behind it.</p>
-
+   <p>
+        <a href="/trueque-code-mentor-0.0.1.vsix" download>Download VS Code Extension</a>
+      </p>
+      <ConnectVSCode />
       <textarea
         value={code}
         onChange={(e) => setCode(e.target.value)}

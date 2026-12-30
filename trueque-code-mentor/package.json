@@ -3,40 +3,25 @@
   "displayName": "Trueque Code Mentor",
   "description": "AI code mentor that explains your mistakes",
   "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.150.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [],
+  "publisher": "trueque",
+  "engines": { "vscode": "^1.85.0" },
   "main": "./out/extension.js",
+  "activationEvents": ["onUri"],
   "contributes": {
-  "commands": [
-    { "command": "trueque.login", "title": "Trueque: Login" },
-    { "command": "trueque.explain", "title": "Trueque: Explain My Mistake" }
-  ]
-},
+    "commands": [
+      { "command": "trueque.explain", "title": "Trueque: Explain My Mistake" }
+    ],
+    "keybindings": [
+      { "command": "trueque.explain", "key": "ctrl+alt+e", "when": "editorTextFocus" }
+    ]
+  },
   "scripts": {
     "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile && npm run lint",
-    "lint": "eslint src",
-    "test": "vscode-test"
+    "compile": "tsc -p ./"
   },
   "devDependencies": {
-    "@types/vscode": "^1.150.0",
-    "@types/mocha": "^10.0.10",
-    "@types/node": "24.x",
-    "typescript-eslint": "^8.61.1",
-    "eslint": "^10.5.0",
-    "typescript": "^6.0.3",
-    "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
-  },
-  "overrides": {
-    "diff": "^8.0.4",
-    "serialize-javascript": "^7.0.6"
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.85.0",
+    "typescript": "^5.4.0"
   }
 }
