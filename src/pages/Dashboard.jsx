@@ -404,15 +404,22 @@ function Dashboard() {
           </div>
         )}
 
-      </section>
+    {/* OVERVIEW CARDS */}
+    <section className="dashboard-stats">
+      <div className="dashboard-stat-card stat-learning">
+        <div className="stat-card-top">
+          <span className="stat-icon">↗</span>
+          <span className="stat-label">LEARNING</span>
+        </div>
+        <strong>{String(data.learningSkills.length).padStart(2, "0")}</strong>
+        <h3>Skills Learning</h3>
+        <p>Skills you're currently developing</p>
+      </div>
 
-      {/* DYNAMIC STATS */}
-      <section className="dashboard-stats">
-        <div className="dashboard-stat-card">
-          <div className="stat-icon">📚</div>
-          <h3>Skills Learning</h3>
-          <strong>{String(data.learningSkills.length).padStart(2, "0")}</strong>
-          <p>Skills you are learning</p>
+      <div className="dashboard-stat-card stat-teaching">
+        <div className="stat-card-top">
+          <span className="stat-icon">✧</span>
+          <span className="stat-label">SHARING</span>
         </div>
 
         <div className="dashboard-stat-card">

@@ -299,7 +299,6 @@ const submitQuiz = async () => {
     <div className="session-page">
 
       {/* HERO SECTION */}
-
       <section className="session-hero">
         <div className="session-hero-content">
 
@@ -511,7 +510,6 @@ const submitQuiz = async () => {
           </div>
 
           {/* MAIN SESSION CARD */}
-
           <div className="session-main-card">
 
             {loading && <p>Loading your session...</p>}
@@ -790,7 +788,6 @@ const submitQuiz = async () => {
                   </div>
 
                   {item.feedback && <p>{item.feedback}</p>}
-
                 </div>
               ))
             ) : (
@@ -880,9 +877,7 @@ const submitQuiz = async () => {
           </aside>
 
         </div>
-
       </section>
-
     </div>
   );
 }
