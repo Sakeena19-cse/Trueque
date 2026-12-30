@@ -1,0 +1,27 @@
+{
+  "name": "trueque-code-mentor",
+  "displayName": "Trueque Code Mentor",
+  "description": "AI code mentor that explains your mistakes",
+  "version": "0.0.1",
+  "publisher": "trueque",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./out/extension.js",
+  "activationEvents": ["onUri"],
+  "contributes": {
+    "commands": [
+      { "command": "trueque.explain", "title": "Trueque: Explain My Mistake" }
+    ],
+    "keybindings": [
+      { "command": "trueque.explain", "key": "ctrl+alt+e", "when": "editorTextFocus" }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.85.0",
+    "typescript": "^5.4.0"
+  }
+}

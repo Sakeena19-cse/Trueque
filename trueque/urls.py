@@ -15,14 +15,21 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path ,include
+from django.urls import path, include
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from mentor.vscode_auth import create_code, exchange_code
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/auth/vscode/code/', create_code),
+    path('api/auth/vscode/exchange/', exchange_code),
     path('api/mentor/', include('mentor.urls')),
     path("api/auth/", include("accounts.urls")),
     path('api/accounts/', include('accounts.urls')),
     path('api/skills/', include('skills.urls')),
     path('api/matches/', include('matches.urls')),
     path('api/chat/', include('chat.urls')),
+    path('api/auth/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
