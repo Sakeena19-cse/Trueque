@@ -76,7 +76,7 @@ a {
   width: 100%;
   min-height: 85px;
   padding: 15px 5%;
-  background: #182B59;
+  background: #6D1835 !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -150,7 +150,7 @@ a {
 
 .site-footer {
   width: 100%;
-  background: #182B59;
+  background: #6D1835 !important;
   color: #F8FAFC;
   padding: 45px 7% 18px;
 }
@@ -218,7 +218,7 @@ a {
 .skill-card-button {
   display: inline-block;
   padding: 13px 23px;
-  background: #182B59;
+  background: #6D1835 !important;
   color: white;
   border-radius: 7px;
   font-weight: 600;
@@ -971,3 +971,309 @@ a {
     width: 100%;
   }
 }
+
+/* =========================================
+   TRUEQUE - COMPLETE BURGUNDY THEME
+   Burgundy | Dark Plum | Soft Rose | White
+========================================= */
+
+:root {
+  --burgundy: #6D1835;
+  --dark-plum: #351E28;
+  --soft-rose: #F4E8EC;
+  --white: #FFFFFF;
+  --muted-rose: #C98598;
+  --light-bg: #FCF8F9;
+  --border-color: #E8D5DC;
+  --text-muted: #75636A;
+}
+
+/* GLOBAL */
+
+body,
+.app-shell,
+.app-shell main {
+  background: var(--white) !important;
+  color: var(--dark-plum);
+}
+
+.section-label {
+  color: var(--burgundy);
+}
+
+/* HEADER */
+
+.site-header {
+  background: var(--burgundy) !important;
+  color: var(--white);
+}
+
+.logo-text,
+.nav-links a {
+  color: var(--white) !important;
+}
+
+.logo-area:hover .logo-text,
+.nav-links a:hover {
+  color: var(--muted-rose) !important;
+}
+
+.nav-links .nav-button {
+  background: var(--muted-rose) !important;
+  color: var(--dark-plum) !important;
+}
+
+.nav-links .nav-button:hover {
+  background: var(--white) !important;
+  color: var(--burgundy) !important;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background: var(--burgundy) !important;
+  color: var(--white);
+}
+
+.footer-brand h2,
+.footer-brand p,
+.footer-links a,
+.footer-bottom p {
+  color: var(--white);
+}
+
+.footer-links h3 {
+  color: var(--muted-rose);
+}
+
+.footer-links a:hover {
+  color: var(--muted-rose);
+}
+
+.footer-bottom {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* COMMON BUTTONS */
+
+.dashboard-primary-button,
+.matching-cta-button,
+.skill-card-button {
+  background: var(--burgundy) !important;
+  color: var(--white) !important;
+}
+
+.dashboard-primary-button:hover,
+.matching-cta-button:hover,
+.skill-card-button:hover {
+  background: var(--dark-plum) !important;
+}
+
+.dashboard-secondary-button {
+  background: var(--white);
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+.dashboard-secondary-button:hover {
+  background: var(--burgundy);
+  color: var(--white);
+}
+
+/* DASHBOARD */
+
+.dashboard-page,
+.dashboard-hero,
+.skills-page,
+.skills-hero,
+.explore-skills-section,
+.my-skill-summary {
+  background: var(--light-bg) !important;
+}
+
+.dashboard-hero h1,
+.dashboard-section-heading h2,
+.dashboard-action-intro h2,
+.skills-hero h1,
+.skills-search-container h2,
+.explore-heading h2,
+.add-skill-container h2,
+.student-selected-skills h2,
+.matching-cta h2 {
+  color: var(--dark-plum) !important;
+}
+
+.dashboard-hero h1 span,
+.skills-hero h1 span {
+  color: var(--burgundy) !important;
+}
+
+.dashboard-hero-content > p:last-child,
+.skills-hero-content > p:last-child,
+.dashboard-action-intro > p:last-child {
+  color: var(--text-muted);
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-stat-card,
+.dashboard-skill-card,
+.professional-skill-card,
+.selected-skill-box,
+.my-skill-summary div {
+  background: var(--white) !important;
+  border-color: var(--border-color) !important;
+}
+
+.dashboard-stat-card h3,
+.dashboard-skill-card h3,
+.professional-skill-content h3,
+.selected-skill-box h3 {
+  color: var(--dark-plum) !important;
+}
+
+.dashboard-stat-card strong,
+.my-skill-summary strong {
+  color: var(--burgundy) !important;
+}
+
+.dashboard-card-icon,
+.professional-skill-icon {
+  background: var(--burgundy) !important;
+  color: var(--white) !important;
+}
+
+.progress-text {
+  color: var(--burgundy) !important;
+}
+
+.verified-badge,
+.skill-status span {
+  background: var(--soft-rose) !important;
+  color: var(--burgundy) !important;
+}
+
+/* DASHBOARD ACTIONS */
+
+.dashboard-actions,
+.matching-cta {
+  background: var(--soft-rose) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* SKILLS SEARCH */
+
+.skills-search-section,
+.add-skill-section,
+.student-selected-skills {
+  background: var(--soft-rose) !important;
+}
+
+.skill-search-box input,
+.add-skill-form input {
+  background: var(--white);
+  color: var(--dark-plum);
+  border-color: var(--border-color);
+}
+
+.skill-search-box input:focus,
+.add-skill-form input:focus {
+  border-color: var(--burgundy);
+}
+
+.skill-search-box button,
+.add-skill-form button {
+  background: var(--burgundy) !important;
+  color: var(--white) !important;
+}
+
+.skill-search-box button:hover,
+.add-skill-form button:hover {
+  background: var(--dark-plum) !important;
+}
+
+/* SKILL CARDS */
+
+.professional-skill-card:hover,
+.dashboard-stat-card:hover,
+.dashboard-skill-card:hover {
+  border-color: var(--muted-rose) !important;
+}
+
+.professional-skill-content > p,
+.dashboard-skill-card p,
+.dashboard-stat-card p,
+.my-skill-summary span {
+  color: var(--text-muted);
+}
+
+/* SKILL ACTION BUTTONS */
+
+.skill-action {
+  background: var(--white);
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+}
+
+.skill-action:hover,
+.skill-action.active {
+  background: var(--burgundy) !important;
+  color: var(--white) !important;
+}
+
+.verify-skill-link {
+  color: var(--burgundy);
+}
+
+.verify-skill-link:hover {
+  color: var(--muted-rose);
+}
+
+.skill-action-message {
+  color: var(--burgundy);
+}
+
+/* SELECTED SKILLS */
+
+.selected-skill-box p {
+  color: var(--text-muted);
+  border-color: var(--border-color);
+}
+
+.no-skills {
+  background: var(--white);
+  color: var(--text-muted);
+}
+
+/* MATCHING CTA */
+
+.matching-cta p:last-child {
+  color: var(--text-muted);
+}
+
+/* COMMON LINKS */
+
+.dashboard-section-heading > a {
+  color: var(--burgundy);
+}
+
+.dashboard-section-heading > a:hover {
+  color: var(--muted-rose);
+}
+
+/* INPUTS AND FOCUS */
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline-color: var(--muted-rose);
+}
+
+/* RESPONSIVE HEADER */
+
+@media (max-width: 1050px) {
+  .site-header {
+    background: var(--burgundy) !important;
+  }
+}
+
