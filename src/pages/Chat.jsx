@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { apiFetch } from "../api";
-
+import "./Chat.css";
 const WS_URL = "ws://127.0.0.1:8000/ws/chat";
 
 function Chat() {

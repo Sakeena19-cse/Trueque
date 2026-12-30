@@ -1,0 +1,249 @@
+
+/* TRUEQUE CHAT - BURGUNDY THEME */
+
+.trueque-chat-page {
+  min-height: 100vh;
+  padding: 45px 20px;
+  background: #FCF8F9;
+  color: #351E28;
+}
+
+.chat-hero {
+  text-align: center;
+  padding: 35px 20px;
+  margin-bottom: 30px;
+}
+
+.chat-hero .section-label {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #F4E8EC;
+  color: #6D1835;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.chat-hero h1 {
+  color: #6D1835;
+  font-size: 36px;
+  margin: 16px 0 10px;
+}
+
+.chat-hero > p:last-child {
+  color: #75636A;
+  font-size: 14px;
+}
+
+.chat-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 25px;
+  background: #FFFFFF;
+  border: 1px solid #E8D5DC;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(53, 30, 40, 0.06);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 5px 22px;
+  border-bottom: 1px solid #E8D5DC;
+}
+
+.chat-avatar {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #6D1835;
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.chat-header h2 {
+  color: #351E28;
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.chat-header p {
+  color: #9A7D88;
+  font-size: 12px;
+}
+
+.chat-messages {
+  height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 25px 10px;
+  background: #FCF8F9;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.chat-message {
+  max-width: 75%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.chat-message p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.chat-message span {
+  display: block;
+  margin-top: 6px;
+  font-size: 10px;
+  opacity: 0.75;
+  text-align: right;
+}
+
+.my-message {
+  align-self: flex-end;
+  background: #6D1835;
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+
+.partner-message {
+  align-self: flex-start;
+  background: #F4E8EC;
+  color: #351E28;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-empty {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.chat-empty h3 {
+  color: #6D1835;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.chat-empty p {
+  color: #75636A;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  background: #FCF8F9;
+  border: 1px solid #E8D5DC;
+  border-radius: 10px;
+  outline: none;
+  color: #351E28;
+  font-size: 14px;
+}
+
+.chat-input-area input:focus {
+  border-color: #6D1835;
+  box-shadow: 0 0 0 3px rgba(109, 24, 53, 0.08);
+}
+
+.chat-input-area button,
+.my-skill-item button {
+  padding: 12px 20px;
+  background: #6D1835;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.chat-input-area button:hover,
+.my-skill-item button:hover {
+  background: #351E28;
+}
+
+.trueque-chat-page .my-skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  margin-bottom: 12px;
+  background: #FCF8F9;
+  border: 1px solid #E8D5DC;
+  border-radius: 10px;
+  color: #351E28;
+  font-size: 14px;
+}
+
+.chat-back-link {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.chat-back-link a {
+  color: #6D1835;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.chat-back-link a:hover {
+  color: #351E28;
+}
+
+@media (max-width: 600px) {
+  .trueque-chat-page {
+    padding: 25px 12px;
+  }
+
+  .chat-hero h1 {
+    font-size: 28px;
+  }
+
+  .chat-container {
+    padding: 15px;
+  }
+
+  .chat-messages {
+    height: 380px;
+    padding: 18px 8px;
+  }
+
+  .chat-message {
+    max-width: 88%;
+  }
+
+  .chat-input-area {
+    gap: 7px;
+  }
+
+  .chat-input-area input {
+    padding: 12px 10px;
+  }
+
+  .chat-input-area button {
+    padding: 12px;
+  }
+}

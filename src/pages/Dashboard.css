@@ -2,19 +2,14 @@
    TRUEQUE — PROFESSIONAL DASHBOARD
 ===================================== */
 
-.dashboard-page {
-  --burgundy: #5D1E33;
+
+  .dashboard-page {
+  --burgundy: #6D1835;
   --plum: #351E28;
-  --ice: #B7D1EA;
-  --cream: #F8F3F1;
-  --muted: #82777B;
-  --border: #EAE1E2;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 38px 6%;
-  color: var(--plum);
-  background: var(--cream);
-  min-height: 100vh;
+  --ice: #C98598;
+  --cream: #FCF8F9;
+  --muted: #75636A;
+  --border: #E8D5DC;
 }
 
 .dashboard-page * {
