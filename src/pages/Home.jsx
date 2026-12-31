@@ -41,7 +41,7 @@ const secondaryButton =
 
 function Home() {
   return (
-    <div className="w-full overflow-hidden bg-[#FCF8F9] text-[#351E28]">
+    <div className="w-full overflow-x-clip bg-[#FCF8F9] text-[#351E28] [overflow-wrap:anywhere] [&_h1]:h-auto [&_h1]:whitespace-normal [&_h1]:break-words [&_h2]:h-auto [&_h2]:whitespace-normal [&_h2]:break-words [&_h3]:h-auto [&_h3]:whitespace-normal [&_h3]:break-words [&_p]:h-auto [&_p]:whitespace-normal [&_p]:break-words [&_p]:overflow-visible">
 
       {/* HERO SECTION */}
       <section className="relative isolate flex min-h-[650px] items-center overflow-hidden bg-[#351E28] lg:min-h-[720px]">
