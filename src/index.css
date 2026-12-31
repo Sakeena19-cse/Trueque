@@ -1,23 +1,22 @@
+
 @import "tailwindcss";
+
 /* =========================================
-   TRUEQUE - GLOBAL THEME
-   Burgundy + Dark Plum + Powder Blue + White
+   TRUEQUE - GLOBAL BURGUNDY THEME
 ========================================= */
 
 :root {
-  --primary: #5D1E33;
+  --primary: #6D1835;
   --primary-dark: #351E28;
-  --accent: #B7D1EA;
-  --background: #F4F7FB;
+  --accent: #C98598;
+  --background: #FCF8F9;
   --surface: #FFFFFF;
   --text: #351E28;
-  --muted: #756773;
-  --border: #D8C9D1;
+  --muted: #75636A;
+  --border: #E8D5DC;
 }
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
@@ -27,8 +26,11 @@ html {
 }
 
 body {
+  margin: 0;
+  padding: 0;
   min-width: 320px;
   min-height: 100vh;
+  width: 100%;
   background: var(--background);
   color: var(--text);
   font-family: "Inter", Arial, sans-serif;
