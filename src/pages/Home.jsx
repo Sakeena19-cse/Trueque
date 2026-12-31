@@ -34,11 +34,10 @@ const sectionLabel =
   "mb-3 text-xs font-bold tracking-[0.22em] text-[#A85C76]";
 
 const primaryButton =
-  "inline-flex items-center justify-center rounded-lg bg-[#6D1835] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#351E28]";
+  "inline-flex items-center justify-center rounded-lg bg-[#D8BFA5] px-7 py-3.5 text-sm font-bold text-[#351E28] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#C5AA8D]";
 
 const secondaryButton =
-  "inline-flex items-center justify-center rounded-lg border border-white/70 px-7 py-3.5 text-sm font-semibold text-white transition duration-300 hover:bg-white hover:text-[#6D1835]";
-
+  "inline-flex items-center justify-center rounded-lg border border-[#C5AA8D] bg-[#D8BFA5] px-7 py-3.5 text-sm font-bold text-[#351E28] transition duration-300 hover:-translate-y-1 hover:bg-[#C5AA8D]";
 function Home() {
   return (
     <div className="w-full overflow-x-clip bg-[#FCF8F9] text-[#351E28] [overflow-wrap:anywhere] [&_h1]:h-auto [&_h1]:whitespace-normal [&_h1]:break-words [&_h2]:h-auto [&_h2]:whitespace-normal [&_h2]:break-words [&_h3]:h-auto [&_h3]:whitespace-normal [&_h3]:break-words [&_p]:h-auto [&_p]:whitespace-normal [&_p]:break-words [&_p]:overflow-visible">
@@ -272,48 +271,21 @@ function Home() {
       </section>
 
       {/* WHY TRUEQUE */}
-      <section className="px-6 py-20 sm:px-10 lg:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+<section className="px-6 py-20 sm:px-10 lg:py-28">
+  <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
 
-          <div>
-            <p className={sectionLabel}>WHY TRUEQUE?</p>
+    {/* Left content */}
+    <div>
+      {/* Your content */}
+    </div>
 
-            <h2 className="font-serif text-3xl font-bold leading-tight sm:text-5xl">
-              A Better Way to Learn Together
-            </h2>
+    {/* Right content */}
+    <div>
+      {/* Your content */}
+    </div>
 
-            <p className="mt-6 leading-8 text-[#75636A]">
-              TRUEQUE encourages students to exchange knowledge
-              instead of learning alone. It provides an opportunity
-              to connect with peers, share skills, and develop
-              practical knowledge.
-            </p>
-
-            <Link to="/register" className={`${primaryButton} mt-8`}>
-              Become a Member →
-            </Link>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-2xl bg-[#F4E8EC] p-8 sm:translate-y-8">
-              <div className="mb-6 text-5xl">🎓</div>
-              <h3 className="text-xl font-bold">Peer-to-Peer Learning</h3>
-              <p className="mt-4 text-sm leading-7 text-[#75636A]">
-                Learn directly from fellow students.
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-[#6D1835] p-8 text-white">
-              <div className="mb-6 text-5xl">🤝</div>
-              <h3 className="text-xl font-bold">Knowledge Exchange</h3>
-              <p className="mt-4 text-sm leading-7 text-white/75">
-                Share your abilities and learn from others.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </section>
+  </div>
+</section>
 
       {/* HOW IT WORKS */}
       <section className="bg-white px-6 py-20 sm:px-10 lg:py-28">

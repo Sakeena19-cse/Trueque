@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
@@ -24,7 +25,6 @@ function Footer() {
 
         <div className="footer-links">
           <h3>TRUEQUE</h3>
-          <Link to="/login">Login</Link>
           <Link to="/register">Sign Up</Link>
           <Link to="/quiz">Skill Verification</Link>
         </div>
