@@ -38,13 +38,13 @@ const primaryButton =
 
 const secondaryButton =
   "inline-flex items-center justify-center rounded-lg border border-[#C5AA8D] bg-[#D8BFA5] px-7 py-3.5 text-sm font-bold text-[#351E28] transition duration-300 hover:-translate-y-1 hover:bg-[#C5AA8D]";
+
 function Home() {
   return (
     <div className="w-full overflow-x-clip bg-[#FCF8F9] text-[#351E28] [overflow-wrap:anywhere] [&_h1]:h-auto [&_h1]:whitespace-normal [&_h1]:break-words [&_h2]:h-auto [&_h2]:whitespace-normal [&_h2]:break-words [&_h3]:h-auto [&_h3]:whitespace-normal [&_h3]:break-words [&_p]:h-auto [&_p]:whitespace-normal [&_p]:break-words [&_p]:overflow-visible">
 
       {/* HERO SECTION */}
       <section className="relative isolate flex min-h-[650px] items-center overflow-hidden bg-[#351E28] lg:min-h-[720px]">
-
         <img
           src={heroImage}
           alt="Students learning and sharing skills"
@@ -55,7 +55,6 @@ function Home() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 sm:px-10 lg:px-16">
           <div className="max-w-2xl">
-
             <p className="mb-6 text-xs font-bold tracking-[0.3em] text-[#F0B8C9]">
               WELCOME TO TRUEQUE
             </p>
@@ -95,7 +94,6 @@ function Home() {
                 Learn together. Share knowledge. Grow together.
               </p>
             </div>
-
           </div>
         </div>
       </section>
@@ -103,7 +101,6 @@ function Home() {
       {/* ABOUT TRUEQUE */}
       <section className="px-6 py-20 sm:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
-
           <div className="mx-auto max-w-2xl text-center">
             <p className={sectionLabel}>ABOUT TRUEQUE</p>
             <h2 className="font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
@@ -142,14 +139,12 @@ function Home() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* POPULAR SKILLS */}
       <section className="bg-[#F4E8EC]/60 px-6 py-20 sm:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
-
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <p className={sectionLabel}>DISCOVER SKILLS</p>
@@ -194,14 +189,12 @@ function Home() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* PLATFORM FEATURES */}
       <section className="px-6 py-20 sm:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
-
           <div className="mx-auto max-w-2xl text-center">
             <p className={sectionLabel}>OUR PLATFORM</p>
             <h2 className="font-serif text-3xl font-bold sm:text-4xl">
@@ -241,7 +234,6 @@ function Home() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -271,26 +263,21 @@ function Home() {
       </section>
 
       {/* WHY TRUEQUE */}
-<section className="px-6 py-20 sm:px-10 lg:py-28">
-  <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+      <section className="px-6 py-20 sm:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+          <div>
+            {/* Your existing left content */}
+          </div>
 
-    {/* Left content */}
-    <div>
-      {/* Your content */}
-    </div>
-
-    {/* Right content */}
-    <div>
-      {/* Your content */}
-    </div>
-
-  </div>
-</section>
+          <div>
+            {/* Your existing right content */}
+          </div>
+        </div>
+      </section>
 
       {/* HOW IT WORKS */}
       <section className="bg-white px-6 py-20 sm:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
-
           <div className="text-center">
             <p className={sectionLabel}>SIMPLE PROCESS</p>
             <h2 className="font-serif text-3xl font-bold sm:text-4xl">
@@ -316,14 +303,12 @@ function Home() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* EXPLORE */}
       <section className="px-6 py-20 sm:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl rounded-3xl bg-[#F4E8EC] p-8 sm:p-12 lg:p-16">
-
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <div>
               <p className={sectionLabel}>GET STARTED</p>
@@ -358,41 +343,10 @@ function Home() {
               ))}
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-[#6D1835] px-6 py-16 text-white sm:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 text-center lg:flex-row lg:text-left">
-
-          <div className="max-w-2xl">
-            <p className="mb-3 text-xs font-bold tracking-[0.22em] text-[#F0B8C9]">
-              YOUR JOURNEY STARTS HERE
-            </p>
-
-            <h2 className="font-serif text-3xl font-bold sm:text-4xl">
-              Ready to Learn and Share?
-            </h2>
-
-            <p className="mt-4 leading-7 text-white/75">
-              Join TRUEQUE and become part of a collaborative
-              student learning community.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/register" className="rounded-lg bg-white px-7 py-3.5 text-sm font-bold text-[#6D1835] transition hover:-translate-y-1 hover:bg-[#F4E8EC]">
-              Get Started
-            </Link>
-
-            <Link to="/login" className="rounded-lg border border-white/60 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-[#6D1835]">
-              Login
-            </Link>
-          </div>
-
-        </div>
-      </section>
+      {/* FINAL CTA SECTION REMOVED */}
 
     </div>
   );
