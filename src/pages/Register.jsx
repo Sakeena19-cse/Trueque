@@ -54,30 +54,63 @@ function Register() {
     try {
       const res = await fetch(`${API_URL}/auth/register/`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-       body: JSON.stringify({
-  username: formData.username.trim(),
-  email: formData.email.trim(),
-  password: formData.password,
-  first_name: formData.firstName.trim(),
-  last_name: formData.lastName.trim(),
-  mobile: formData.mobile.trim(),
-  qualification: formData.qualification.trim(),
-  location: formData.location.trim(),
-}),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: formData.username,
+          email: formData.email,
+          password: formData.password,
+          first_name: formData.firstName,
+          last_name: formData.lastName,
+        }),
       });
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         const first = Object.values(data)[0];
-        setError(Array.isArray(first) ? first[0] : "Registration failed.");
+
+        setError(
+          Array.isArray(first)
+            ? first[0]
+            : "Registration failed."
+        );
+
         return;
       }
 
-      // Log in straight away so the new user can continue.
+      // Save registration details for the Profile page.
+      try {
+        localStorage.setItem(
+          "truequePendingProfile",
+          JSON.stringify({
+            firstName: formData.firstName,
+            lastName: formData.lastName,
+            email: formData.email,
+            mobile: formData.mobile,
+            qualification: formData.qualification,
+            location: formData.location,
+            username: formData.username,
+          })
+        );
+
+        localStorage.setItem(
+          "truequeRegisteredUsername",
+          formData.username
+        );
+      } catch {
+        setError(
+          "Account created, but profile details could not be saved on this device."
+        );
+        return;
+      }
+
+      // Log in automatically after registration.
       const loginRes = await fetch(`${API_URL}/auth/login/`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
           username: formData.username,
           password: formData.password,
@@ -86,16 +119,14 @@ function Register() {
 
       if (loginRes.ok) {
         saveTokens(await loginRes.json());
-        localStorage.setItem(
-  "truequeRegisteredUsername",
-  formData.username.trim()
-);
         navigate("/matching");
       } else {
         navigate("/login");
       }
     } catch {
-      setError("Cannot reach the server. Is the backend running?");
+      setError(
+        "Cannot reach the server. Is the backend running?"
+      );
     }
   };
 
@@ -147,7 +178,7 @@ function Register() {
     border: "none",
     padding: "5px",
     cursor: "pointer",
-    color: "#182B59",
+    color: "#351E28",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -160,7 +191,9 @@ function Register() {
       <section className="register-intro">
         <div className="register-intro-content">
 
-          <p className="section-label">TRUEQUE REGISTRATION</p>
+          <p className="section-label">
+            TRUEQUE REGISTRATION
+          </p>
 
           <h1>
             Create Your
@@ -210,7 +243,6 @@ function Register() {
             </div>
 
           </div>
-
         </div>
       </section>
 
@@ -389,7 +421,12 @@ function Register() {
                 <div className="register-field">
                   <label>Generate Password</label>
 
-                  <div style={{ position: "relative", width: "100%" }}>
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "100%",
+                    }}
+                  >
                     <input
                       type={showPassword ? "text" : "password"}
                       name="password"
@@ -402,9 +439,19 @@ function Register() {
 
                     <button
                       type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      aria-label={showPassword ? "Hide password" : "Show password"}
-                      title={showPassword ? "Hide password" : "Show password"}
+                      onClick={() =>
+                        setShowPassword(!showPassword)
+                      }
+                      aria-label={
+                        showPassword
+                          ? "Hide password"
+                          : "Show password"
+                      }
+                      title={
+                        showPassword
+                          ? "Hide password"
+                          : "Show password"
+                      }
                       style={eyeButtonStyle}
                     >
                       <EyeIcon visible={showPassword} />
@@ -416,9 +463,18 @@ function Register() {
                 <div className="register-field">
                   <label>Confirm Password</label>
 
-                  <div style={{ position: "relative", width: "100%" }}>
+                  <div
+                    style={{
+                      position: "relative",
+                      width: "100%",
+                    }}
+                  >
                     <input
-                      type={showConfirmPassword ? "text" : "password"}
+                      type={
+                        showConfirmPassword
+                          ? "text"
+                          : "password"
+                      }
                       name="confirmPassword"
                       placeholder="Confirm your password"
                       value={formData.confirmPassword}
@@ -430,17 +486,25 @@ function Register() {
                     <button
                       type="button"
                       onClick={() =>
-                        setShowConfirmPassword(!showConfirmPassword)
+                        setShowConfirmPassword(
+                          !showConfirmPassword
+                        )
                       }
                       aria-label={
-                        showConfirmPassword ? "Hide password" : "Show password"
+                        showConfirmPassword
+                          ? "Hide password"
+                          : "Show password"
                       }
                       title={
-                        showConfirmPassword ? "Hide password" : "Show password"
+                        showConfirmPassword
+                          ? "Hide password"
+                          : "Show password"
                       }
                       style={eyeButtonStyle}
                     >
-                      <EyeIcon visible={showConfirmPassword} />
+                      <EyeIcon
+                        visible={showConfirmPassword}
+                      />
                     </button>
                   </div>
                 </div>
@@ -496,7 +560,9 @@ function Register() {
 
               </div>
 
-              {error && <p className="auth-error">{error}</p>}
+              {error && (
+                <p className="auth-error">{error}</p>
+              )}
 
               <div className="register-action-row">
 

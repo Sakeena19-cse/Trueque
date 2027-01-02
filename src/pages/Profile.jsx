@@ -44,6 +44,29 @@ function Profile() {
         const me = await res.json();
         setMeId(me.id);
 
+        // Load registration details saved on this device.
+        let registeredDetails = {};
+
+        try {
+          registeredDetails = JSON.parse(
+            localStorage.getItem("truequePendingProfile") || "{}"
+          );
+        } catch {
+          registeredDetails = {};
+        }
+
+        // Load previously saved profile details.
+        let extras = {};
+
+        try {
+          extras = JSON.parse(
+            localStorage.getItem(`truequeProfile_${me.id}`) || "{}"
+          );
+        } catch {
+          extras = {};
+        }
+
+        // Load trust score.
         try {
           const tRes = await apiFetch(
             `/matches/reviews/trust/${me.id}/`
@@ -56,29 +79,53 @@ function Profile() {
           console.warn("Could not load trust score:", err);
         }
 
-        let extras = null;
-
-        try {
-          extras = JSON.parse(
-            localStorage.getItem(`truequeProfile_${me.id}`)
-          );
-        } catch {
-          extras = null;
-        }
-
         const merged = {
           ...emptyProfile,
-          firstName: me.first_name || "",
-          lastName: me.last_name || "",
-          email: me.email || "",
+
+          firstName:
+            me.first_name ||
+            extras.firstName ||
+            registeredDetails.firstName ||
+            "",
+
+          lastName:
+            me.last_name ||
+            extras.lastName ||
+            registeredDetails.lastName ||
+            "",
+
+          email:
+            me.email ||
+            extras.email ||
+            registeredDetails.email ||
+            "",
+
           username:
-  me.username ||
-  localStorage.getItem("truequeRegisteredUsername") ||
-  "",
-          mobile: me.mobile || "",
-          qualification: me.qualification || "",
-          location: me.location || "",
-          photo: extras?.photo || "",
+            me.username ||
+            extras.username ||
+            registeredDetails.username ||
+            localStorage.getItem("truequeRegisteredUsername") ||
+            "",
+
+          mobile:
+            me.mobile ||
+            extras.mobile ||
+            registeredDetails.mobile ||
+            "",
+
+          qualification:
+            me.qualification ||
+            extras.qualification ||
+            registeredDetails.qualification ||
+            "",
+
+          location:
+            me.location ||
+            extras.location ||
+            registeredDetails.location ||
+            "",
+
+          photo: extras.photo || "",
         };
 
         setProfile(merged);
@@ -99,6 +146,10 @@ function Profile() {
           apiFetch("/skills/user-skills/"),
           apiFetch("/skills/skills/"),
         ]);
+
+        if (!usRes.ok || !skRes.ok) {
+          return;
+        }
 
         const usData = await usRes.json();
         const skData = await skRes.json();
@@ -173,6 +224,8 @@ function Profile() {
         }
 
         const me = await meRes.json();
+        setMeId(me.id);
+
         const sessionsData = await sessionsRes.json();
 
         const sessions = Array.isArray(sessionsData)
@@ -243,6 +296,7 @@ function Profile() {
     });
   };
 
+  // PROFILE PHOTO UPLOAD
   const handlePhoto = (e) => {
     const file = e.target.files[0];
 
@@ -260,16 +314,17 @@ function Profile() {
       const reader = new FileReader();
 
       reader.onloadend = () => {
-        setFormData({
-          ...formData,
+        setFormData((previous) => ({
+          ...previous,
           photo: reader.result,
-        });
+        }));
       };
 
       reader.readAsDataURL(file);
     }
   };
 
+  // SAVE PROFILE
   const handleSave = async (e) => {
     e.preventDefault();
 
@@ -299,33 +354,52 @@ function Profile() {
       return;
     }
 
+    const updatedProfile = {
+      ...formData,
+      firstName: formData.firstName.trim(),
+      lastName: formData.lastName.trim(),
+      email: formData.email.trim(),
+      mobile: formData.mobile.trim(),
+      qualification: formData.qualification.trim(),
+      location: formData.location.trim(),
+    };
+
+    // Save all profile details on this device.
     try {
       localStorage.setItem(
         `truequeProfile_${meId}`,
-        JSON.stringify({
-          photo: formData.photo,
-        })
+        JSON.stringify(updatedProfile)
+      );
+
+      localStorage.setItem(
+        "truequePendingProfile",
+        JSON.stringify(updatedProfile)
+      );
+
+      localStorage.setItem(
+        "truequeRegisteredUsername",
+        updatedProfile.username
       );
     } catch {
       setMessage(
-        "Could not save the photo. Try a smaller image."
+        "Could not save profile details on this device."
       );
       return;
     }
 
+    // Sync supported fields with the existing server endpoint.
     let synced = false;
 
     try {
       const res = await apiFetch("/auth/me/", {
         method: "PATCH",
         body: JSON.stringify({
-          first_name: formData.firstName.trim(),
-          last_name: formData.lastName.trim(),
-          email: formData.email.trim(),
-          mobile: formData.mobile.trim(),
-          qualification:
-            formData.qualification.trim(),
-          location: formData.location.trim(),
+          first_name: updatedProfile.firstName,
+          last_name: updatedProfile.lastName,
+          email: updatedProfile.email,
+          mobile: updatedProfile.mobile,
+          qualification: updatedProfile.qualification,
+          location: updatedProfile.location,
         }),
       });
 
@@ -334,13 +408,14 @@ function Profile() {
       synced = false;
     }
 
-    setProfile(formData);
+    setProfile(updatedProfile);
+    setFormData(updatedProfile);
     setIsEditing(false);
 
     setMessage(
       synced
         ? "Profile updated successfully!"
-        : "Saved on this device. Name and email could not be updated on the server yet."
+        : "Saved on this device. Some details could not be updated on the server yet."
     );
   };
 
@@ -359,6 +434,7 @@ function Profile() {
       {/* PROFILE HERO */}
       <section className="profile-hero">
         <div className="profile-hero-content">
+
           <p className="section-label">
             TRUEQUE PROFILE
           </p>
@@ -369,6 +445,7 @@ function Profile() {
             Manage your personal information and showcase
             your learning and teaching interests.
           </p>
+
         </div>
       </section>
 
@@ -423,6 +500,7 @@ function Profile() {
           <div className="profile-section">
 
             <div className="profile-section-title">
+
               <div>
                 <p className="section-label">
                   PERSONAL INFORMATION
@@ -444,6 +522,7 @@ function Profile() {
                   Edit Profile
                 </button>
               )}
+
             </div>
 
             {message && (
@@ -459,6 +538,7 @@ function Profile() {
 
               {isEditing && (
                 <div className="profile-field">
+
                   <label>Profile Photo</label>
 
                   <input
@@ -470,6 +550,7 @@ function Profile() {
                   <small>
                     Maximum image size: 2 MB
                   </small>
+
                 </div>
               )}
 
@@ -575,6 +656,7 @@ function Profile() {
                     flexWrap: "wrap",
                   }}
                 >
+
                   <button
                     type="submit"
                     className="profile-save-button"
@@ -589,6 +671,7 @@ function Profile() {
                   >
                     Cancel
                   </button>
+
                 </div>
               )}
 
@@ -621,6 +704,7 @@ function Profile() {
                   className="profile-skill-item"
                   key={index}
                 >
+
                   <span className="profile-skill-icon">
                     📖
                   </span>
@@ -638,6 +722,7 @@ function Profile() {
                         : ""}
                     </span>
                   </div>
+
                 </div>
               ))
             ) : (
@@ -654,6 +739,7 @@ function Profile() {
                   className="profile-skill-item"
                   key={index}
                 >
+
                   <span className="profile-skill-icon">
                     ⭐
                   </span>
@@ -671,6 +757,7 @@ function Profile() {
                         : ""}
                     </span>
                   </div>
+
                 </div>
               ))
             ) : (
@@ -758,6 +845,10 @@ function Profile() {
                   ? new Date(item.scheduled_time)
                   : null;
 
+                const validDate =
+                  sessionDate &&
+                  !Number.isNaN(sessionDate.getTime());
+
                 return (
                   <div
                     className="profile-session-item"
@@ -791,16 +882,14 @@ function Profile() {
 
                     <p>
                       <strong>Date:</strong>{" "}
-                      {sessionDate &&
-                      !Number.isNaN(sessionDate.getTime())
+                      {validDate
                         ? sessionDate.toLocaleDateString()
                         : "Not available"}
                     </p>
 
                     <p>
                       <strong>Time:</strong>{" "}
-                      {sessionDate &&
-                      !Number.isNaN(sessionDate.getTime())
+                      {validDate
                         ? sessionDate.toLocaleTimeString(
                             [],
                             {
