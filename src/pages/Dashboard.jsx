@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { apiFetch } from "../api";
 import "./Dashboard.css";
 
@@ -18,17 +18,18 @@ function Dashboard() {
   const [searchSkill, setSearchSkill] = useState("");
 
   // LEARNING COMPLETION
-  const [completedLearningSkills, setCompletedLearningSkills] = useState(() => {
-    try {
-      return (
-        JSON.parse(
-          localStorage.getItem("truequeCompletedLearningSkills")
-        ) || []
-      );
-    } catch {
-      return [];
-    }
-  });
+  const [completedLearningSkills, setCompletedLearningSkills] =
+    useState(() => {
+      try {
+        return (
+          JSON.parse(
+            localStorage.getItem("truequeCompletedLearningSkills")
+          ) || []
+        );
+      } catch {
+        return [];
+      }
+    });
 
   useEffect(() => {
     localStorage.setItem(
@@ -45,7 +46,7 @@ function Dashboard() {
     );
   };
 
-  // LEARNING PROGRESS CALCULATIONS
+  // LEARNING PROGRESS
   const totalLearningSkills = data.learningSkills.length;
 
   const completedCount = data.learningSkills.filter((skill) =>
@@ -86,7 +87,8 @@ function Dashboard() {
       description: "Add a skill that you can teach.",
       icon: "🤝",
       unlocked:
-        data.teachingSkills.length >= 1 || data.matches.length >= 1,
+        data.teachingSkills.length >= 1 ||
+        data.matches.length >= 1,
     },
     {
       id: 5,
@@ -122,17 +124,20 @@ function Dashboard() {
         setData({
           learningSkills: userSkills
             .filter((s) => s.skill_type === "wanting")
-            .map((s) => s.skill_name),
+            .map((s) => s.skill_name)
+            .filter(Boolean),
 
           teachingSkills: userSkills
             .filter((s) => s.skill_type === "offering")
-            .map((s) => s.skill_name),
+            .map((s) => s.skill_name)
+            .filter(Boolean),
 
           verifiedSkills: [
             ...new Set(
               userSkills
                 .filter((s) => s.is_verified)
                 .map((s) => s.skill_name)
+                .filter(Boolean)
             ),
           ],
 
@@ -197,16 +202,6 @@ function Dashboard() {
           <span className="hero-floating-icon">✧</span>
         </div>
       </section>
-
-      {/* DASHBOARD TOP BAR */}
-      <div className="dashboard-topbar">
-        <div>
-          <span className="dashboard-eyebrow">
-            YOUR OVERVIEW
-          </span>
-          <h2>Dashboard Overview</h2>
-        </div>
-      </div>
 
       {/* SKILL SEARCH */}
       <section className="dashboard-search-section">
@@ -302,8 +297,7 @@ function Dashboard() {
         </div>
 
       </section>
-
-      {/* LEARNING PROGRESS */}
+            {/* LEARNING PROGRESS */}
       <section className="dashboard-panel learning-progress-section">
 
         <div className="panel-heading">
@@ -397,9 +391,7 @@ function Dashboard() {
                     onClick={() => markSkillCompleted(skill)}
                     className="learning-complete-button"
                   >
-                    {completed
-                      ? "Undo"
-                      : "Mark completed"}
+                    {completed ? "Undo" : "Mark completed"}
                   </button>
                 </div>
               );
@@ -466,49 +458,6 @@ function Dashboard() {
           ))}
 
         </div>
-      </section>
-
-      {/* QUICK ACTIONS */}
-      <section className="dashboard-actions">
-
-        <div>
-          <span className="dashboard-eyebrow">
-            MAKE YOUR NEXT MOVE
-          </span>
-
-          <h2>What would you like to do today?</h2>
-
-          <p>
-            Discover new skills, verify your knowledge or
-            connect with learners.
-          </p>
-        </div>
-
-        <div className="action-buttons">
-
-          <Link
-            to="/matching"
-            className="dashboard-primary-button"
-          >
-            Find skill matches →
-          </Link>
-
-          <Link
-            to="/quiz"
-            className="dashboard-secondary-button"
-          >
-            Verify a skill
-          </Link>
-
-          <Link
-            to="/profile"
-            className="dashboard-secondary-button"
-          >
-            My profile
-          </Link>
-
-        </div>
-
       </section>
 
     </div>

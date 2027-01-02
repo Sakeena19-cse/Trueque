@@ -237,11 +237,11 @@ export default function Header() {
                 Quiz
               </Link>
 
-              <Link to="/login" onClick={closeMenu}>
-                Login
+              <Link to="/session" onClick={closeMenu}>
+               Session
               </Link>
 
-              <Link to="/register" onClick={closeMenu}>
+            <Link to="/register" onClick={closeMenu}>
                 Sign Up
               </Link>
 
