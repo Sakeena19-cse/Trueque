@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 
 function Community() {
@@ -6,17 +5,19 @@ function Community() {
   const [postText, setPostText] = useState("");
   const [commentText, setCommentText] = useState({});
 
-  const username = localStorage.getItem("truequeRegisteredUsername") || "Student";
+  const username =
+    localStorage.getItem("truequeRegisteredUsername") || "Student";
 
   const handlePost = (e) => {
     e.preventDefault();
 
-    if (!postText.trim()) return;
+    const content = postText.trim();
+    if (!content) return;
 
     const newPost = {
       id: Date.now(),
       username,
-      content: postText.trim(),
+      content,
       date: new Date().toLocaleString(),
       comments: [],
     };
@@ -27,23 +28,18 @@ function Community() {
 
   const handleComment = (postId) => {
     const text = commentText[postId]?.trim();
-
     if (!text) return;
+
+    const newComment = {
+      id: Date.now(),
+      username,
+      text,
+    };
 
     setPosts((previous) =>
       previous.map((post) =>
         post.id === postId
-          ? {
-              ...post,
-              comments: [
-                ...post.comments,
-                {
-                  id: Date.now(),
-                  username,
-                  text,
-                },
-              ],
-            }
+          ? { ...post, comments: [...post.comments, newComment] }
           : post
       )
     );
@@ -71,7 +67,7 @@ function Community() {
               value={postText}
               onChange={(e) => setPostText(e.target.value)}
               placeholder="What would you like to share?"
-              rows="4"
+              rows={4}
             />
 
             <button type="submit" disabled={!postText.trim()}>
@@ -98,12 +94,19 @@ function Community() {
                 <div className="community-comments">
                   <h4>Comments ({post.comments.length})</h4>
 
-                  {post.comments.map((comment) => (
-                    <div className="community-comment" key={comment.id}>
-                      <strong>{comment.username}</strong>
-                      <p>{comment.text}</p>
-                    </div>
-                  ))}
+                  {post.comments.length > 0 ? (
+                    post.comments.map((comment) => (
+                      <div
+                        className="community-comment"
+                        key={comment.id}
+                      >
+                        <strong>{comment.username}</strong>
+                        <p>{comment.text}</p>
+                      </div>
+                    ))
+                  ) : (
+                    <p>No comments yet.</p>
+                  )}
 
                   <div className="community-comment-form">
                     <input
@@ -121,6 +124,7 @@ function Community() {
                     <button
                       type="button"
                       onClick={() => handleComment(post.id)}
+                      disabled={!commentText[post.id]?.trim()}
                     >
                       Comment
                     </button>
