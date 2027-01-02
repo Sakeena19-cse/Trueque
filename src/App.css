@@ -4085,3 +4085,91 @@ select:focus {
 .empty-message {
   color: #75636A;
 }
+/* PROFILE SESSION DETAILS */
+
+.profile-session-card {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px solid #ead5dc;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 20px rgba(74, 32, 40, 0.06);
+}
+
+.profile-session-card h2 {
+  color: #6d1835;
+  margin: 8px 0 22px;
+}
+
+.profile-session-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.profile-session-item {
+  padding: 20px;
+  background: #fcf8f9;
+  border: 1px solid #e8d5dc;
+  border-radius: 12px;
+}
+
+.profile-session-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.profile-session-heading h3 {
+  color: #6d1835;
+}
+
+.profile-session-item p {
+  margin: 9px 0;
+  color: #75636a;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.profile-session-item strong {
+  color: #351e28;
+}
+
+.profile-session-item a {
+  color: #6d1835;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.profile-session-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #f4e8ec;
+  color: #6d1835;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.profile-session-status.completed {
+  background: #e9eee7;
+  color: #426044;
+}
+
+.profile-session-status.scheduled {
+  background: #f5eee4;
+  color: #72552e;
+}
+
+@media (max-width: 750px) {
+  .profile-session-list {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-session-card {
+    padding: 20px;
+  }
+}

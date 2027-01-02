@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
@@ -120,21 +121,39 @@ export default function Header() {
         <span className="logo-text">TRUEQUE</span>
       </Link>
 
-      <div className="header-actions">
+      {/* HORIZONTAL NAVIGATION */}
+      <nav className="nav-links" aria-label="Main navigation">
+        <Link to="/dashboard" className="nav-button">
+          Dashboard
+        </Link>
 
+        <Link to="/matching" className="nav-button">
+          Skills
+        </Link>
+
+        <Link to="/session" className="nav-button">
+          Session
+        </Link>
+      </nav>
+
+      <div className="header-actions">
+        {/* STREAK */}
         <div className="header-streak">
           <span>🔥</span>
           <strong>{streak}</strong>
           <span className="streak-label">Day Streak</span>
         </div>
 
+        {/* NOTIFICATIONS */}
         <div className="header-notification-wrapper">
           <button
             type="button"
             className="header-notification-button"
             aria-label="Notifications"
             aria-expanded={showNotifications}
-            onClick={() => setShowNotifications((prev) => !prev)}
+            onClick={() =>
+              setShowNotifications((prev) => !prev)
+            }
           >
             <span>♧</span>
 
@@ -208,6 +227,7 @@ export default function Header() {
           )}
         </div>
 
+        {/* HAMBURGER MENU */}
         <div className="header-menu-wrapper">
           <button
             type="button"
