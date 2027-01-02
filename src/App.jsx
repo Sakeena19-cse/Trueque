@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Header from "./components/Header";
@@ -18,12 +19,12 @@ import Chat from "./pages/Chat";
 import Help from "./pages/Help";
 import Certificate from "./pages/Certificate";
 import CodeMentor from "./pages/CodeMentor";
+import Settings from "./pages/Settings";
 
 function App() {
   return (
     <BrowserRouter>
       <div className="app-shell">
-
         <Header />
 
         <main>
@@ -45,11 +46,11 @@ function App() {
             <Route path="/help" element={<Help />} />
             <Route path="/certificate" element={<Certificate />} />
             <Route path="/code-mentor" element={<CodeMentor />} />
+            <Route path="/settings" element={<Settings />} />
           </Routes>
         </main>
 
         <Footer />
-
       </div>
     </BrowserRouter>
   );
