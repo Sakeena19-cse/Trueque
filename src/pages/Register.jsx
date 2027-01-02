@@ -55,13 +55,16 @@ function Register() {
       const res = await fetch(`${API_URL}/auth/register/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: formData.username,
-          email: formData.email,
-          password: formData.password,
-          first_name: formData.firstName,
-          last_name: formData.lastName,
-        }),
+       body: JSON.stringify({
+  username: formData.username.trim(),
+  email: formData.email.trim(),
+  password: formData.password,
+  first_name: formData.firstName.trim(),
+  last_name: formData.lastName.trim(),
+  mobile: formData.mobile.trim(),
+  qualification: formData.qualification.trim(),
+  location: formData.location.trim(),
+}),
       });
 
       if (!res.ok) {
@@ -83,6 +86,10 @@ function Register() {
 
       if (loginRes.ok) {
         saveTokens(await loginRes.json());
+        localStorage.setItem(
+  "truequeRegisteredUsername",
+  formData.username.trim()
+);
         navigate("/matching");
       } else {
         navigate("/login");

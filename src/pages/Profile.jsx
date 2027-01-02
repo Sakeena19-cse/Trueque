@@ -71,7 +71,10 @@ function Profile() {
           firstName: me.first_name || "",
           lastName: me.last_name || "",
           email: me.email || "",
-          username: me.username || "",
+          username:
+  me.username ||
+  localStorage.getItem("truequeRegisteredUsername") ||
+  "",
           mobile: me.mobile || "",
           qualification: me.qualification || "",
           location: me.location || "",
