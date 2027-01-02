@@ -4173,3 +4173,74 @@ select:focus {
     padding: 20px;
   }
 }
+
+/* LEARNING PROGRESS TRACKER */
+
+.profile-progress-card {
+  background: #FFFFFF;
+  border: 1px solid #E8D5DC;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 25px;
+  width: 100%;
+}
+
+.profile-progress-card h2 {
+  color: #351E28;
+  margin: 8px 0;
+}
+
+.profile-progress-description,
+.profile-progress-note {
+  color: #75636A;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.profile-progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.profile-progress-stat {
+  background: #FCF8F9;
+  border: 1px solid #E8D5DC;
+  border-radius: 12px;
+  padding: 18px 10px;
+  text-align: center;
+}
+
+.profile-progress-stat span {
+  display: block;
+  color: #6D1835;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.profile-progress-stat p {
+  color: #75636A;
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+
+.profile-progress-bar {
+  height: 10px;
+  background: #F4E8EC;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.profile-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #6D1835;
+  border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+  .profile-progress-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -30,7 +30,7 @@ function Profile() {
   const [sessionDetails, setSessionDetails] = useState([]);
   const [sessionLoading, setSessionLoading] = useState(true);
 
-  // LOAD PROFILE AND SKILLS
+  // LOAD PROFILE
   useEffect(() => {
     const loadProfile = async () => {
       try {
@@ -270,10 +270,7 @@ function Profile() {
 
         setSessionDetails(detailedSessions);
       } catch (err) {
-        console.warn(
-          "Could not load session details:",
-          err
-        );
+        console.warn("Could not load session details:", err);
       } finally {
         setSessionLoading(false);
       }
@@ -282,12 +279,14 @@ function Profile() {
     loadSessionDetails();
   }, []);
 
-  // HANDLE INPUT CHANGE
+  // HANDLE INPUT
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   };
 
   // PROFILE PHOTO
@@ -326,7 +325,8 @@ function Profile() {
       !formData.firstName.trim() ||
       !formData.lastName.trim() ||
       !formData.email.trim() ||
-      !formData.mobile.trim()
+      !formData.mobile.trim() ||
+      !formData.username.trim()
     ) {
       setMessage("Please fill all required fields.");
       return;
@@ -352,10 +352,12 @@ function Profile() {
       lastName: formData.lastName.trim(),
       email: formData.email.trim(),
       mobile: formData.mobile.trim(),
+      username: formData.username.trim(),
       qualification: formData.qualification.trim(),
       location: formData.location.trim(),
     };
 
+    // SAVE PROFILE DETAILS ON THIS DEVICE
     try {
       localStorage.setItem(
         `truequeProfile_${meId}`,
@@ -372,12 +374,11 @@ function Profile() {
         updatedProfile.username
       );
     } catch {
-      setMessage(
-        "Could not save profile details on this device."
-      );
+      setMessage("Could not save profile details.");
       return;
     }
 
+    // UPDATE SUPPORTED SERVER FIELDS
     let synced = false;
 
     try {
@@ -404,8 +405,8 @@ function Profile() {
 
     setMessage(
       synced
-        ? "Profile updated successfully!"
-        : "Saved on this device. Some details could not be updated on the server yet."
+        ? "Profile updated successfully on supported server fields. Username saved on this device."
+        : "Profile saved on this device. Some details could not be updated on the server."
     );
   };
 
@@ -421,11 +422,10 @@ function Profile() {
   return (
     <div className="profile-page">
 
+      {/* PROFILE HERO */}
       <section className="profile-hero">
         <div className="profile-hero-content">
-          <p className="section-label">
-            TRUEQUE PROFILE
-          </p>
+          <p className="section-label">TRUEQUE PROFILE</p>
 
           <h1>My Profile</h1>
 
@@ -478,9 +478,7 @@ function Profile() {
               </p>
             </div>
 
-            <div className="profile-status">
-              Profile
-            </div>
+            <div className="profile-status">Profile</div>
 
           </div>
 
@@ -511,10 +509,7 @@ function Profile() {
             </div>
 
             {message && (
-              <p
-                role="status"
-                style={{ marginBottom: "15px" }}
-              >
+              <p role="status" style={{ marginBottom: "15px" }}>
                 {message}
               </p>
             )}
@@ -531,9 +526,7 @@ function Profile() {
                     onChange={handlePhoto}
                   />
 
-                  <small>
-                    Maximum image size: 2 MB
-                  </small>
+                  <small>Maximum image size: 2 MB</small>
                 </div>
               )}
 
@@ -549,6 +542,7 @@ function Profile() {
                     value={formData.firstName}
                     onChange={handleChange}
                     disabled={!isEditing}
+                    required
                   />
                 </div>
 
@@ -562,6 +556,7 @@ function Profile() {
                     value={formData.lastName}
                     onChange={handleChange}
                     disabled={!isEditing}
+                    required
                   />
                 </div>
 
@@ -575,6 +570,7 @@ function Profile() {
                     value={formData.email}
                     onChange={handleChange}
                     disabled={!isEditing}
+                    required
                   />
                 </div>
 
@@ -588,6 +584,7 @@ function Profile() {
                     value={formData.mobile}
                     onChange={handleChange}
                     disabled={!isEditing}
+                    required
                   />
                 </div>
 
@@ -617,14 +614,17 @@ function Profile() {
                   />
                 </div>
 
+                {/* EDITABLE USERNAME */}
                 <div className="profile-field">
-                  <label>Username</label>
+                  <label>Username *</label>
 
                   <input
                     type="text"
                     name="username"
+                    placeholder="Enter username"
                     value={formData.username}
-                    disabled
+                    onChange={handleChange}
+                    required
                   />
                 </div>
 
@@ -660,14 +660,50 @@ function Profile() {
           </div>
         </div>
 
-        {/* SKILLS AND VERIFICATION */}
+        {/* LEARNING PROGRESS TRACKER */}
+        <div className="profile-progress-card">
+          <p className="section-label">MY LEARNING JOURNEY</p>
+
+          <h2>Learning Progress</h2>
+
+          <p className="profile-progress-description">
+            Track your learning journey and completed sessions.
+          </p>
+
+          <div className="profile-progress-stats">
+            <div className="profile-progress-stat">
+              <span>0</span>
+              <p>Completed Sessions</p>
+            </div>
+
+            <div className="profile-progress-stat">
+              <span>0</span>
+              <p>Learning Hours</p>
+            </div>
+
+            <div className="profile-progress-stat">
+              <span>0%</span>
+              <p>Learning Progress</p>
+            </div>
+          </div>
+
+          <div className="profile-progress-bar">
+            <div className="profile-progress-fill" />
+          </div>
+
+          <p className="profile-progress-note">
+            Your progress will be updated as you attend and
+            complete learning sessions.
+          </p>
+        </div>
+
+
+        {/* SKILLS SIDEBAR */}
         <aside className="profile-sidebar">
 
           <div className="profile-side-card">
 
-            <p className="section-label">
-              MY SKILLS
-            </p>
+            <p className="section-label">MY SKILLS</p>
 
             <h2>Skills & Verification</h2>
 
@@ -685,9 +721,7 @@ function Profile() {
                   className="profile-skill-item"
                   key={index}
                 >
-                  <span className="profile-skill-icon">
-                    📖
-                  </span>
+                  <span className="profile-skill-icon">📖</span>
 
                   <div>
                     <h3>
@@ -718,9 +752,7 @@ function Profile() {
                   className="profile-skill-item"
                   key={index}
                 >
-                  <span className="profile-skill-icon">
-                    ⭐
-                  </span>
+                  <span className="profile-skill-icon">⭐</span>
 
                   <div>
                     <h3>
@@ -750,13 +782,9 @@ function Profile() {
           {/* TRUST SCORE */}
           <div className="profile-side-card">
 
-            <p className="section-label">
-              TRUST SCORE
-            </p>
+            <p className="section-label">TRUST SCORE</p>
 
-            <h2>
-              {trust ? trust.trust_score : 0}
-            </h2>
+            <h2>{trust ? trust.trust_score : 0}</h2>
 
             {trust && trust.review_count > 0 ? (
               <p>
@@ -766,16 +794,13 @@ function Profile() {
                 {"☆".repeat(
                   5 - Math.round(trust.average_rating)
                 )}{" "}
-                {Number(
-                  trust.average_rating
-                ).toFixed(1)} / 5 from{" "}
-                {trust.review_count} review
-                {trust.review_count === 1 ? "" : "s"}
+                {Number(trust.average_rating).toFixed(1)} / 5
+                from {trust.review_count} reviews
               </p>
             ) : (
               <p>
-                No reviews yet. Complete a session to
-                earn your first rating.
+                No reviews yet. Complete a session to earn
+                your first rating.
               </p>
             )}
 
@@ -784,9 +809,7 @@ function Profile() {
           {/* SKILL VERIFICATION */}
           <div className="profile-verification-card">
 
-            <div className="verification-icon">
-              ✓
-            </div>
+            <div className="verification-icon">✓</div>
 
             <h3>Skill Verification</h3>
 
@@ -795,9 +818,7 @@ function Profile() {
               and earn verification badges.
             </p>
 
-            <Link to="/quiz">
-              Take a Quiz →
-            </Link>
+            <Link to="/quiz">Take a Quiz →</Link>
 
           </div>
 
@@ -806,9 +827,7 @@ function Profile() {
         {/* SESSION DETAILS */}
         <div className="profile-session-card">
 
-          <p className="section-label">
-            MY SESSIONS
-          </p>
+          <p className="section-label">MY SESSIONS</p>
 
           <h2>Session Details</h2>
 
@@ -833,9 +852,7 @@ function Profile() {
                   >
 
                     <div className="profile-session-heading">
-                      <h3>
-                        Session #{item.id}
-                      </h3>
+                      <h3>Session #{item.id}</h3>
 
                       <span
                         className={`profile-session-status ${
@@ -865,13 +882,10 @@ function Profile() {
                     <p>
                       <strong>Time:</strong>{" "}
                       {validDate
-                        ? sessionDate.toLocaleTimeString(
-                            [],
-                            {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            }
-                          )
+                        ? sessionDate.toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })
                         : "Not available"}
                     </p>
 
@@ -884,8 +898,7 @@ function Profile() {
 
                     {item.notes && (
                       <p>
-                        <strong>Notes:</strong>{" "}
-                        {item.notes}
+                        <strong>Notes:</strong> {item.notes}
                       </p>
                     )}
 
@@ -926,4 +939,3 @@ function Profile() {
 }
 
 export default Profile;
-
