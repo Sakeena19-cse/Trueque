@@ -1,0 +1,76 @@
+
+.settings-page {
+  min-height: 75vh;
+  padding: 45px 7%;
+  background: #FCF8F9;
+  color: #000000;
+}
+
+.settings-page h1 {
+  color: #6D1835;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.settings-page > p {
+  color: #000000;
+  margin-bottom: 30px;
+}
+
+.settings-list {
+  max-width: 750px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-list a,
+.settings-list button {
+  display: block;
+  width: 100%;
+  padding: 18px 20px;
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #E8D5DC;
+  border-radius: 10px;
+  text-align: left;
+  text-decoration: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.settings-list a:hover,
+.settings-list button:hover {
+  background: #F4E8EC;
+  border-color: #6D1835;
+}
+
+.settings-danger {
+  max-width: 750px;
+  margin-top: 30px;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid #C98598;
+  border-radius: 10px;
+}
+
+.settings-danger h2 {
+  color: #6D1835;
+  margin-bottom: 12px;
+}
+
+.settings-danger p {
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .settings-page {
+    padding: 30px 5%;
+  }
+
+  .settings-page h1 {
+    font-size: 26px;
+  }
+}
