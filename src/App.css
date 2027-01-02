@@ -4244,3 +4244,40 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* HAMBURGER DROPDOWN MENU */
+
+.account-dropdown {
+  background: #6D1835 !important;
+  border: 1px solid #C98598;
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 190px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.account-dropdown a,
+.account-dropdown button {
+  display: block;
+  width: 100%;
+  color: #000000 !important;
+  background: transparent !important;
+  text-decoration: none;
+  text-align: left;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  background: #C98598 !important;
+  color: #000000 !important;
+}
+
+.account-dropdown .menu-divider {
+  border-top: 1px solid #C98598;
+  margin: 8px 0;
+}
