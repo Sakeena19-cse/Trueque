@@ -3,22 +3,26 @@ import { Link } from "react-router-dom";
 import { apiFetch } from "../api";
 import "./Quiz.css";
 
-// Split "Question? A) x B) y C) z D) w" into a stem and options
 const parseQuestion = (text) => {
   const raw = String(text || "").trim();
-  const re = /(?:^|\s)\(?([A-D])[\).:]\s+/g;
-  const hits = [];
-  let m;
+  const regex = /(?:^|\s)\(?([A-D])[).:]\s+/g;
+  const matches = [];
+  let match;
 
-  while ((m = re.exec(raw)) !== null) {
-    hits.push({ letter: m[1], start: m.index, end: re.lastIndex });
+  while ((match = regex.exec(raw)) !== null) {
+    matches.push({
+      letter: match[1],
+      start: match.index,
+      end: regex.lastIndex,
+    });
   }
 
   const ordered = [];
   let expected = "A";
-  for (const h of hits) {
-    if (h.letter === expected) {
-      ordered.push(h);
+
+  for (const item of matches) {
+    if (item.letter === expected) {
+      ordered.push(item);
       expected = String.fromCharCode(expected.charCodeAt(0) + 1);
     }
   }
@@ -26,21 +30,23 @@ const parseQuestion = (text) => {
   if (ordered.length < 2) {
     return {
       stem: raw,
-      options: ["A", "B", "C", "D"].map((l) => ({
-        letter: l,
-        text: `Option ${l}`,
+      options: ["A", "B", "C", "D"].map((letter) => ({
+        letter,
+        text: `Option ${letter}`,
       })),
     };
   }
 
   return {
     stem: raw.slice(0, ordered[0].start).trim(),
-    options: ordered.map((h, i) => ({
-      letter: h.letter,
+    options: ordered.map((item, index) => ({
+      letter: item.letter,
       text: raw
         .slice(
-          h.end,
-          i + 1 < ordered.length ? ordered[i + 1].start : raw.length
+          item.end,
+          index + 1 < ordered.length
+            ? ordered[index + 1].start
+            : raw.length
         )
         .trim(),
     })),
@@ -49,7 +55,7 @@ const parseQuestion = (text) => {
 
 function Quiz() {
   const [level, setLevel] = useState("intermediate");
-  const [stage, setStage] = useState("pick"); // pick | loading | quiz | submitting | result
+  const [stage, setStage] = useState("pick");
   const [userSkills, setUserSkills] = useState([]);
   const [chosen, setChosen] = useState(null);
   const [error, setError] = useState("");
@@ -59,45 +65,64 @@ function Quiz() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState({});
   const [selectedAnswer, setSelectedAnswer] = useState(null);
-
   const [result, setResult] = useState(null);
 
-  // LOAD MY SKILLS
+  // LOAD USER SKILLS
   useEffect(() => {
-    const load = async () => {
+    const loadSkills = async () => {
       try {
-        const [usRes, skRes] = await Promise.all([
+        const [userRes, skillsRes] = await Promise.all([
           apiFetch("/skills/user-skills/"),
           apiFetch("/skills/skills/"),
         ]);
-        const usData = await usRes.json();
-        const skData = await skRes.json();
-        const us = Array.isArray(usData) ? usData : usData.results || [];
-        const sk = Array.isArray(skData) ? skData : skData.results || [];
-        const nameById = Object.fromEntries(sk.map((s) => [s.id, s.name]));
+
+        if (!userRes.ok || !skillsRes.ok) {
+          throw new Error("Could not load skills");
+        }
+
+        const userData = await userRes.json();
+        const skillsData = await skillsRes.json();
+
+        const userSkillsData = Array.isArray(userData)
+          ? userData
+          : userData.results || [];
+
+        const skills = Array.isArray(skillsData)
+          ? skillsData
+          : skillsData.results || [];
+
+        const nameById = Object.fromEntries(
+          skills.map((skill) => [skill.id, skill.name])
+        );
 
         setUserSkills(
-          us
-            .map((u) => {
-              const isObj = typeof u.skill === "object" && u.skill !== null;
+          userSkillsData
+            .map((item) => {
+              const skillObject =
+                typeof item.skill === "object" && item.skill !== null;
+
               return {
-                id: u.id,
-                type: u.skill_type,
+                id: item.id,
+                type: item.skill_type,
                 name:
-                  u.skill_name ||
-                  (isObj ? u.skill.name : nameById[u.skill]),
+                  item.skill_name ||
+                  (skillObject
+                    ? item.skill.name
+                    : nameById[item.skill]),
               };
             })
-            .filter((u) => u.name)
+            .filter((item) => item.name)
         );
       } catch (err) {
         console.warn("Could not load skills:", err);
+        setError("Could not load your skills. Please try again.");
       }
     };
-    load();
+
+    loadSkills();
   }, []);
 
-  // START A QUIZ FOR THE CHOSEN SKILL
+  // START QUIZ
   const startQuiz = async (skill) => {
     setChosen(skill);
     setError("");
@@ -110,33 +135,37 @@ function Quiz() {
       );
 
       if (!res.ok) {
-        setError("Could not generate the quiz. Please try again.");
-        setStage("pick");
-        return;
+        throw new Error("Quiz generation failed");
       }
 
       const data = await res.json();
+
+      const formattedQuestions = (data.questions || []).map((question) => ({
+        id: question.id,
+        ...(Array.isArray(question.options) && question.options.length >= 2
+          ? {
+              stem: question.text,
+              options: question.options.map((text, index) => ({
+                letter: String.fromCharCode(65 + index),
+                text,
+              })),
+            }
+          : parseQuestion(question.text)),
+      }));
+
+      if (!formattedQuestions.length) {
+        throw new Error("No questions available");
+      }
+
       setQuizId(data.quiz_id);
-      setQuestions(
-        (data.questions || []).map((q) => ({
-          id: q.id,
-          ...(Array.isArray(q.options) && q.options.length >= 2
-            ? {
-                stem: q.text,
-                options: q.options.map((t, i) => ({
-                  letter: String.fromCharCode(65 + i),
-                  text: t,
-                })),
-              }
-            : parseQuestion(q.text)),
-        }))
-      );
+      setQuestions(formattedQuestions);
       setCurrentQuestion(0);
       setAnswers({});
       setSelectedAnswer(null);
+      setResult(null);
       setStage("quiz");
-    } catch {
-      setError("Could not reach the server. Please try again.");
+    } catch (err) {
+      setError("Could not generate the quiz. Please try again.");
       setStage("pick");
     }
   };
@@ -144,15 +173,21 @@ function Quiz() {
   const question = questions[currentQuestion];
 
   const handleAnswerClick = (letter) => {
-    setSelectedAnswer(selectedAnswer === letter ? null : letter);
+    setSelectedAnswer((previous) =>
+      previous === letter ? null : letter
+    );
   };
 
-  // NEXT QUESTION OR SUBMIT
+  // NEXT QUESTION OR SUBMIT QUIZ
   const handleNext = async () => {
-    if (selectedAnswer === null) return;
+    if (selectedAnswer === null || !question) return;
 
-    const updated = { ...answers, [String(question.id)]: selectedAnswer };
-    setAnswers(updated);
+    const updatedAnswers = {
+      ...answers,
+      [String(question.id)]: selectedAnswer,
+    };
+
+    setAnswers(updatedAnswers);
 
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion((previous) => previous + 1);
@@ -161,27 +196,29 @@ function Quiz() {
     }
 
     setStage("submitting");
+    setError("");
 
     try {
       const res = await apiFetch(
         `/mentor/skill-verification/${chosen.id}/submit/`,
         {
           method: "POST",
-          body: JSON.stringify({ quiz_id: quizId, answers: updated }),
+          body: JSON.stringify({
+            quiz_id: quizId,
+            answers: updatedAnswers,
+          }),
         }
       );
 
       if (!res.ok) {
-        setError("Could not submit the quiz. Please try again.");
-        setStage("pick");
-        return;
+        throw new Error("Quiz submission failed");
       }
 
       setResult(await res.json());
       setStage("result");
-    } catch {
-      setError("Could not reach the server. Please try again.");
-      setStage("pick");
+    } catch (err) {
+      setError("Could not submit the quiz. Please try again.");
+      setStage("quiz");
     }
   };
 
@@ -190,8 +227,7 @@ function Quiz() {
     setError("");
     setStage("pick");
   };
-
-  // PICK A SKILL
+    // SKILL SELECTION
   if (stage === "pick") {
     return (
       <div className="quiz-page">
@@ -204,16 +240,17 @@ function Quiz() {
           </div>
 
           {error && <p role="status">{error}</p>}
+
           <div className="answers" style={{ marginBottom: "16px" }}>
-            {["beginner", "intermediate", "advanced"].map((l) => (
+            {["beginner", "intermediate", "advanced"].map((item) => (
               <button
                 type="button"
-                key={l}
-                className={`quiz-option ${level === l ? "selected" : ""}`}
-                onClick={() => setLevel(l)}
+                key={item}
+                className={`quiz-option ${level === item ? "selected" : ""}`}
+                onClick={() => setLevel(item)}
               >
                 <span className="option-text">
-                  {l.charAt(0).toUpperCase() + l.slice(1)}
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
                 </span>
               </button>
             ))}
@@ -234,8 +271,7 @@ function Quiz() {
                   onClick={() => startQuiz(skill)}
                 >
                   <span className="option-text">
-                    {skill.name}
-                    {" · "}
+                    {skill.name} ·{" "}
                     {skill.type === "offering" ? "Teaching" : "Learning"}
                   </span>
                 </button>
@@ -247,13 +283,13 @@ function Quiz() {
     );
   }
 
-  // GENERATING / SUBMITTING
+  // LOADING AND SUBMITTING
   if (stage === "loading" || stage === "submitting") {
     return (
       <div className="quiz-page">
         <div className="quiz-card">
           <p className="quiz-label">SKILL QUIZ</p>
-          <h1>{chosen ? chosen.name : "Quiz"}</h1>
+          <h1>{chosen?.name || "Quiz"}</h1>
           <p>
             {stage === "loading"
               ? "Generating your quiz. This can take a few seconds..."
@@ -264,7 +300,7 @@ function Quiz() {
     );
   }
 
-  // RESULT
+  // QUIZ RESULT
   if (stage === "result" && result) {
     const passed = result.passed;
 
@@ -308,13 +344,23 @@ function Quiz() {
     );
   }
 
-  // QUIZ
-  if (!question) return null;
+  // QUIZ QUESTIONS
+  if (!question) {
+    return (
+      <div className="quiz-page">
+        <div className="quiz-card">
+          <p>No questions available.</p>
+          <button type="button" onClick={handleRetry}>
+            Back to Skills
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="quiz-page">
       <div className="quiz-card">
-
         <div className="quiz-top">
           <div>
             <p className="quiz-label">SKILL QUIZ</p>
@@ -355,7 +401,9 @@ function Quiz() {
                 aria-pressed={isSelected}
               >
                 <span
-                  className={`quiz-radio ${isSelected ? "radio-selected" : ""}`}
+                  className={`quiz-radio ${
+                    isSelected ? "radio-selected" : ""
+                  }`}
                 >
                   {isSelected ? "✓" : ""}
                 </span>
@@ -370,13 +418,15 @@ function Quiz() {
 
         <div className="quiz-bottom">
           <p className="quiz-hint">
-            Select one answer and continue.
-            You can click the selected answer again to remove the tick.
+            Select one answer and continue. Click the selected answer again
+            to remove the tick.
           </p>
 
           <button
             type="button"
-            className={`next-button ${selectedAnswer === null ? "disabled" : ""}`}
+            className={`next-button ${
+              selectedAnswer === null ? "disabled" : ""
+            }`}
             onClick={handleNext}
             disabled={selectedAnswer === null}
           >
@@ -385,7 +435,6 @@ function Quiz() {
               : "Next Question →"}
           </button>
         </div>
-
       </div>
     </div>
   );
