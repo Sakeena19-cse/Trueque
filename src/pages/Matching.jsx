@@ -4,32 +4,38 @@ import { apiFetch } from "../api";
 import MatchAgent from "./MatchAgent";
 
 const skillList = [
-  "Full Stack Developer", "Full Stack Web Development", "Full Stack JavaScript",
-  "MERN Stack Development", "MEAN Stack Development", "Frontend Development",
-  "Backend Development", "Web Development", "HTML", "CSS", "JavaScript",
-  "React.js", "Angular", "Vue.js", "Node.js", "Express.js", "Python", "Java",
-  "C Programming", "C++ Programming", "Data Structures", "Software Development",
-  "Mobile App Development", "Android Development", "iOS Development",
-  "UI/UX Design", "Graphic Design", "Figma", "Canva", "Adobe Photoshop",
-  "Photography", "Video Editing", "Digital Marketing", "Social Media Marketing",
-  "SEO", "Content Writing", "Communication Skills", "Public Speaking",
-  "English Speaking", "Leadership", "Problem Solving", "Data Analytics",
-  "Data Science", "Machine Learning", "Artificial Intelligence", "Deep Learning",
-  "SQL", "MySQL", "MongoDB", "Database Management", "Cloud Computing", "AWS",
-  "Microsoft Azure", "Cybersecurity", "Ethical Hacking", "Excel", "Power BI",
-  "Tableau", "Python for Data Science", "Teaching", "Mathematics",
-  "Accounting", "Business Management"
+  "Full Stack Developer", "Full Stack Web Development",
+  "Full Stack JavaScript", "MERN Stack Development",
+  "MEAN Stack Development", "Frontend Development",
+  "Backend Development", "Web Development", "HTML", "CSS",
+  "JavaScript", "React.js", "Angular", "Vue.js", "Node.js",
+  "Express.js", "Python", "Java", "C Programming",
+  "C++ Programming", "Data Structures", "Software Development",
+  "Mobile App Development", "Android Development",
+  "iOS Development", "UI/UX Design", "Graphic Design",
+  "Figma", "Canva", "Adobe Photoshop", "Photography",
+  "Video Editing", "Digital Marketing", "Social Media Marketing",
+  "SEO", "Content Writing", "Communication Skills",
+  "Public Speaking", "English Speaking", "Leadership",
+  "Problem Solving", "Data Analytics", "Data Science",
+  "Machine Learning", "Artificial Intelligence", "Deep Learning",
+  "SQL", "MySQL", "MongoDB", "Database Management",
+  "Cloud Computing", "AWS", "Microsoft Azure", "Cybersecurity",
+  "Ethical Hacking", "Excel", "Power BI", "Tableau",
+  "Python for Data Science", "Teaching", "Mathematics",
+  "Accounting", "Business Management",
 ];
 
-function getSavedData(key) {
+const getSavedData = (key) => {
   try {
     return JSON.parse(localStorage.getItem(key)) || [];
   } catch {
     return [];
   }
-}
+};
 
-const matchKey = (m) => `${m.my_userskill_id}-${m.their_userskill_id}`;
+const matchKey = (match) =>
+  `${match.my_userskill_id}-${match.their_userskill_id}`;
 
 function Matching() {
   const [search, setSearch] = useState("");
@@ -40,8 +46,8 @@ function Matching() {
   const [userSkills, setUserSkills] = useState([]);
   const [verifiedSkills, setVerifiedSkills] = useState([]);
 
-  const [matches, setMatches] = useState(
-    () => getSavedData("truequeMatches")
+  const [matches, setMatches] = useState(() =>
+    getSavedData("truequeMatches")
   );
 
   const [selectedSkill, setSelectedSkill] = useState("");
@@ -56,154 +62,139 @@ function Matching() {
 
   const suggestedKeys = suggested.map(matchKey).sort().join(",");
 
-  // AI RANKING AND REASONS
+  // LOAD AI MATCH RANKING
   useEffect(() => {
-    if (!suggestedKeys) return;
+    if (!suggestedKeys) {
+      setAiRank({});
+      return;
+    }
 
     let cancelled = false;
 
     apiFetch("/matches/matches/recommend_matches/")
-      .then((r) => (r.ok ? r.json() : []))
+      .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
         if (cancelled) return;
 
         setAiRank(
           Object.fromEntries(
-            data.map((m, rank) => [
-              matchKey(m),
-              { rank, reason: m.reason }
+            data.map((item, index) => [
+              matchKey(item),
+              { rank: index, reason: item.reason },
             ])
           )
         );
       })
-      .catch((err) =>
-        console.warn("Could not load AI ranking:", err)
-      );
+      .catch((err) => {
+        console.warn("Could not load AI ranking:", err);
+      });
 
     return () => {
       cancelled = true;
     };
   }, [suggestedKeys]);
 
-  // LOAD REAL MATCHES FROM BACKEND
+  // LOAD MATCHES
   const loadMatches = async () => {
     try {
-      const meRes = await apiFetch("/auth/me/");
+      const [meRes, matchesRes, suggestionsRes] = await Promise.all([
+        apiFetch("/auth/me/"),
+        apiFetch("/matches/matches/"),
+        apiFetch("/matches/matches/find_matches/"),
+      ]);
+
       if (meRes.ok) setMe(await meRes.json());
 
-      const res = await apiFetch("/matches/matches/");
-      const data = await res.json();
+      if (matchesRes.ok) {
+        const data = await matchesRes.json();
+        setRealMatches(Array.isArray(data) ? data : data.results || []);
+      }
 
-      setRealMatches(
-        Array.isArray(data) ? data : data.results || []
-      );
+      if (suggestionsRes.ok) {
+        const data = await suggestionsRes.json();
+        const list = data.direct_matches || [];
+        setSuggested(list);
 
-      const res2 = await apiFetch("/matches/matches/find_matches/");
-      const data2 = await res2.json();
+        const ids = [...new Set(list.map((item) => item.other_user_id))];
 
-      const list = data2.direct_matches || [];
-      setSuggested(list);
+        const trustEntries = await Promise.all(
+          ids.map(async (id) => {
+            try {
+              const res = await apiFetch(`/matches/reviews/trust/${id}/`);
+              return [id, res.ok ? await res.json() : null];
+            } catch {
+              return [id, null];
+            }
+          })
+        );
 
-      const ids = [
-        ...new Set(list.map((m) => m.other_user_id))
-      ];
-
-      const entries = await Promise.all(
-        ids.map(async (id) => {
-          try {
-            const r = await apiFetch(
-              `/matches/reviews/trust/${id}/`
-            );
-
-            return [id, r.ok ? await r.json() : null];
-          } catch {
-            return [id, null];
-          }
-        })
-      );
-
-      setTrustById(Object.fromEntries(entries));
+        setTrustById(Object.fromEntries(trustEntries));
+      }
     } catch (err) {
       console.warn("Could not load matches:", err);
     }
   };
 
-  // LOAD USER SKILLS FROM BACKEND
+  // LOAD USER SKILLS
   const loadSkills = async () => {
     try {
-      const [usRes, skRes] = await Promise.all([
+      const [userRes, skillsRes] = await Promise.all([
         apiFetch("/skills/user-skills/"),
         apiFetch("/skills/skills/"),
       ]);
 
-      const usData = await usRes.json();
-      const skData = await skRes.json();
+      if (!userRes.ok || !skillsRes.ok) return;
 
-      const us = Array.isArray(usData)
-        ? usData
-        : usData.results || [];
+      const userData = await userRes.json();
+      const skillsData = await skillsRes.json();
 
-      const sk = Array.isArray(skData)
-        ? skData
-        : skData.results || [];
+      const userList = Array.isArray(userData)
+        ? userData
+        : userData.results || [];
+
+      const skillsList = Array.isArray(skillsData)
+        ? skillsData
+        : skillsData.results || [];
 
       const nameById = Object.fromEntries(
-        sk.map((s) => [s.id, s.name])
+        skillsList.map((skill) => [skill.id, skill.name])
       );
 
-      const named = us
-        .map((u) => {
-          const isObj =
-            typeof u.skill === "object" && u.skill !== null;
+      const namedSkills = userList
+        .map((item) => {
+          const skillObject =
+            typeof item.skill === "object" && item.skill !== null;
 
           return {
-            id: u.id,
-            type: u.skill_type,
-            verified: u.is_verified,
+            id: item.id,
+            type: item.skill_type,
+            verified: item.is_verified,
             name:
-              u.skill_name ||
-              (isObj ? u.skill.name : nameById[u.skill]),
+              item.skill_name ||
+              (skillObject ? item.skill.name : nameById[item.skill]),
           };
         })
-        .filter((u) => u.name);
+        .filter((item) => item.name);
 
-      setUserSkills(named);
-
+      setUserSkills(namedSkills);
       setLearningSkills(
-        named
-          .filter((u) => u.type === "wanting")
-          .map((u) => u.name)
+        namedSkills
+          .filter((item) => item.type === "wanting")
+          .map((item) => item.name)
       );
-
       setTeachingSkills(
-        named
-          .filter((u) => u.type === "offering")
-          .map((u) => u.name)
+        namedSkills
+          .filter((item) => item.type === "offering")
+          .map((item) => item.name)
       );
-
       setVerifiedSkills(
-        named
-          .filter((u) => u.verified)
-          .map((u) => u.name)
+        namedSkills
+          .filter((item) => item.verified)
+          .map((item) => item.name)
       );
     } catch (err) {
       console.warn("Could not load skills:", err);
     }
-  };
-
-  const removeSkill = async (name, type) => {
-    const target = userSkills.find(
-      (u) => u.name === name && u.type === type
-    );
-
-    if (!target) return;
-
-    await apiFetch(`/skills/user-skills/${target.id}/`, {
-      method: "DELETE",
-    });
-
-    loadSkills();
-    loadMatches();
   };
 
   useEffect(() => {
@@ -211,92 +202,119 @@ function Matching() {
     loadSkills();
   }, []);
 
-  const respondToMatch = async (id, action) => {
-    await apiFetch(
-      `/matches/matches/${id}/${action}/`,
-      { method: "POST" }
+  // REMOVE A USER SKILL
+  const removeSkill = async (name, type) => {
+    const target = userSkills.find(
+      (item) => item.name === name && item.type === type
     );
 
-    loadMatches();
-  };
+    if (!target) return;
 
-  const sendRequest = async (m) => {
-    const res = await apiFetch("/matches/matches/", {
-      method: "POST",
-      body: JSON.stringify({
-        user2: m.other_user_id,
-        user1_skill: m.my_userskill_id,
-        user2_skill: m.their_userskill_id,
-      }),
-    });
+    try {
+      const res = await apiFetch(`/skills/user-skills/${target.id}/`, {
+        method: "DELETE",
+      });
 
-    if (!res.ok) {
-      alert("Could not send the request.");
-      return;
+      if (!res.ok) {
+        alert("Could not remove the skill.");
+        return;
+      }
+
+      await loadSkills();
+      await loadMatches();
+    } catch {
+      alert("Could not reach the server.");
     }
-
-    loadMatches();
   };
 
-  const existingMatch = (m) =>
+  // RESPOND TO MATCH REQUEST
+  const respondToMatch = async (id, action) => {
+    try {
+      const res = await apiFetch(`/matches/matches/${id}/${action}/`, {
+        method: "POST",
+      });
+
+      if (!res.ok) {
+        alert("Could not update the match request.");
+        return;
+      }
+
+      await loadMatches();
+    } catch {
+      alert("Could not reach the server.");
+    }
+  };
+
+  // SEND MATCH REQUEST
+  const sendRequest = async (match) => {
+    try {
+      const res = await apiFetch("/matches/matches/", {
+        method: "POST",
+        body: JSON.stringify({
+          user2: match.other_user_id,
+          user1_skill: match.my_userskill_id,
+          user2_skill: match.their_userskill_id,
+        }),
+      });
+
+      if (!res.ok) {
+        alert("Could not send the request.");
+        return;
+      }
+
+      await loadMatches();
+    } catch {
+      alert("Could not reach the server.");
+    }
+  };
+
+  const existingMatch = (match) =>
     realMatches.find(
-      (r) =>
-        (r.user1 === m.other_user_id ||
-          r.user2 === m.other_user_id) &&
-        r.status !== "rejected"
+      (item) =>
+        (item.user1 === match.other_user_id ||
+          item.user2 === match.other_user_id) &&
+        item.status !== "rejected"
     );
 
   // SAVE LOCAL MATCH DATA
   useEffect(() => {
-    localStorage.setItem(
-      "truequeMatches",
-      JSON.stringify(matches)
-    );
+    localStorage.setItem("truequeMatches", JSON.stringify(matches));
   }, [matches]);
-    // GET SKILL CATEGORY
+
+  // GET SKILL CATEGORY
   const getSkillCategory = (skill) => {
     const categories = {
       Programming: [
-        "Full Stack", "Frontend", "Backend",
-        "Web Development", "HTML", "CSS",
-        "JavaScript", "React", "Angular", "Vue",
-        "Node", "Express", "Python", "Java",
-        "C Programming", "C++", "Software Development",
-        "Mobile App", "Android", "iOS",
-        "Data Structures", "SQL", "MySQL", "MongoDB"
+        "Full Stack", "Frontend", "Backend", "Web Development",
+        "HTML", "CSS", "JavaScript", "React", "Angular", "Vue",
+        "Node", "Express", "Python", "Java", "C Programming",
+        "C++", "Software Development", "Mobile App", "Android",
+        "iOS", "Data Structures", "SQL", "MySQL", "MongoDB",
       ],
-
       Design: [
-        "UI/UX", "Graphic Design", "Figma",
-        "Canva", "Photoshop", "Photography",
-        "Video Editing"
+        "UI/UX", "Graphic Design", "Figma", "Canva",
+        "Photoshop", "Photography", "Video Editing",
       ],
-
       Business: [
-        "Digital Marketing", "Social Media",
-        "SEO", "Content Writing", "Accounting",
-        "Business Management", "Excel", "Leadership"
+        "Digital Marketing", "Social Media", "SEO",
+        "Content Writing", "Accounting", "Business Management",
+        "Excel", "Leadership",
       ],
-
       Data: [
-        "Data Analytics", "Data Science",
-        "Machine Learning", "Artificial Intelligence",
-        "Deep Learning", "Power BI", "Tableau",
-        "Database Management", "Cloud Computing",
-        "AWS", "Microsoft Azure", "Cybersecurity",
-        "Ethical Hacking"
+        "Data Analytics", "Data Science", "Machine Learning",
+        "Artificial Intelligence", "Deep Learning", "Power BI",
+        "Tableau", "Database Management", "Cloud Computing",
+        "AWS", "Microsoft Azure", "Cybersecurity", "Ethical Hacking",
       ],
-
       Other: [
-        "Communication Skills", "Public Speaking",
-        "English Speaking", "Problem Solving",
-        "Teaching", "Mathematics"
-      ]
+        "Communication Skills", "Public Speaking", "English Speaking",
+        "Problem Solving", "Teaching", "Mathematics",
+      ],
     };
 
-    for (const [category, skills] of Object.entries(categories)) {
+    for (const [category, items] of Object.entries(categories)) {
       if (
-        skills.some((item) =>
+        items.some((item) =>
           skill.toLowerCase().includes(item.toLowerCase())
         )
       ) {
@@ -307,7 +325,7 @@ function Matching() {
     return "Other";
   };
 
-  // FILTER SKILLS: SHOW ONLY AFTER SEARCH
+  // FILTER SKILLS
   const filteredSkills = search.trim()
     ? skillList.filter((skill) => {
         const matchesSearch = skill
@@ -320,20 +338,14 @@ function Matching() {
 
         const matchesType =
           skillType === "All" ||
-          (skillType === "Learning" &&
-            learningSkills.includes(skill)) ||
-          (skillType === "Teaching" &&
-            teachingSkills.includes(skill));
+          (skillType === "Learning" && learningSkills.includes(skill)) ||
+          (skillType === "Teaching" && teachingSkills.includes(skill));
 
-        return (
-          matchesSearch &&
-          matchesCategory &&
-          matchesType
-        );
+        return matchesSearch && matchesCategory && matchesType;
       })
     : [];
 
-  // SAVE A SKILL TO BACKEND
+  // SAVE SKILL TO BACKEND
   const saveToBackend = async (skillName, type) => {
     try {
       const categoryMap = {
@@ -346,17 +358,17 @@ function Matching() {
       const category =
         categoryMap[getSkillCategory(skillName)] || "other";
 
-      // Find the skill or create it
       const listRes = await apiFetch("/skills/skills/");
-      const listData = await listRes.json();
+      if (!listRes.ok) throw new Error("Could not load skills");
 
+      const listData = await listRes.json();
       const allSkills = Array.isArray(listData)
         ? listData
         : listData.results || [];
 
       let skill = allSkills.find(
-        (s) =>
-          s.name.toLowerCase() === skillName.toLowerCase()
+        (item) =>
+          item.name.toLowerCase() === skillName.toLowerCase()
       );
 
       if (!skill) {
@@ -369,83 +381,71 @@ function Matching() {
           }),
         });
 
+        if (!createRes.ok) throw new Error("Could not create skill");
         skill = await createRes.json();
       }
 
-      // Link skill to the logged-in user
-      await apiFetch("/skills/user-skills/", {
+      const saveRes = await apiFetch("/skills/user-skills/", {
         method: "POST",
         body: JSON.stringify({
           skill: skill.id,
-          proficiency:
-            type === "wanting" ? "beginner" : "intermediate",
+          proficiency: type === "wanting" ? "beginner" : "intermediate",
           skill_type: type,
         }),
       });
 
+      if (!saveRes.ok) throw new Error("Could not save user skill");
+
       await loadSkills();
-      loadMatches();
+      await loadMatches();
     } catch (err) {
-      console.warn("Could not save skill to backend:", err);
+      console.warn("Could not save skill:", err);
+      alert("Could not save the skill. Please try again.");
     }
   };
 
-  // ADD LEARNING SKILL
   const addLearningSkill = (skill) => {
     if (!learningSkills.includes(skill)) {
       saveToBackend(skill, "wanting");
     }
-
     setSelectedSkill(skill);
   };
 
-  // ADD TEACHING SKILL
   const addTeachingSkill = (skill) => {
     if (!teachingSkills.includes(skill)) {
       saveToBackend(skill, "offering");
     }
-
     setSelectedSkill(skill);
   };
 
-  // CREATE MATCH
   const createMatch = (skill) => {
     setMatches((previous) =>
-      previous.includes(skill)
-        ? previous
-        : [...previous, skill]
+      previous.includes(skill) ? previous : [...previous, skill]
     );
-
     setSelectedSkill(skill);
   };
 
-  // SELECT SEARCH SUGGESTION
   const chooseSuggestion = (skill) => {
     setSearch(skill);
     setSelectedSkill(skill);
     setSuggestionsOpen(false);
   };
 
-  // ADD CUSTOM SKILL
   const addCustomSkill = () => {
     const newSkill = search.trim();
-
     if (!newSkill) return;
 
     setSelectedSkill(newSkill);
     setSuggestionsOpen(false);
   };
 
-  // CLEAR SEARCH
   const clearSearch = () => {
     setSearch("");
     setSelectedSkill("");
     setSuggestionsOpen(false);
   };
-
-  return (
+    return (
     <div className="skills-page">
-
       {/* HERO AND SEARCH */}
       <section className="skills-hero">
         <div className="skills-hero-content">
@@ -475,10 +475,7 @@ function Matching() {
                 }}
                 onFocus={() => setSuggestionsOpen(true)}
                 onKeyDown={(e) => {
-                  if (
-                    e.key === "Enter" &&
-                    filteredSkills.length > 0
-                  ) {
+                  if (e.key === "Enter" && filteredSkills.length > 0) {
                     chooseSuggestion(filteredSkills[0]);
                   }
 
@@ -504,7 +501,6 @@ function Matching() {
               </button>
             </div>
 
-            {/* SEARCH SUGGESTIONS */}
             {suggestionsOpen && search.trim() !== "" && (
               <div className="skill-suggestions">
                 {filteredSkills.length > 0 ? (
@@ -527,8 +523,7 @@ function Matching() {
 
                 {!skillList.some(
                   (skill) =>
-                    skill.toLowerCase() ===
-                    search.trim().toLowerCase()
+                    skill.toLowerCase() === search.trim().toLowerCase()
                 ) && (
                   <button
                     type="button"
@@ -546,7 +541,7 @@ function Matching() {
 
       <MatchAgent onSent={loadMatches} />
 
-      {/* STUDENT COUNTS */}
+      {/* SKILL STATISTICS */}
       <section className="skill-stat-section">
         <div className="skill-stat-card">
           <strong>{learningSkills.length}</strong>
@@ -560,9 +555,7 @@ function Matching() {
 
         <div className="skill-stat-card">
           <strong>
-            {realMatches.filter(
-              (m) => m.status === "accepted"
-            ).length}
+            {realMatches.filter((item) => item.status === "accepted").length}
           </strong>
           <p>My Matches</p>
         </div>
@@ -573,7 +566,7 @@ function Matching() {
         </div>
       </section>
 
-      {/* SELECTED SKILL ACTIONS */}
+      {/* SELECTED SKILL ACTIONS - FOR CUSTOM SKILLS */}
       {selectedSkill && (
         <section className="selected-skill-section">
           <h2>{selectedSkill}</h2>
@@ -581,18 +574,21 @@ function Matching() {
 
           <div className="selected-skill-actions">
             <button
+              type="button"
               onClick={() => addLearningSkill(selectedSkill)}
             >
               + Learn
             </button>
 
             <button
+              type="button"
               onClick={() => addTeachingSkill(selectedSkill)}
             >
               + Teach
             </button>
 
             <button
+              type="button"
               onClick={() => createMatch(selectedSkill)}
             >
               + Create Match
@@ -602,6 +598,7 @@ function Matching() {
           </div>
 
           <button
+            type="button"
             className="close-selected-skill"
             onClick={() => setSelectedSkill("")}
           >
@@ -609,28 +606,25 @@ function Matching() {
           </button>
         </section>
       )}
-            {/* EXPLORE ALL SKILLS */}
+
+      {/* EXPLORE SKILLS */}
       <section className="explore-skills-section">
         <div className="explore-heading">
           <div>
             <p className="section-label">AVAILABLE SKILLS</p>
             <h2>Explore All Skills</h2>
-            <p>
-              Select any skill to learn, teach or find a match.
-            </p>
+            <p>Search and filter skills to find what you need.</p>
           </div>
         </div>
 
-        {/* SKILL FILTERS */}
+        {/* FILTERS */}
         <div className="skill-filter-section">
           <div className="skill-filter-group">
             <label>Filter by Category</label>
 
             <select
               value={selectedCategory}
-              onChange={(e) =>
-                setSelectedCategory(e.target.value)
-              }
+              onChange={(e) => setSelectedCategory(e.target.value)}
             >
               <option value="All">All Categories</option>
               <option value="Programming">Programming</option>
@@ -646,9 +640,7 @@ function Matching() {
 
             <select
               value={skillType}
-              onChange={(e) =>
-                setSkillType(e.target.value)
-              }
+              onChange={(e) => setSkillType(e.target.value)}
             >
               <option value="All">All Skills</option>
               <option value="Learning">My Learning Skills</option>
@@ -671,7 +663,7 @@ function Matching() {
           </button>
         </div>
 
-        {/* SKILL CARDS: DISPLAY ONLY AFTER SEARCH */}
+        {/* SEARCH RESULTS */}
         <div className="professional-skills-grid">
           {!search.trim() ? (
             <p className="no-filtered-skills">
@@ -679,10 +671,7 @@ function Matching() {
             </p>
           ) : filteredSkills.length > 0 ? (
             filteredSkills.map((skill, index) => (
-              <div
-                className="professional-skill-card"
-                key={skill}
-              >
+              <div className="professional-skill-card" key={skill}>
                 <div className="professional-skill-icon">
                   {index % 2 === 0 ? "</>" : "✦"}
                 </div>
@@ -696,28 +685,28 @@ function Matching() {
 
                   <div className="skill-card-actions">
                     <button
+                      type="button"
                       onClick={() => addLearningSkill(skill)}
                     >
                       Learn
                     </button>
 
                     <button
+                      type="button"
                       onClick={() => addTeachingSkill(skill)}
                     >
                       Teach
                     </button>
 
                     <button
+                      type="button"
                       onClick={() => createMatch(skill)}
                     >
                       Create Match
                     </button>
                   </div>
 
-                  <Link
-                    to="/quiz"
-                    className="skill-card-button"
-                  >
+                  <Link to="/quiz" className="skill-card-button">
                     Verify Skill →
                   </Link>
                 </div>
@@ -731,7 +720,7 @@ function Matching() {
         </div>
       </section>
 
-      {/* REAL MATCHES FROM BACKEND */}
+      {/* MATCHES AND REQUESTS */}
       <section className="my-skills-section">
         <div className="my-skills-column">
           <h2>Suggested Matches</h2>
@@ -747,19 +736,19 @@ function Matching() {
                   (aiRank[matchKey(a)]?.rank ?? 999) -
                   (aiRank[matchKey(b)]?.rank ?? 999)
               )
-              .map((m) => {
-                const existing = existingMatch(m);
-                const trust = trustById[m.other_user_id];
-                const reason = aiRank[matchKey(m)]?.reason;
+              .map((match) => {
+                const existing = existingMatch(match);
+                const trust = trustById[match.other_user_id];
+                const reason = aiRank[matchKey(match)]?.reason;
 
                 return (
                   <div
                     className="my-skill-item"
-                    key={matchKey(m)}
+                    key={matchKey(match)}
                   >
                     <span>
-                      {m.other_user} teaches {m.their_skill},
-                      wants {m.my_skill}
+                      {match.other_user} teaches {match.their_skill},
+                      wants {match.my_skill}
 
                       {reason && (
                         <small style={{ display: "block" }}>
@@ -770,7 +759,6 @@ function Matching() {
                       {trust && (
                         <small style={{ display: "block" }}>
                           Trust score: {trust.trust_score}
-
                           {trust.review_count > 0
                             ? ` · ★ ${Number(
                                 trust.average_rating
@@ -787,7 +775,10 @@ function Matching() {
                           : "Requested"}
                       </span>
                     ) : (
-                      <button onClick={() => sendRequest(m)}>
+                      <button
+                        type="button"
+                        onClick={() => sendRequest(match)}
+                      >
                         Send Request
                       </button>
                     )}
@@ -803,27 +794,30 @@ function Matching() {
           {realMatches.length === 0 ? (
             <p>No match requests yet.</p>
           ) : (
-            realMatches.map((m) => (
-              <div className="my-skill-item" key={m.id}>
+            realMatches.map((match) => (
+              <div className="my-skill-item" key={match.id}>
                 <span>
-                  {m.user1_username} ↔ {m.user2_username} ({m.status})
+                  {match.user1_username} ↔ {match.user2_username} (
+                  {match.status})
                 </span>
 
-                {m.status === "pending" &&
+                {match.status === "pending" &&
                   me &&
-                  m.user2 === me.id && (
+                  match.user2 === me.id && (
                     <>
                       <button
+                        type="button"
                         onClick={() =>
-                          respondToMatch(m.id, "accept")
+                          respondToMatch(match.id, "accept")
                         }
                       >
                         Accept
                       </button>
 
                       <button
+                        type="button"
                         onClick={() =>
-                          respondToMatch(m.id, "reject")
+                          respondToMatch(match.id, "reject")
                         }
                       >
                         Reject
@@ -836,15 +830,13 @@ function Matching() {
         </div>
       </section>
 
-      {/* SELECTED LEARNING AND TEACHING SKILLS */}
+      {/* MY LEARNING AND TEACHING SKILLS */}
       <section className="my-skills-section">
         <div className="my-skills-column">
           <h2>My Learning Skills</h2>
 
           {learningSkills.length === 0 ? (
-            <p>
-              You have not selected any learning skills yet.
-            </p>
+            <p>You have not selected any learning skills yet.</p>
           ) : (
             learningSkills.map((skill) => (
               <div className="my-skill-item" key={skill}>
@@ -854,9 +846,8 @@ function Matching() {
                 </span>
 
                 <button
-                  onClick={() =>
-                    removeSkill(skill, "wanting")
-                  }
+                  type="button"
+                  onClick={() => removeSkill(skill, "wanting")}
                 >
                   Remove
                 </button>
@@ -869,9 +860,7 @@ function Matching() {
           <h2>My Teaching Skills</h2>
 
           {teachingSkills.length === 0 ? (
-            <p>
-              You have not selected any teaching skills yet.
-            </p>
+            <p>You have not selected any teaching skills yet.</p>
           ) : (
             teachingSkills.map((skill) => (
               <div className="my-skill-item" key={skill}>
@@ -881,9 +870,8 @@ function Matching() {
                 </span>
 
                 <button
-                  onClick={() =>
-                    removeSkill(skill, "offering")
-                  }
+                  type="button"
+                  onClick={() => removeSkill(skill, "offering")}
                 >
                   Remove
                 </button>
