@@ -10,6 +10,8 @@ from .matching import find_direct_matches, find_chain_matches
 from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404
 from .trust import trust_summary
+from .ai_recommend import recommend
+from .agent import run_agent
 
 
 class MatchViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
@@ -47,6 +49,26 @@ class MatchViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
     def find_matches(self, request):
         direct = find_direct_matches(request.user)
         chains = find_chain_matches(request.user)
+
+    @action(detail=False, methods=['get'])
+    def recommend_matches(self, request):
+        ranked = recommend(find_direct_matches(request.user))
+        return Response([
+            {
+                'other_user': m['other_user'].username,
+                'other_user_id': m['other_user'].id,
+                'their_skill': m['their_offer_skill'].name,
+                'my_skill': m['my_offer_skill'].name,
+                'my_userskill_id': m['my_userskill'].id,
+                'their_userskill_id': m['their_userskill'].id,
+                'reason': reason,
+            }
+            for m, reason in ranked
+        ])    
+    @action(detail=False, methods=['post'])
+    def agent(self, request):
+        message = str(request.data.get('message', ''))[:500]
+        return Response(run_agent(request.user, message))
 
         direct_data = [
             {

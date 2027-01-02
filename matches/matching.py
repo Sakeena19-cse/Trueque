@@ -36,44 +36,33 @@ def find_direct_matches(user):
 
 
 def find_chain_matches(user, max_depth=3):
-    """
-    Chain match: A wants X (B offers X), B wants Y (C offers Y), C wants Z (A offers Z).
-    Uses BFS to find cycles up to max_depth.
-    """
+    """3-person swaps: A learns from B, B from C, C from A."""
+    my_offers = set(UserSkill.objects.filter(
+        user=user, skill_type='offering'
+    ).values_list('skill_id', flat=True))
+
+    # each step is (user, skill that user wants to receive)
+    queue = [[(user, w.skill)] for w in UserSkill.objects.filter(
+        user=user, skill_type='wanting')]
     chains = []
-    my_offers = set(UserSkill.objects.filter(user=user, skill_type='offering').values_list('skill_id', flat=True))
-    my_wants = UserSkill.objects.filter(user=user, skill_type='wanting')
 
-    for want in my_wants:
-        # start BFS: path is list of (user, skill_taken)
-        queue = [[(user, want.skill)]]
-        visited_users = {user.id}
+    while queue:
+        path = queue.pop(0)
+        offers = UserSkill.objects.filter(
+            skill=path[-1][1], skill_type='offering'
+        ).exclude(user_id__in=[u.id for u, _ in path])
 
-        while queue:
-            path = queue.pop(0)
-            if len(path) > max_depth:
-                continue
+        for offer in offers:
+            person = offer.user
+            closing = UserSkill.objects.filter(
+                user=person, skill_type='wanting', skill_id__in=my_offers
+            ).first()
+            if closing and len(path) >= 2:
+                chains.append(path + [(person, closing.skill)])
 
-            last_user, last_skill = path[-1]
-            offerers = UserSkill.objects.filter(
-                skill=last_skill, skill_type='offering'
-            ).exclude(user__in=visited_users)
-
-            for offer in offerers:
-                next_user = offer.user
-                # does next_user want something in my_offers? -> chain closes
-                closing_want = UserSkill.objects.filter(
-                    user=next_user, skill_type='wanting', skill_id__in=my_offers
-                ).first()
-
-                if closing_want:
-                    chains.append(path + [(next_user, closing_want.skill)])
-                else:
-                    # continue the chain
-                    next_wants = UserSkill.objects.filter(user=next_user, skill_type='wanting')
-                    for nw in next_wants:
-                        new_path = path + [(next_user, nw.skill)]
-                        queue.append(new_path)
-                    visited_users.add(next_user.id)
+            if len(path) + 1 < max_depth:
+                for want in UserSkill.objects.filter(
+                        user=person, skill_type='wanting'):
+                    queue.append(path + [(person, want.skill)])
 
     return chains
