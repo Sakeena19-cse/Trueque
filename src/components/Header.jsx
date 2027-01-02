@@ -104,14 +104,15 @@ export default function Header() {
 
   return (
     <header className="site-header">
+
       {/* LOGO */}
       <Link to="/" className="logo-area" onClick={closeMenu}>
         <img src={logo} alt="TRUEQUE" className="header-logo" />
         <span className="logo-text">TRUEQUE</span>
       </Link>
 
-      {/* HEADER ACTIONS */}
       <div className="header-actions">
+
         {/* STREAK */}
         <div className="header-streak">
           <span>🔥</span>
@@ -141,6 +142,7 @@ export default function Header() {
 
           {showNotifications && (
             <div className="header-notification-panel">
+
               <div className="header-notification-heading">
                 <div>
                   <small>YOUR UPDATES</small>
@@ -218,38 +220,56 @@ export default function Header() {
 
           {menuOpen && (
             <div className="account-dropdown">
+
               <Link to="/" onClick={closeMenu}>
                 Home
-              </Link>
-
-              <Link to="/register" onClick={closeMenu}>
-                Sign Up
               </Link>
 
               <Link to="/dashboard" onClick={closeMenu}>
                 Dashboard
               </Link>
 
-              <Link to="/profile" onClick={closeMenu}>
-                Profile
+              <Link to="/matching" onClick={closeMenu}>
+                Skills
               </Link>
 
               <Link to="/quiz" onClick={closeMenu}>
                 Quiz
               </Link>
 
-              <Link to="/code-mentor" onClick={closeMenu}>
-                Code Mentor
+              <Link to="/login" onClick={closeMenu}>
+                Login
+              </Link>
+
+              <Link to="/register" onClick={closeMenu}>
+                Sign Up
+              </Link>
+
+              <Link to="/profile" onClick={closeMenu}>
+                Profile
+              </Link>
+
+              <Link to="/profile" onClick={closeMenu}>
+                My Account
+              </Link>
+
+              <Link to="/settings" onClick={closeMenu}>
+                Settings
               </Link>
 
               <div className="menu-divider"></div>
 
-              <button type="button" onClick={handleLogout}>
+              <button
+                type="button"
+                onClick={handleLogout}
+              >
                 Log Out
               </button>
+
             </div>
           )}
         </div>
+
       </div>
     </header>
   );
