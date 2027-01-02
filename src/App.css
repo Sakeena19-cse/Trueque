@@ -4429,5 +4429,132 @@ select:focus {
     width: 230px;
   }
 }
+/* DELETE ACCOUNT PAGE THEME */
+
+.delete-account-page {
+  background: #FFFFFF;
+  border: 1px solid #E8D5DC;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.delete-account-page h1 {
+  color: #6D1835;
+}
+
+.delete-warning {
+  background: #F4E8EC;
+  border-left: 4px solid #6D1835;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.cancel-delete {
+  background: #D8BFA5;
+  color: #351E28;
+  font-weight: 600;
+}
+
+.delete-actions button {
+  background: #6D1835;
+  color: #FFFFFF;
+  border: none;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.delete-note {
+  color: #75636A;
+}
+
+/* ===== FINAL TRUEQUE HEADER COLOURS ===== */
+
+.site-header {
+  background: #6D1835 !important;
+}
+
+.logo-text,
+.header-streak,
+.header-streak strong,
+.streak-label {
+  color: #FFFFFF !important;
+}
+
+.hamburger-button {
+  background: #FFFFFF !important;
+  border: 1px solid #D8BFA5 !important;
+}
+
+.hamburger-button span {
+  background: #6D1835 !important;
+}
+
+.header-notification-button {
+  background: #FFFFFF !important;
+  color: #6D1835 !important;
+}
+
+.header-notification-count {
+  background: #D8BFA5 !important;
+  color: #351E28 !important;
+}
+
+/* VERIFIED BADGES */
+
+.verified-badges-card {
+  background: #FFFFFF;
+  border: 1px solid #E8D5DC;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.verified-badges-card h2 {
+  color: #6D1835;
+  margin-bottom: 10px;
+}
+
+.verified-badges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.verified-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  background: #F4E8EC;
+  border-radius: 10px;
+}
+
+.verified-badge-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #6D1835;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.verified-badge-item h3 {
+  color: #351E28;
+  margin-bottom: 4px;
+}
+
+.verified-badge-item span:not(.verified-badge-icon) {
+  color: #75636A;
+  font-size: 13px;
+}
+
+.no-verified-badges {
+  color: #000000;
+  margin-top: 15px;
+}
 
 

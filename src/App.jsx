@@ -20,6 +20,7 @@ import Help from "./pages/Help";
 import Certificate from "./pages/Certificate";
 import CodeMentor from "./pages/CodeMentor";
 import Settings from "./pages/Settings";
+import DeleteAccount from "./pages/DeleteAccount";
 
 function App() {
   return (
@@ -47,6 +48,7 @@ function App() {
             <Route path="/certificate" element={<Certificate />} />
             <Route path="/code-mentor" element={<CodeMentor />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/delete-account" element={<DeleteAccount />} />
           </Routes>
         </main>
 

@@ -779,6 +779,39 @@ function Profile() {
 
           </div>
 
+
+{/* VERIFIED BADGES */}
+
+<div className="profile-side-card verified-badges-card">
+  <p className="section-label">MY ACHIEVEMENTS</p>
+
+  <h2>Verified Badges</h2>
+
+  <p>
+    Skills successfully verified through quizzes.
+  </p>
+
+  {verifiedNames.length > 0 ? (
+    <div className="verified-badges-list">
+      {verifiedNames.map((skill, index) => (
+        <div className="verified-badge-item" key={`${skill}-${index}`}>
+          <span className="verified-badge-icon">✓</span>
+
+          <div>
+            <h3>{skill}</h3>
+            <span>Verified Skill</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p className="no-verified-badges">
+      No verified badges yet. Complete a skill quiz to earn a badge.
+    </p>
+  )}
+</div>
+
+
           {/* TRUST SCORE */}
           <div className="profile-side-card">
 

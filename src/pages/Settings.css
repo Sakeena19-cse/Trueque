@@ -74,3 +74,110 @@
     font-size: 26px;
   }
 }
+
+.settings-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #E8D5DC;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.settings-option:hover {
+  background: #F4E8EC;
+  border-color: #6D1835;
+}
+
+.settings-option h3 {
+  color: #351E28;
+  margin-bottom: 5px;
+}
+
+.settings-option p {
+  color: #75636A;
+  font-size: 13px;
+}
+
+.settings-option span {
+  color: #6D1835;
+  font-size: 25px;
+}
+
+.settings-danger {
+  margin-top: 30px;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid #C98598;
+  border-radius: 12px;
+}
+
+.delete-account-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: #D8BFA5;
+  color: #351E28;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.delete-account-page {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #FFFFFF;
+  border-radius: 12px;
+}
+
+.delete-warning {
+  padding: 18px;
+  margin: 20px 0;
+  background: #F4E8EC;
+  border-radius: 10px;
+}
+
+.delete-warning h3 {
+  color: #6D1835;
+}
+
+.delete-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cancel-delete,
+.delete-actions button {
+  padding: 12px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.cancel-delete {
+  background: #D8BFA5;
+  color: #351E28;
+}
+
+.delete-actions button {
+  background: #6D1835;
+  color: white;
+}
+
+.delete-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.delete-note {
+  margin-top: 18px;
+  color: #75636A;
+  font-size: 13px;
+}
+
