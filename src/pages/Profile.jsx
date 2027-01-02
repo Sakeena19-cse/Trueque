@@ -45,6 +45,7 @@ function Profile() {
         setMeId(me.id);
 
         let registeredDetails = {};
+        let extras = {};
 
         try {
           registeredDetails = JSON.parse(
@@ -53,8 +54,6 @@ function Profile() {
         } catch {
           registeredDetails = {};
         }
-
-        let extras = {};
 
         try {
           extras = JSON.parse(
@@ -145,9 +144,7 @@ function Profile() {
           apiFetch("/skills/skills/"),
         ]);
 
-        if (!usRes.ok || !skRes.ok) {
-          return;
-        }
+        if (!usRes.ok || !skRes.ok) return;
 
         const usData = await usRes.json();
         const skData = await skRes.json();
@@ -208,7 +205,7 @@ function Profile() {
     loadSkills();
   }, []);
 
-  // LOAD STUDENT SESSION DETAILS
+  // LOAD SESSION DETAILS
   useEffect(() => {
     const loadSessionDetails = async () => {
       try {
@@ -217,9 +214,7 @@ function Profile() {
           apiFetch("/matches/sessions/"),
         ]);
 
-        if (!meRes.ok || !sessionsRes.ok) {
-          return;
-        }
+        if (!meRes.ok || !sessionsRes.ok) return;
 
         const me = await meRes.json();
         setMeId(me.id);
@@ -287,7 +282,7 @@ function Profile() {
     loadSessionDetails();
   }, []);
 
-  // HANDLE INPUT CHANGES
+  // HANDLE INPUT CHANGE
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -295,32 +290,32 @@ function Profile() {
     });
   };
 
-  // PROFILE PHOTO UPLOAD
+  // PROFILE PHOTO
   const handlePhoto = (e) => {
     const file = e.target.files[0];
 
-    if (file) {
-      if (!file.type.startsWith("image/")) {
-        setMessage("Please select a valid image.");
-        return;
-      }
+    if (!file) return;
 
-      if (file.size > 2 * 1024 * 1024) {
-        setMessage("Image size should be below 2 MB.");
-        return;
-      }
-
-      const reader = new FileReader();
-
-      reader.onloadend = () => {
-        setFormData((previous) => ({
-          ...previous,
-          photo: reader.result,
-        }));
-      };
-
-      reader.readAsDataURL(file);
+    if (!file.type.startsWith("image/")) {
+      setMessage("Please select a valid image.");
+      return;
     }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setMessage("Image size should be below 2 MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      setFormData((previous) => ({
+        ...previous,
+        photo: reader.result,
+      }));
+    };
+
+    reader.readAsDataURL(file);
   };
 
   // SAVE PROFILE
@@ -347,9 +342,7 @@ function Profile() {
     }
 
     if (!/^\d{10}$/.test(formData.mobile)) {
-      setMessage(
-        "Enter a valid 10-digit mobile number."
-      );
+      setMessage("Enter a valid 10-digit mobile number.");
       return;
     }
 
@@ -363,7 +356,6 @@ function Profile() {
       location: formData.location.trim(),
     };
 
-    // SAVE PROFILE DETAILS ON THIS DEVICE
     try {
       localStorage.setItem(
         `truequeProfile_${meId}`,
@@ -386,7 +378,6 @@ function Profile() {
       return;
     }
 
-    // SYNC SUPPORTED FIELDS WITH SERVER
     let synced = false;
 
     try {
@@ -418,7 +409,6 @@ function Profile() {
     );
   };
 
-  // CANCEL EDITING
   const handleCancel = () => {
     setFormData(profile);
     setIsEditing(false);
@@ -431,7 +421,6 @@ function Profile() {
   return (
     <div className="profile-page">
 
-      {/* PROFILE HERO */}
       <section className="profile-hero">
         <div className="profile-hero-content">
           <p className="section-label">
@@ -449,7 +438,7 @@ function Profile() {
 
       <section className="profile-content">
 
-        {/* PERSONAL PROFILE DETAILS */}
+        {/* PERSONAL INFORMATION */}
         <div className="profile-main-card">
 
           <div className="profile-card-header">
@@ -498,7 +487,6 @@ function Profile() {
           <div className="profile-section">
 
             <div className="profile-section-title">
-
               <div>
                 <p className="section-label">
                   PERSONAL INFORMATION
@@ -520,7 +508,6 @@ function Profile() {
                   Edit Profile
                 </button>
               )}
-
             </div>
 
             {message && (
@@ -536,7 +523,6 @@ function Profile() {
 
               {isEditing && (
                 <div className="profile-field">
-
                   <label>Profile Photo</label>
 
                   <input
@@ -548,13 +534,11 @@ function Profile() {
                   <small>
                     Maximum image size: 2 MB
                   </small>
-
                 </div>
               )}
 
               <div className="profile-form-grid">
 
-                {/* FIRST NAME */}
                 <div className="profile-field">
                   <label>First Name *</label>
 
@@ -568,7 +552,6 @@ function Profile() {
                   />
                 </div>
 
-                {/* LAST NAME */}
                 <div className="profile-field">
                   <label>Last Name *</label>
 
@@ -582,7 +565,6 @@ function Profile() {
                   />
                 </div>
 
-                {/* EMAIL */}
                 <div className="profile-field">
                   <label>Email ID *</label>
 
@@ -596,7 +578,6 @@ function Profile() {
                   />
                 </div>
 
-                {/* MOBILE */}
                 <div className="profile-field">
                   <label>Mobile Number *</label>
 
@@ -610,7 +591,6 @@ function Profile() {
                   />
                 </div>
 
-                {/* QUALIFICATION */}
                 <div className="profile-field">
                   <label>Qualification</label>
 
@@ -624,7 +604,6 @@ function Profile() {
                   />
                 </div>
 
-                {/* LOCATION */}
                 <div className="profile-field">
                   <label>Location</label>
 
@@ -638,7 +617,6 @@ function Profile() {
                   />
                 </div>
 
-                {/* USERNAME - DISPLAY ONLY */}
                 <div className="profile-field">
                   <label>Username</label>
 
@@ -661,7 +639,6 @@ function Profile() {
                     flexWrap: "wrap",
                   }}
                 >
-
                   <button
                     type="submit"
                     className="profile-save-button"
@@ -676,7 +653,6 @@ function Profile() {
                   >
                     Cancel
                   </button>
-
                 </div>
               )}
 
@@ -684,7 +660,7 @@ function Profile() {
           </div>
         </div>
 
-        {/* SKILLS AND VERIFICATION SIDEBAR */}
+        {/* SKILLS AND VERIFICATION */}
         <aside className="profile-sidebar">
 
           <div className="profile-side-card">
@@ -857,7 +833,6 @@ function Profile() {
                   >
 
                     <div className="profile-session-heading">
-
                       <h3>
                         Session #{item.id}
                       </h3>
@@ -873,7 +848,6 @@ function Profile() {
                       >
                         {item.status || "Unknown"}
                       </span>
-
                     </div>
 
                     <p>
@@ -952,3 +926,4 @@ function Profile() {
 }
 
 export default Profile;
+
