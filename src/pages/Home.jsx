@@ -142,55 +142,7 @@ function Home() {
         </div>
       </section>
 
-      {/* POPULAR SKILLS */}
-      <section className="bg-[#F4E8EC]/60 px-6 py-20 sm:px-10 lg:py-28">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-              <p className={sectionLabel}>DISCOVER SKILLS</p>
-              <h2 className="font-serif text-3xl font-bold sm:text-4xl">
-                Explore Popular Skills
-              </h2>
-              <p className="mt-4 text-[#75636A]">
-                Find skills that interest you and begin your learning journey.
-              </p>
-            </div>
-
-            <Link to="/matching" className="font-bold text-[#6D1835] transition hover:text-[#A85C76]">
-              View All Skills →
-            </Link>
-          </div>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map((skill) => (
-              <div
-                key={skill.title}
-                className="overflow-hidden rounded-2xl border border-[#E8D5DC] bg-white transition duration-300 hover:-translate-y-2 hover:shadow-xl"
-              >
-                <div className="flex h-40 items-center justify-center bg-gradient-to-br from-[#6D1835] to-[#351E28] text-6xl">
-                  {skill.icon}
-                </div>
-
-                <div className="p-6">
-                  <p className="text-[10px] font-bold tracking-[0.18em] text-[#A85C76]">
-                    {skill.category}
-                  </p>
-
-                  <h3 className="mt-3 text-xl font-bold">{skill.title}</h3>
-
-                  <p className="mt-3 text-sm leading-7 text-[#75636A]">
-                    {skill.description}
-                  </p>
-
-                  <Link to="/matching" className="mt-6 inline-block text-sm font-bold text-[#6D1835] hover:text-[#A85C76]">
-                    Explore Skill →
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      
 
       {/* PLATFORM FEATURES */}
       <section className="px-6 py-20 sm:px-10 lg:py-28">
