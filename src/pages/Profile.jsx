@@ -44,7 +44,6 @@ function Profile() {
         const me = await res.json();
         setMeId(me.id);
 
-        // Load registration details saved on this device.
         let registeredDetails = {};
 
         try {
@@ -55,7 +54,6 @@ function Profile() {
           registeredDetails = {};
         }
 
-        // Load previously saved profile details.
         let extras = {};
 
         try {
@@ -66,7 +64,7 @@ function Profile() {
           extras = {};
         }
 
-        // Load trust score.
+        // LOAD TRUST SCORE
         try {
           const tRes = await apiFetch(
             `/matches/reviews/trust/${me.id}/`
@@ -289,6 +287,7 @@ function Profile() {
     loadSessionDetails();
   }, []);
 
+  // HANDLE INPUT CHANGES
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -364,7 +363,7 @@ function Profile() {
       location: formData.location.trim(),
     };
 
-    // Save all profile details on this device.
+    // SAVE PROFILE DETAILS ON THIS DEVICE
     try {
       localStorage.setItem(
         `truequeProfile_${meId}`,
@@ -387,7 +386,7 @@ function Profile() {
       return;
     }
 
-    // Sync supported fields with the existing server endpoint.
+    // SYNC SUPPORTED FIELDS WITH SERVER
     let synced = false;
 
     try {
@@ -419,6 +418,7 @@ function Profile() {
     );
   };
 
+  // CANCEL EDITING
   const handleCancel = () => {
     setFormData(profile);
     setIsEditing(false);
@@ -434,7 +434,6 @@ function Profile() {
       {/* PROFILE HERO */}
       <section className="profile-hero">
         <div className="profile-hero-content">
-
           <p className="section-label">
             TRUEQUE PROFILE
           </p>
@@ -445,7 +444,6 @@ function Profile() {
             Manage your personal information and showcase
             your learning and teaching interests.
           </p>
-
         </div>
       </section>
 
@@ -556,6 +554,7 @@ function Profile() {
 
               <div className="profile-form-grid">
 
+                {/* FIRST NAME */}
                 <div className="profile-field">
                   <label>First Name *</label>
 
@@ -569,6 +568,7 @@ function Profile() {
                   />
                 </div>
 
+                {/* LAST NAME */}
                 <div className="profile-field">
                   <label>Last Name *</label>
 
@@ -582,6 +582,7 @@ function Profile() {
                   />
                 </div>
 
+                {/* EMAIL */}
                 <div className="profile-field">
                   <label>Email ID *</label>
 
@@ -595,6 +596,7 @@ function Profile() {
                   />
                 </div>
 
+                {/* MOBILE */}
                 <div className="profile-field">
                   <label>Mobile Number *</label>
 
@@ -608,6 +610,7 @@ function Profile() {
                   />
                 </div>
 
+                {/* QUALIFICATION */}
                 <div className="profile-field">
                   <label>Qualification</label>
 
@@ -621,6 +624,7 @@ function Profile() {
                   />
                 </div>
 
+                {/* LOCATION */}
                 <div className="profile-field">
                   <label>Location</label>
 
@@ -634,6 +638,7 @@ function Profile() {
                   />
                 </div>
 
+                {/* USERNAME - DISPLAY ONLY */}
                 <div className="profile-field">
                   <label>Username</label>
 
@@ -704,7 +709,6 @@ function Profile() {
                   className="profile-skill-item"
                   key={index}
                 >
-
                   <span className="profile-skill-icon">
                     📖
                   </span>
@@ -722,7 +726,6 @@ function Profile() {
                         : ""}
                     </span>
                   </div>
-
                 </div>
               ))
             ) : (
@@ -739,7 +742,6 @@ function Profile() {
                   className="profile-skill-item"
                   key={index}
                 >
-
                   <span className="profile-skill-icon">
                     ⭐
                   </span>
@@ -757,7 +759,6 @@ function Profile() {
                         : ""}
                     </span>
                   </div>
-
                 </div>
               ))
             ) : (
