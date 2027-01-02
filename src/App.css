@@ -4557,4 +4557,135 @@ select:focus {
   margin-top: 15px;
 }
 
+.community-page {
+  min-height: 100vh;
+  background: #FCF8F9;
+  padding-bottom: 50px;
+}
+
+.community-hero {
+  background: #6D1835;
+  color: #FFFFFF;
+  padding: 55px 8%;
+  text-align: center;
+}
+
+.community-hero h1 {
+  margin: 12px 0;
+  font-size: 36px;
+}
+
+.community-content {
+  width: 90%;
+  max-width: 850px;
+  margin: 35px auto;
+}
+
+.community-create-post,
+.community-post-card {
+  background: #FFFFFF;
+  border: 1px solid #E8D5DC;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.community-content h2 {
+  color: #6D1835;
+  margin-bottom: 18px;
+}
+
+.community-create-post textarea,
+.community-comment-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #E8D5DC;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.community-create-post button,
+.community-comment-form button {
+  background: #6D1835;
+  color: #FFFFFF;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.community-create-post button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.community-post-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.community-post-header h3 {
+  color: #6D1835;
+}
+
+.community-post-header small {
+  color: #75636A;
+}
+
+.community-post-text {
+  color: #351E28;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+.community-comments {
+  border-top: 1px solid #E8D5DC;
+  padding-top: 15px;
+}
+
+.community-comments h4 {
+  color: #6D1835;
+  margin-bottom: 12px;
+}
+
+.community-comment {
+  background: #F4E8EC;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.community-comment strong {
+  color: #6D1835;
+}
+
+.community-comment p {
+  margin-top: 5px;
+  color: #351E28;
+  overflow-wrap: anywhere;
+}
+
+.community-comment-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.community-comment-form button {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .community-comment-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 

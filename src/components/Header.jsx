@@ -249,11 +249,7 @@ export default function Header() {
                 Profile
               </Link>
 
-              <Link to="/profile" onClick={closeMenu}>
-                My Account
-              </Link>
-
-              <Link to="/settings" onClick={closeMenu}>
+             <Link to="/settings" onClick={closeMenu}>
                 Settings
               </Link>
 
